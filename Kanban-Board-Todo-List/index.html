@@ -83,41 +83,31 @@
             <button>+ 할 일 추가하기</button>
           </article>
         </div>
-        <div>
-          <div class="calendar">
-            <div class="header">
-              <div class="year-month"></div>
-              <div class="nav">
-                <button class="nav-btn go-prev">&lt;</button>
-                <button class="nav-btn go-today">Today</button>
-                <button class="nav-btn go-next">&gt;</button>
-              </div>
-            </div>
-            <div class="days">
-              <div class="day">일</div>
-              <div class="day">월</div>
-              <div class="day">화</div>
-              <div class="day">수</div>
-              <div class="day">목</div>
-              <div class="day">금</div>
-              <div class="day">토</div>
-            </div>
-            <div class="dates"></div>
-          </div>
-          <div class="today-progress">
-            <div class="progress-info">
-              <h2>오늘의 진행률</h2>
-              <span class="progress-percent">0%</span>
-            </div>
-            <progress
-              class="progress-bar"
-              value="0"
-              max="100"
-              aria-label="오늘의 진행률"
-            ></progress>
-            <p class="progress-count">0 / 0개 완료</p>
-          </div>
-        </div>
+        <section class="calendar-area" aria-label="달력 및 진행률">
+          <div class="year-month" aria-live="polite"></div>
+         <button
+            type="button"
+            class="nav-btn go-prev"
+            aria-label="이전 달"
+          >
+            &lt;
+          </button>
+         <button
+            type="button"
+            class="nav-btn go-today"
+            aria-label="오늘 날짜로 이동"
+          >
+            Today
+          </button>
+          <button
+            type="button"
+            class="nav-btn go-next"
+            aria-label="다음 달"
+          >
+            &gt;
+          </button>
+
+          <p class="progress-count" role="status">
         </section>
        </article>
     </div>
