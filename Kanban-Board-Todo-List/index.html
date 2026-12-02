@@ -70,6 +70,7 @@
           </div>
         </section>
         <section>
+        <div>
           <figure>
             <img src="" , alt="오늘도 좋은 하루 보내세요" />
           </figure>
@@ -81,36 +82,44 @@
             <ul></ul>
             <button>+ 할 일 추가하기</button>
           </article>
+        </div>
+        <div>
+          <div class="calendar">
+            <div class="header">
+              <div class="year-month"></div>
+              <div class="nav">
+                <button class="nav-btn go-prev">&lt;</button>
+                <button class="nav-btn go-today">Today</button>
+                <button class="nav-btn go-next">&gt;</button>
+              </div>
+            </div>
+            <div class="days">
+              <div class="day">일</div>
+              <div class="day">월</div>
+              <div class="day">화</div>
+              <div class="day">수</div>
+              <div class="day">목</div>
+              <div class="day">금</div>
+              <div class="day">토</div>
+            </div>
+            <div class="dates"></div>
+          </div>
+          <div class="today-progress">
+            <div class="progress-info">
+              <h2>오늘의 진행률</h2>
+              <span class="progress-percent">0%</span>
+            </div>
+            <progress
+              class="progress-bar"
+              value="0"
+              max="100"
+              aria-label="오늘의 진행률"
+            ></progress>
+            <p class="progress-count">0 / 0개 완료</p>
+          </div>
+        </div>
         </section>
-        <section class="calendar-area" aria-label="달력 및 진행률">
-          <div class="year-month" aria-live="polite"></div>
-          <button
-            type="button"
-            class="nav-btn go-prev"
-            aria-label="이전 달"
-          >
-            &lt;
-          </button>
-          <button
-            type="button"
-            class="nav-btn go-today"
-            aria-label="오늘 날짜로 이동"
-          >
-            Today
-          </button>
-           <button
-            type="button"
-            class="nav-btn go-next"
-            aria-label="다음 달"
-          >
-            &gt;
-          </button>
-
-          <section class="progress-count" role="status">
-          </section>
-        </section>
-          
-      </article>
+       </article>
     </div>
       <article>
         <section class="todo-board">
@@ -126,21 +135,21 @@
             <button><svg></svg><span>목록</span></button>
           </div>
           <div class="todo-board-columns">
-            <section class="todo-board-column">
+            <div class="todo-board-column">
               <h3>해야 할 일</h3>
               <span class="todo-board-column-count">0</span>
               <ul class="todo-list"></ul>
-            </section>
-            <section class="todo-board-column">
+            </div>
+            <div class="todo-board-column">
               <h3>진행 중</h3>
               <span class="progress-list-count">0</span>
               <ul class="progress-list"></ul>
-            </section>
-            <section class="todo-board-column">
+            </div>
+            <div class="todo-board-column">
               <h3>완료함</h3>
               <span class="done-list-count">0</span>
               <ul class="done-list"></ul>
-            </section>
+            </div>
           </div>
         </section>
       </article>
