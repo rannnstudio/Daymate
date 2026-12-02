@@ -37,4 +37,17 @@ body {
 /**오늘의 진행률 끝**/
 
 /**할 일 보드 시작**/
+.todo-board {
+  padding: 20px;
+}
+.todo-board-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+.todo-board-view-options {
+  display: flex;
+}
 /**할 일 보드 끝**/

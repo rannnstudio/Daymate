@@ -84,45 +84,101 @@
           </article>
         </div>
         <section class="calendar-area" aria-label="달력 및 진행률">
-          <div class="year-month" aria-live="polite"></div>
-         <button
-            type="button"
-            class="nav-btn go-prev"
-            aria-label="이전 달"
-          >
-            &lt;
-          </button>
-         <button
-            type="button"
-            class="nav-btn go-today"
-            aria-label="오늘 날짜로 이동"
-          >
-            Today
-          </button>
-          <button
-            type="button"
-            class="nav-btn go-next"
-            aria-label="다음 달"
-          >
-            &gt;
-          </button>
 
-          <p class="progress-count" role="status">
-        </section>
+  <!-- 캘린더: 340 × 236px -->
+  <div class="calendar">
+
+    <!-- 캘린더 헤더: 325 × 30px -->
+    <div class="header">
+
+      <div class="year-month" aria-live="polite"></div>
+
+      <!-- 달력 이동 버튼 -->
+      <div class="nav">
+        <button
+          type="button"
+          class="nav-btn go-prev"
+          aria-label="이전 달"
+        >
+          &lt;
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn go-today"
+          aria-label="오늘 날짜로 이동"
+        >
+          Today
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn go-next"
+          aria-label="다음 달"
+        >
+          &gt;
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 요일 및 날짜 영역: 310 × 185px -->
+    <div class="calendar-body">
+
+      <!-- 요일 -->
+      <div class="days">
+        <div class="day">일</div>
+        <div class="day">월</div>
+        <div class="day">화</div>
+        <div class="day">수</div>
+        <div class="day">목</div>
+        <div class="day">금</div>
+        <div class="day">토</div>
+      </div>
+
+      <!-- JavaScript에서 날짜 생성 -->
+      <div class="dates"></div>
+
+      </div>
+
+      </div>
+
+  <!-- 오늘의 진행률: 340 × 104px -->
+  <div class="today-progress">
+
+    <div class="progress-info">
+      <h2>오늘의 진행률</h2>
+      <span class="progress-percent">0%</span>
+    </div>
+
+    <!-- 진행률 막대 -->
+    <progress
+      class="progress-bar"
+      value="0"
+      max="100"
+      aria-label="오늘의 진행률"
+    ></progress>
+
+    <!-- 완료 개수 -->
+    <p class="progress-count" role="status">
+      0 / 0개 완료
+    </p>
        </article>
     </div>
       <article>
         <section class="todo-board">
-          <div class="todo-board-header">
-            <svg></svg>
-            <h2>할 일 보드</h2>
-            <p class="todo-board-description">
-              할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
-            </p>
-          </div>
-          <div class="todo-board-view-options">
-            <button><svg></svg><span>보드</span></button>
-            <button><svg></svg><span>목록</span></button>
+          <div class="todo-board-top">
+           <div class="todo-board-header">
+             <svg></svg>
+             <h2>할 일 보드</h2>
+              <p class="todo-board-description">
+                할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+              </p>
+            </div>
+            <div class="todo-board-view-options">
+              <button><svg></svg><span>보드</span></button>
+              <button><svg></svg><span>목록</span></button>
+            </div>
           </div>
           <div class="todo-board-columns">
             <div class="todo-board-column">
