@@ -1,0 +1,105 @@
+/* 캘린더 전체 영역 */
+.calendar-panel {
+  position: relative;
+  padding: 14px 16px 9px;
+  min-height: 230px;
+  overflow: hidden;
+}
+
+/* 캘린더 상단 */
+.calendar-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* 연도와 월 */
+.calendar-heading h2 {
+  font-size: 16px;
+}
+
+/* 이전 달, 다음 달 버튼 */
+.calendar-arrow {
+  border: 0;
+  padding: 1px 9px;
+  background: transparent;
+  color: #777;
+  font-size: 27px;
+  line-height: 1;
+}
+
+/* 요일과 날짜 배치 */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+  margin-top: 11px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+/* 요일 */
+.calendar-weekday {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8c8d81;
+  padding: 5px 0;
+}
+
+/* 일반 날짜 버튼 */
+.calendar-grid button {
+  background: transparent;
+  border: 0;
+  min-width: 0;
+  min-height: 29px;
+  padding: 1px;
+  border-radius: 50%;
+  font-size: 12px;
+  position: relative;
+}
+
+/* 오늘 날짜 - 라벤더색 */
+.calendar-grid button.today {
+  background: #b49ad9;
+  color: white;
+  font-weight: 800;
+}
+
+/* 선택한 날짜 - 초록색 */
+.calendar-grid button[aria-pressed="true"] {
+  outline: 2px solid #5e8057;
+  outline-offset: -1px;
+  background: #668456;
+  color: #fff;
+}
+
+/* 할 일이 있는 날짜의 표시 점 */
+.calendar-grid button .dot {
+  position: absolute;
+  bottom: 1px;
+  left: calc(50% - 2px);
+  background: #c2a56a;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+}
+
+/* 오늘 날짜와 선택한 날짜의 표시 점 */
+.calendar-grid button[aria-pressed="true"] .dot,
+.calendar-grid button.today .dot {
+  background: #fff;
+}
+
+/* 날짜 선택 해제 버튼 */
+.clear-date {
+  position: relative;
+  z-index: 1;
+  margin-top: 9px;
+  border: 0;
+  border-radius: 8px;
+  background: #e9eddf;
+  color: #547049;
+  padding: 4px 8px;
+  font-size: 11px;
+}
