@@ -169,31 +169,38 @@
         <section class="todo-board">
           <div class="todo-board-top">
            <div class="todo-board-header">
-             <svg></svg>
-             <h2>할 일 보드</h2>
+             <div class="todo-board-header-start">
+              <h2><svg></svg>할 일 보드</h2>
               <p class="todo-board-description">
-                할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+                 할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
               </p>
+             </div> 
             </div>
             <div class="todo-board-view-options">
-              <button class="todo-board-button-a"><svg class="todo-board-icon"></svg><span>보드</span></button>
-              <button class="todo-board-button-b"><svg class="todo-board-icon"></svg><span>목록</span></button>
+              <button class="todo-board-button-a"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">보드</span></button>
+              <button class="todo-board-button-b"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">목록</span></button>
             </div>
           </div>
           <div class="todo-board-columns">
             <div class="todo-board-column">
-              <h3>해야 할 일</h3>
-              <span class="todo-board-column-count">0</span>
+              <div class="todo-board-column-header">
+                <h3>해야 할 일</h3>
+                <span class="todo-board-column-count">0</span>
+              </div>
               <ul class="todo-list"></ul>
             </div>
             <div class="todo-board-column">
-              <h3>진행 중</h3>
-              <span class="progress-list-count">0</span>
+              <div class="todo-board-column-header">
+                <h3>진행 중</h3>
+                <span class="progress-list-count">0</span>
+              </div>
               <ul class="progress-list"></ul>
             </div>
             <div class="todo-board-column">
-              <h3>완료함</h3>
-              <span class="done-list-count">0</span>
+              <div class="todo-board-column-header">
+                <h3>완료함</h3>
+                <span class="done-list-count">0</span>
+              </div>
               <ul class="done-list"></ul>
             </div>
           </div>
