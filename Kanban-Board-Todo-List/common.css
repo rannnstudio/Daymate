@@ -50,4 +50,23 @@ body {
 .todo-board-view-options {
   display: flex;
 }
+.todo-board-button-a,
+.todo-board-button-b {
+  width: 200px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--point);
+  border: none;
+  border-radius: 5px;
+  padding: 5px 10px;
+  margin-left: 10px;
+  cursor: pointer;
+}
+.todo-board-icon {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+}
 /**할 일 보드 끝**/
