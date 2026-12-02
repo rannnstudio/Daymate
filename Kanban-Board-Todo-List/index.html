@@ -8,62 +8,201 @@
     <script src="./script.js" defer></script>
   </head>
   <body>
-    <article>
-      <section>
-        <svg></svg>
-        <div>
-          <h1>DAYMATE</h1>
-          <p>나만의 할 일 플래너</p>
-        </div>
-      </section>
-      <nav>
-        <ul>
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <a href="index.html" class="logo">
+          <svg></svg>
+          <div>
+            <h1>DAYMATE</h1>
+            <p>나만의 할 일 플래너</p>
+          </div>
+        </a>
+      </header>
+      <nav class="sidebar-nav">
+        <ul class="nav-list">
           <li>
-            <a href="#"><svg></svg> 오늘 할 일</a>
+            <a href="#" class="nav-item active"><svg></svg> 오늘 할 일</a>
           </li>
           <li>
-            <a href="#"><svg></svg> 할 일 목록</a>
+            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
           </li>
           <li>
-            <a href="#"><svg></svg> 캘린더</a>
+            <a href="#" class="nav-item"><svg></svg> 캘린더</a>
           </li>
           <li>
             <a href="#"><svg></svg> 완료한 일</a>
           </li>
         </ul>
       </nav>
-      <section>
+      <section class="category-section">
         <h2>카테고리</h2>
-        <ul>
-          <li><svg></svg> Work</li>
-          <li><svg></svg> Study</li>
-          <li><svg></svg> Personal</li>
-          <li><svg></svg> Health</li>
+        <ul class="category-list">
+          <li class="category-item"><svg></svg> Work</li>
+          <li class="category-item"><svg></svg> Study</li>
+          <li class="category-item"><svg></svg> Personal</li>
+          <li class="category-item"><svg></svg> Health</li>
         </ul>
       </section>
-    </article>
+    </aside>
     <main>
       <article>
         <section>
-          <div class="calendar">
-            <div class="header">
-              <div class="year-month"></div>
-              <div class="nav">
-                <button class="nav-btn go-prev">&lt;</button>
-                <button class="nav-btn go-today">Today</button>
-                <button class="nav-btn go-next">&gt;</button>
+          <header>
+            <p></p>
+            <h2>좋은 하루예요, 지민님!</h2>
+            <p>오늘도 작은 실천으로, 더 나은 하루를 만들어가요.</p>
+          </header>
+        </section>
+        <section>
+          <form id="search-form" class="row"> 
+            <input
+              id="search-input"
+              placeholder="할 일을 검색해보세요!"
+              aria-label="검색어"
+            />
+            <svg></svg>
+          </form>
+          <div>
+            <buttion><svg></svg></buttion>
+          </div>
+          <div>
+            <button><svg></svg></button>
+          </div>
+        </section>
+        <section>
+        <div>
+          <figure>
+            <img src="" , alt="오늘도 좋은 하루 보내세요" />
+          </figure>
+          <article>
+            <div>
+              <h3><svg></svg>오늘의 할 일</h3>
+              <span></span> 
+            </div>
+            <ul></ul>
+            <button>+ 할 일 추가하기</button>
+          </article>
+        </div>
+        <section class="calendar-area" aria-label="달력 및 진행률">
+
+  <!-- 캘린더: 340 × 236px -->
+  <div class="calendar">
+
+    <!-- 캘린더 헤더: 325 × 30px -->
+    <div class="header">
+
+      <div class="year-month" aria-live="polite"></div>
+
+      <!-- 달력 이동 버튼 -->
+      <div class="nav">
+        <button
+          type="button"
+          class="nav-btn go-prev"
+          aria-label="이전 달"
+        >
+          &lt;
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn go-today"
+          aria-label="오늘 날짜로 이동"
+        >
+          Today
+        </button>
+
+        <button
+          type="button"
+          class="nav-btn go-next"
+          aria-label="다음 달"
+        >
+          &gt;
+        </button>
+      </div>
+
+    </div>
+
+    <!-- 요일 및 날짜 영역: 310 × 185px -->
+    <div class="calendar-body">
+
+      <!-- 요일 -->
+      <div class="days">
+        <div class="day">일</div>
+        <div class="day">월</div>
+        <div class="day">화</div>
+        <div class="day">수</div>
+        <div class="day">목</div>
+        <div class="day">금</div>
+        <div class="day">토</div>
+      </div>
+
+      <!-- JavaScript에서 날짜 생성 -->
+      <div class="dates"></div>
+
+      </div>
+
+      </div>
+
+  <!-- 오늘의 진행률: 340 × 104px -->
+  <div class="today-progress">
+
+    <div class="progress-info">
+      <h2>오늘의 진행률</h2>
+      <span class="progress-percent">0%</span>
+    </div>
+
+    <!-- 진행률 막대 -->
+    <progress
+      class="progress-bar"
+      value="0"
+      max="100"
+      aria-label="오늘의 진행률"
+    ></progress>
+
+    <!-- 완료 개수 -->
+    <p class="progress-count" role="status">
+      0 / 0개 완료
+    </p>
+       </article>
+    </div>
+      <article>
+        <section class="todo-board">
+          <div class="todo-board-top">
+           <div class="todo-board-header">
+             <div class="todo-board-header-start">
+              <h2><svg></svg>할 일 보드</h2>
+              <p class="todo-board-description">
+                 할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+              </p>
+             </div> 
+            </div>
+            <div class="todo-board-view-options">
+              <button class="todo-board-button-a"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">보드</span></button>
+              <button class="todo-board-button-b"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">목록</span></button>
+            </div>
+          </div>
+          <div class="todo-board-columns">
+            <div class="todo-board-column">
+              <div class="todo-board-column-header">
+                <h3>해야 할 일</h3>
+                <span class="todo-board-column-count">0</span>
               </div>
+              <ul class="todo-list"></ul>
             </div>
-            <div class="days">
-              <div class="day">일</div>
-              <div class="day">월</div>
-              <div class="day">화</div>
-              <div class="day">수</div>
-              <div class="day">목</div>
-              <div class="day">금</div>
-              <div class="day">토</div>
+            <div class="todo-board-column">
+              <div class="todo-board-column-header">
+                <h3>진행 중</h3>
+                <span class="progress-list-count">0</span>
+              </div>
+              <ul class="progress-list"></ul>
             </div>
-            <div class="dates"></div>
+            <div class="todo-board-column">
+              <div class="todo-board-column-header">
+                <h3>완료함</h3>
+                <span class="done-list-count">0</span>
+              </div>
+              <ul class="done-list"></ul>
+            </div>
           </div>
           <div class="today-progress">
     <div class="progress-info">
@@ -84,10 +223,6 @@
       0 / 0개 완료
     </p>
         </section>
-        <section></section>
-      </article>
-      <article>
-        <section></section>
       </article>
     </main>
   </body>
