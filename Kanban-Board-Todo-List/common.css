@@ -1,0 +1,40 @@
+:root {
+  --background: #faf7f0;
+  --card: #ffffff;
+  --point: #a8c49a;
+  --hover: #dae5c7;
+  --text-color: #5c7844;
+  --box-shadow: #e5eedd;
+  --category-green: #a4cb83;
+  --category-blue: #b2c7ef;
+  --category-orange: #fbd59d;
+  --category-pink: #f7dbd5;
+}
+body {
+  background-color: var(--background);
+  margin: 0;
+  padding: 0;
+}
+/**aside 시작**/
+/**aside 끝**/
+
+/**main 시작**/
+/**main 끝**/
+
+/**header 시작**/
+/**header 끝**/
+
+/**form 시작**/
+/**form 끝**/
+
+/**오늘의 할 일 시작**/
+/**오늘의 할 일 끝**/
+
+/**갤린더 시작**/
+/**갤린더 끝**/
+
+/**오늘의 진행률 시작**/
+/**오늘의 진행률 끝**/
+
+/**할 일 보드 시작**/
+/**할 일 보드 끝**/
