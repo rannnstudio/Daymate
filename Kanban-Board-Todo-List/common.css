@@ -1,9 +1,10 @@
 :root {
   --background: #faf7f0;
   --card: #ffffff;
-  --point: #a8c49a;
+  --sub-background: #eff0e2;
+  --card-background: #a8c49a;
   --hover: #dae5c7;
-  --text-color: #5c7844;
+  --button: #5c7844;
   --box-shadow: #e5eedd;
   --category-green: #a4cb83;
   --category-blue: #b2c7ef;
@@ -15,10 +16,14 @@ body {
   margin: 0;
   padding: 0;
 }
+main {
+  padding: 20px;
+}
 /**aside 시작**/
 /**aside 끝**/
 
 /**main 시작**/
+
 /**main 끝**/
 
 /**header 시작**/
@@ -39,34 +44,115 @@ body {
 /**할 일 보드 시작**/
 .todo-board {
   padding: 20px;
+  max-width: 1172px;
+  max-height: 448px;
+  margin: 0 auto;
+  border: 1px solid #00000040;
+  border-radius: 10px;
+  background-color: var(--card);
 }
 .todo-board-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  width: 100%;
-  margin-bottom: 20px;
+  max-width: 1132px;
+  max-height: 64px;
+  padding-bottom: 20px;
+}
+.todo-board-header {
+  display: flex;
+  justify-content: space-between;
+}
+.todo-board-header-start {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.todo-board-header-start p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0px;
 }
 .todo-board-view-options {
   display: flex;
+  width: 184px;
+  height: 40px;
+  gap: 10px;
+  padding: 4px;
+  background-color: var(--sub-background);
+  border-radius: 30px;
+}
+.todo-board-header h2 {
+  display: flex;
+  align-items: center;
+  margin: 0px;
+  font-size: 24px;
+  font-weight: bold;
+}
+.todo-board-header svg {
+  width: 24px;
+  height: 24px;
+  gap: 10px;
+  margin: 0px;
 }
 .todo-board-button-a,
 .todo-board-button-b {
-  width: 200px;
-  height: 40px;
+  display: flex;
+  background-color: var(--card);
+  border: none;
+  align-items: center;
+  font-size: 16px;
+  gap: 5px;
+  padding: 5px 14px 5px 15px;
+  border-radius: 30px;
+}
+.todo-board-button-text {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background-color: var(--point);
-  border: none;
-  border-radius: 5px;
-  padding: 5px 10px;
-  margin-left: 10px;
-  cursor: pointer;
+  margin: 0px;
 }
 .todo-board-icon {
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
+  width: 17px;
+  height: 16px;
+  margin: 0px;
+}
+
+/**할일보드 아래 3칸**/
+
+.todo-board-columns {
+  display: flex;
+  /*justify-content: space-between;*/
+  gap: 12px;
+}
+.todo-board-column {
+  flex: 1;
+  max-width: 363px;
+  min-width: 329px;
+  background-color: var(--card);
+  border-radius: 10px;
+  box-shadow: 0px 4px 4px #00000040;
+}
+.todo-board-column-header {
+  max-width: 363px;
+  height: 54px;
+  padding-left: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: var(--sub-background);
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+}
+.todo-board-column h3 {
+  margin: 0px;
+  font-size: 18px;
+  font-weight: bold;
+}
+.todo-board-column ul {
+  height: 275px;
+  list-style: none;
+  padding: 0px;
+  margin: 0px;
 }
 /**할 일 보드 끝**/
