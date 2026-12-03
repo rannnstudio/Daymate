@@ -33,7 +33,7 @@
             <a href="#" class="nav-item"><svg></svg> 캘린더</a>
           </li>
           <li>
-            <a href="#"><svg></svg> 완료한 일</a>
+            <a href="#" class="nav-item"><svg></svg> 완료한 일</a>
           </li>
         </ul>
       </nav>
@@ -60,7 +60,7 @@
         </section>
         <section>
           <!-- 할일 검색 -->
-          <form id="search-form" class="row"> 
+          <form id="search-form" class="row">
             <input
               id="search-input"
               placeholder="할 일을 검색해보세요!"
@@ -69,117 +69,115 @@
             <svg></svg>
           </form>
           <div>
-            <buttion><svg></svg></buttion>
+            <button type="button"><svg></svg></button>
           </div>
           <div>
-            <button><svg></svg></button>
+            <button type="button"><svg></svg></button>
           </div>
         </section>
-        <section>
-        <div>
-          <!-- 배경 이미지: 248 × 364px -->
-          <figure>
-            <img src="" , alt="오늘도 좋은 하루 보내세요" />
-          </figure>
-          <article>
-            <!-- 할일 추가하기: 561 × 364px -->
-            <div>
-              <h3><svg></svg>오늘의 할 일</h3>
-              <span></span> 
+        <section class="today-todo">
+          <div>
+            <!-- 배경 이미지: 248 × 364px -->
+            <figure>
+              <img src="" alt="오늘도 좋은 하루 보내세요" />
+            </figure>
+            <article class="today-todo">
+              <!-- 할일 추가하기: 561 × 364px -->
+              <div class="today-todo-header">
+                <h3><svg></svg>오늘의 할 일</h3>
+                <span class="today-total"></span>
+              </div>
+              <ul class="today-todo-list"></ul>
+              <button type="button" class="add-todo-btn">
+                + 할 일 추가하기
+              </button>
+            </article>
+          </div>
+          <section class="calendar-area" aria-label="달력 및 진행률">
+            <!-- 캘린더: 340 × 236px -->
+            <div class="calendar">
+              <!-- 캘린더 헤더: 325 × 30px -->
+              <div class="header">
+                <div class="year-month" aria-live="polite"></div>
+
+                <!-- 달력 이동 버튼 -->
+                <div class="nav">
+                  <button
+                    type="button"
+                    class="nav-btn go-prev"
+                    aria-label="이전 달"
+                  >
+                    <img src="./icons/left_icon.svg" alt="" />
+                  </button>
+                  <button
+                    type="button"
+                    class="nav-btn go-next"
+                    aria-label="다음 달"
+                  >
+                    <img src="./icons/right_icon.svg" alt="" />
+                  </button>
+                </div>
+              </div>
+
+              <!-- 요일 및 날짜 영역: 310 × 185px -->
+              <div class="calendar-body">
+                <!-- 요일 -->
+                <div class="days">
+                  <div class="day">일</div>
+                  <div class="day">월</div>
+                  <div class="day">화</div>
+                  <div class="day">수</div>
+                  <div class="day">목</div>
+                  <div class="day">금</div>
+                  <div class="day">토</div>
+                </div>
+                <!-- JavaScript에서 날짜 생성 -->
+                <div class="dates"></div>
+              </div>
             </div>
-            <ul></ul>
-            <button>+ 할 일 추가하기</button>
-          </article>
-        </div>
-        <section class="calendar-area" aria-label="달력 및 진행률">
+            <!-- 오늘의 진행률: 340 × 104px -->
+            <div class="today-progress">
+              <div class="progress-info">
+                <h2>오늘의 진행률</h2>
+                <span class="progress-percent">0%</span>
+              </div>
 
-  <!-- 캘린더: 340 × 236px -->
-  <div class="calendar">
+              <!-- 진행률 막대 -->
+              <progress
+                class="progress-bar"
+                value="0"
+                max="100"
+                aria-label="오늘의 진행률"
+              ></progress>
 
-    <!-- 캘린더 헤더: 325 × 30px -->
-    <div class="header">
-
-      <div class="year-month" aria-live="polite"></div>
-
-      <!-- 달력 이동 버튼 -->
-      <div class="nav">
-        <button
-  type="button"
-  class="nav-btn go-prev"
-  aria-label="이전 달"
->
-  <img src="./icons/left_icon.svg" alt="" />
-</button>
-<button
-  type="button"
-  class="nav-btn go-next"
-  aria-label="다음 달"
->
-  <img src="./icons/right_icon.svg" alt="" />
-</button>
-      </div>
-
-    </div>
-
-    <!-- 요일 및 날짜 영역: 310 × 185px -->
-    <div class="calendar-body">
-
-      <!-- 요일 -->
-      <div class="days">
-        <div class="day">일</div>
-        <div class="day">월</div>
-        <div class="day">화</div>
-        <div class="day">수</div>
-        <div class="day">목</div>
-        <div class="day">금</div>
-        <div class="day">토</div>
-      </div>
-
-      <!-- JavaScript에서 날짜 생성 -->
-      <div class="dates"></div>
-
-      </div>
-
-      </div>
-
-  <!-- 오늘의 진행률: 340 × 104px -->
-  <div class="today-progress">
-
-    <div class="progress-info">
-      <h2>오늘의 진행률</h2>
-      <span class="progress-percent">0%</span>
-    </div>
-
-    <!-- 진행률 막대 -->
-    <progress
-      class="progress-bar"
-      value="0"
-      max="100"
-      aria-label="오늘의 진행률"
-    ></progress>
-
-    <!-- 완료 개수 -->
-    <p class="progress-count" role="status">
-      0 / 0개 완료
-    </p>
-       </article>
-    </div>
+              <!-- 완료 개수 -->
+              <p class="progress-count" role="status">0 / 0개 완료</p>
+            </div>
+          </section>
+        </section>
+      </article>
       <article>
         <!-- 할일 보드 전체: 1173 × 448px -->
         <section class="todo-board">
           <!-- 할 일 보드 제목: 1173 × 64px -->
           <div class="todo-board-top">
-           <div class="todo-board-header">
-             <div class="todo-board-header-start">
-              <h2><svg></svg>할 일 보드</h2>
-              <p class="todo-board-description">
-                 할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
-              </p>
-             </div> 
+            <div class="todo-board-header">
+              <div class="todo-board-header-start">
+                <h2><svg></svg>할 일 보드</h2>
+                <p class="todo-board-description">
+                  할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+                </p>
+              </div>
             </div>
             <div class="todo-board-view-options">
-              <button class="todo-board-button-a"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">보드</span></button>
-              <button class="todo-board-button-b"><svg class="todo-board-icon"></svg><span class="todo-board-button-text">목록</span></button>
+              <button type="button" class="todo-board-button-a">
+                <svg class="todo-board-icon"></svg
+                ><span class="todo-board-button-text">보드</span>
+              </button>
+              <button class="todo-board-button-b">
+                <svg class="todo-board-icon"></svg
+                ><span class="todo-board-button-text">목록</span>
+              </button>
             </div>
           </div>
           <div class="todo-board-columns">
@@ -211,6 +209,98 @@
         </section>
       </article>
     </main>
+    <!-- 할일 추가하기 모달-->
+    <section
+      id="todo-modal"
+      class="modal"
+      role="dialog"
+      aria-hidden="true"
+      aria-labelledby="todo-modal-title"
+      hidden
+    >
+      <div class="modal-box">
+        <header class="modal-header">
+          <div class="modal-title-gruoup">
+            <svg class="modal-logo"></svg>
+            <div>
+              <h3 id="todo-modal-title">할 일 추가하기</h3>
+              <p class="modal-subtitle">새로운 할 일을 등록해보세요.</p>
+            </div>
+          </div>
+          <button id="todo-modal-close" class="modal-close" type="button">
+            <svg></svg>
+          </button>
+        </header>
+
+        <!-- 할일 추가하기 폼 -->
+        <form>
+          <div class="modal-content">
+            <label for="todo-title"
+              ><strong>제목</strong><span class="required">*</span></label
+            >
+            <input
+              type="text"
+              id="todo-title"
+              name="todo-title"
+              placeholder="할 일 제목을 입력해주세요."
+              required
+            />
+
+            <!-- 상세 내용 -->
+            <div class="modal-content">
+              <label for="todo-description"><strong>상세 내용</strong></label>
+              <textarea
+                id="todo-description"
+                name="todo-description"
+                rows="3"
+                placeholder="메모를 입력해 주세요.(선택사항)"
+              ></textarea>
+            </div>
+
+            <!-- 카테고리 선택 -->
+            <div class="modal-content">
+              <label for="todo-category"><strong>카테고리</strong></label>
+              <select id="todo-category" name="todo-category">
+                <option value="">카테고리를 선택하세요.</option>
+                <option value="Work">Work</option>
+                <option value="Study">Study</option>
+                <option value="Personal">Personal</option>
+                <option value="Health">Health</option>
+              </select>
+            </div>
+
+            <!-- 날짜와 시간 -->
+            <div>
+              <label for="todo-due-date">마감일</label>
+              <input
+                type="date"
+                id="todo-due-date"
+                name="todo-due-date"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="modal-actions">
+            <button
+              id="todo-modal-cancel"
+              type="button"
+              class="modal-submit-btn"
+            >
+              취소
+            </button>
+            <button
+              id="todo-modal-submit"
+              type="submit"
+              class="modal-submit-btn"
+            >
+              + 추가하기
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <footer></footer>
   </body>
-  <footer></footer>
 </html>
