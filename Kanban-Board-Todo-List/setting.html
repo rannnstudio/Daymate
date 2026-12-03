@@ -17,13 +17,15 @@
           <h1 class="header-title">DAYMATE</h1>
         </a>
       </div>
-      <form id="search-form" class="row">
+      <form form id="search-form" class="row" role="search">
         <input
+          type="search"
           id="search-input"
+          name="search"
           placeholder="할 일을 검색해보세요!"
-          aria-label="검색어"
+          aria-label="할 일 검색"
         />
-        <svg class="search-icon"></svg>
+        <svg class="search-icon" aria-hidden="true"></svg>
       </form>
       <div class="header-buttons">
         <button type="button" aria-label="알림">
@@ -35,7 +37,7 @@
       </div>
     </header>
     <!-- 이동 목록 -->
-    <nav class="nav">
+    <nav class="header-nav">
       <div class="nav-logo">
         <ul>
           <li class="nav-item">
