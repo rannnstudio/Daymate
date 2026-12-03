@@ -1,0 +1,10 @@
+.calendar-page .days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+
+.calendar-page .dates {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
