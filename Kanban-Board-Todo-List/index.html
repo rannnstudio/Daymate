@@ -4,9 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>todo-list</title>
-    <link rel="stylesheet" href="../css/common.css" />
-    <link rel="stylesheet" href="../css/style.css" />
-    <script src="../js/script.js" defer></script>
+    <link rel="stylesheet" href="./css/common.css" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script src="./js/script.js" defer></script>
   </head>
   <body>
     <aside class="sidebar">
@@ -104,28 +104,19 @@
       <!-- 달력 이동 버튼 -->
       <div class="nav">
         <button
-          type="button"
-          class="nav-btn go-prev"
-          aria-label="이전 달"
-        >
-          &lt;
-        </button>
-
-        <button
-          type="button"
-          class="nav-btn go-today"
-          aria-label="오늘 날짜로 이동"
-        >
-          Today
-        </button>
-
-        <button
-          type="button"
-          class="nav-btn go-next"
-          aria-label="다음 달"
-        >
-          &gt;
-        </button>
+  type="button"
+  class="nav-btn go-prev"
+  aria-label="이전 달"
+>
+  <img src="./icons/left_icon.svg" alt="" />
+</button>
+<button
+  type="button"
+  class="nav-btn go-next"
+  aria-label="다음 달"
+>
+  <img src="./icons/right_icon.svg" alt="" />
+</button>
       </div>
 
     </div>
