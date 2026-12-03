@@ -374,7 +374,8 @@ main {
   align-items: center;
   max-width: 1132px;
   max-height: 64px;
-  padding-bottom: 20px;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
 }
 .todo-board-header {
   display: flex;
@@ -383,7 +384,8 @@ main {
 .todo-board-header-start {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: center;
+  gap: 2px;
 }
 .todo-board-header-start p {
   display: flex;
@@ -404,12 +406,14 @@ main {
   display: flex;
   align-items: center;
   margin: 0px;
-  font-size: 24px;
+  font-size: 20px;
   font-weight: bold;
+  gap: 10px;
 }
-.todo-board-header svg {
-  width: 24px;
-  height: 24px;
+.todo-board-header-start img {
+  display: flex;
+  width: 22px;
+  height: 20px;
   gap: 10px;
   margin: 0px;
 }
@@ -423,15 +427,11 @@ main {
   gap: 5px;
   padding: 5px 14px 5px 15px;
   border-radius: 30px;
+  margin: 0px;
 }
 .todo-board-button-text {
   display: flex;
   align-items: center;
-  margin: 0px;
-}
-.todo-board-icon {
-  width: 17px;
-  height: 16px;
   margin: 0px;
 }
 
@@ -461,9 +461,17 @@ main {
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
+.todo-board-column-header img {
+  display: flex;
+  width: 20px;
+  height: 20px;
+}
 .todo-board-column h3 {
+  display: flex;
+  align-items: center;
   margin: 0px;
-  font-size: 18px;
+  gap: 12px;
+  font-size: 20px;
   font-weight: bold;
 }
 .todo-board-column ul {
@@ -471,5 +479,9 @@ main {
   list-style: none;
   padding: 0px;
   margin: 0px;
+}
+.todo-board-icon {
+  margin: 0px;
+  color: var(--sub-background);
 }
 /**할 일 보드 끝**/
