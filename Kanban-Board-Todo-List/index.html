@@ -11,6 +11,7 @@
   <body>
     <aside class="sidebar">
       <header class="sidebar-header">
+        <!-- 로고: 220 x 120 -->
         <a href="index.html" class="logo">
           <svg></svg>
           <div>
@@ -20,6 +21,7 @@
         </a>
       </header>
       <nav class="sidebar-nav">
+        <!-- 목록 이동: 220 × 244px gap:5px-->
         <ul class="nav-list">
           <li>
             <a href="#" class="nav-item active"><svg></svg> 오늘 할 일</a>
@@ -36,6 +38,7 @@
         </ul>
       </nav>
       <section class="category-section">
+        <!-- 카테고리 색상: 320 × 176px -->
         <h2>카테고리</h2>
         <ul class="category-list">
           <li class="category-item"><svg></svg> Work</li>
@@ -49,12 +52,14 @@
       <article>
         <section>
           <header>
+            <!-- 사이트 제목: 368 × 96px -->
             <p></p>
             <h2>좋은 하루예요, 지민님!</h2>
             <p>오늘도 작은 실천으로, 더 나은 하루를 만들어가요.</p>
           </header>
         </section>
         <section>
+          <!-- 할일 검색 -->
           <form id="search-form" class="row"> 
             <input
               id="search-input"
@@ -72,10 +77,12 @@
         </section>
         <section>
         <div>
+          <!-- 배경 이미지: 248 × 364px -->
           <figure>
             <img src="" , alt="오늘도 좋은 하루 보내세요" />
           </figure>
           <article>
+            <!-- 할일 추가하기: 561 × 364px -->
             <div>
               <h3><svg></svg>오늘의 할 일</h3>
               <span></span> 
@@ -167,7 +174,9 @@
        </article>
     </div>
       <article>
+        <!-- 할일 보드 전체: 1173 × 448px -->
         <section class="todo-board">
+          <!-- 할 일 보드 제목: 1173 × 64px -->
           <div class="todo-board-top">
            <div class="todo-board-header">
              <div class="todo-board-header-start">
@@ -184,6 +193,7 @@
           </div>
           <div class="todo-board-columns">
             <div class="todo-board-column">
+              <!-- 해야할 일: 375 × 329px -->
               <div class="todo-board-column-header">
                 <h3>해야 할 일</h3>
                 <span class="todo-board-column-count">0</span>
@@ -191,6 +201,7 @@
               <ul class="todo-list"></ul>
             </div>
             <div class="todo-board-column">
+              <!-- 진행 중: 375 × 329px -->
               <div class="todo-board-column-header">
                 <h3>진행 중</h3>
                 <span class="progress-list-count">0</span>
@@ -198,6 +209,7 @@
               <ul class="progress-list"></ul>
             </div>
             <div class="todo-board-column">
+              <!-- 완료한 일: 375 × 329px -->
               <div class="todo-board-column-header">
                 <h3>완료함</h3>
                 <span class="done-list-count">0</span>
@@ -205,24 +217,6 @@
               <ul class="done-list"></ul>
             </div>
           </div>
-          <div class="today-progress">
-    <div class="progress-info">
-      <h2>오늘의 진행률</h2>
-      <span class="progress-percent">0%</span>
-    </div>
-
-    <!-- 진행률 막대 -->
-    <progress
-      class="progress-bar"
-      value="0"
-      max="100"
-      aria-label="오늘의 진행률"
-    ></progress>
-
-    <!-- 완료 개수 -->
-    <p class="progress-count" role="status">
-      0 / 0개 완료
-    </p>
         </section>
       </article>
     </main>
