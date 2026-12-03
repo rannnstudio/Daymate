@@ -163,20 +163,32 @@
           <div class="todo-board-top">
             <div class="todo-board-header">
               <div class="todo-board-header-start">
-                <h2><svg></svg>할 일 보드</h2>
+                <div>
+                  <img src="./icons/panel_icon.svg" />
+                  <h2>할 일 보드</h2>
+                </div>
                 <p class="todo-board-description">
                   할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+                </p>
+                <p class="todo-board-description-mob">
+                  할 일을 단계별로 관리해요.
                 </p>
               </div>
             </div>
             <div class="todo-board-view-options">
-              <button type="button" class="todo-board-button-a">
-                <svg class="todo-board-icon"></svg
-                ><span class="todo-board-button-text">보드</span>
+              <button class="todo-board-button-a">
+                <img
+                  src="./icons/panel_icon.svg"
+                  class="todo-board-button-icon"
+                  alt="보드"
+                /><span class="todo-board-button-text">보드</span>
               </button>
               <button class="todo-board-button-b">
-                <svg class="todo-board-icon"></svg
-                ><span class="todo-board-button-text">목록</span>
+                <img
+                  src="./icons/list_icon.svg"
+                  class="todo-board-button-icon"
+                  alt="목록"
+                /><span class="todo-board-button-text">목록</span>
               </button>
             </div>
           </div>
@@ -184,26 +196,65 @@
             <div class="todo-board-column">
               <!-- 해야할 일: 375 × 329px -->
               <div class="todo-board-column-header">
+                <img
+                  src="./icons/todo_state.svg"
+                  class="todo-board-icon"
+                  alt="해야 할 일"
+                />
                 <h3>해야 할 일</h3>
-                <span class="todo-board-column-count">0</span>
+                <img
+                  src="./icons/up_icon.svg"
+                  class="todo-board-icon-button"
+                  alt="열림버튼"
+                />
               </div>
               <ul class="todo-list"></ul>
+              <button class="todo-board-column-plus-button">
+                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                추가
+              </button>
             </div>
             <div class="todo-board-column">
               <!-- 진행 중: 375 × 329px -->
               <div class="todo-board-column-header">
+                <img
+                  src="./icons/ing_state.svg"
+                  class="todo-board-icon"
+                  alt="진행 중"
+                />
                 <h3>진행 중</h3>
-                <span class="progress-list-count">0</span>
+                <img
+                  src="./icons/up_icon.svg"
+                  class="todo-board-icon-button"
+                  alt="열림버튼"
+                />
               </div>
               <ul class="progress-list"></ul>
+              <button class="todo-board-column-plus-button">
+                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                추가
+              </button>
             </div>
             <div class="todo-board-column">
               <!-- 완료한 일: 375 × 329px -->
               <div class="todo-board-column-header">
+                <img
+                  src="./icons/finish_state.svg"
+                  class="todo-board-icon"
+                  alt="완료함"
+                />
                 <h3>완료함</h3>
-                <span class="done-list-count">0</span>
+                <img
+                  src="./icons/up_icon.svg"
+                  class="todo-board-icon-button"
+                  alt="열림버튼"
+                />
               </div>
               <ul class="done-list"></ul>
+              <button class="todo-board-column-plus-button">
+                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                추가
+              </button>
             </div>
           </div>
         </section>
