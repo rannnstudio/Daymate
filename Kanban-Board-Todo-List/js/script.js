@@ -160,7 +160,7 @@ $(".calendar .go-next").addEventListener("click", () => {
 });
 
 // 오늘 날짜로 이동
-$(".calendar .go-today").addEventListener("click", () => {
+$(".calendar .go-today")?.addEventListener("click", () => {
   const now = new Date();
 
   calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
