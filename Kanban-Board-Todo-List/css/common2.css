@@ -1,15 +1,18 @@
 :root {
+  --main: #e5eedd;
+  --sub-main: #eff0e2;
+  --work: #fbd59d;
+  --study: #f7dbd5;
+  --logo-text: #111111;
+  --main-text: #333333;
+  --personal: #b2c7ef;
+  --health: #a4cb83;
   --background: #faf7f0;
   --card: #ffffff;
-  --sub-background: #eff0e2;
-  --card-background: #a8c49a;
-  --hover: #dae5c7;
-  --button: #5c7844;
-  --box-shadow: #e5eedd;
-  --category-green: #a4cb83;
-  --category-blue: #b2c7ef;
-  --category-orange: #fbd59d;
-  --category-pink: #f7dbd5;
+  --delete: #d34b4b;
+  --cancel: #eceaed;
+  --button: #e8e9d7;
+  --divider: #d9d9d9;
 }
 body {
   background-color: var(--background);
@@ -21,8 +24,11 @@ main {
 }
 
 /*main*/
-.service-main {
-  padding: 20px;
+.service-herder {
+  padding-bottom: 24px;
+}
+.service-all-main {
+  gap: 38px;
 }
 /*서비스 정보 헤더*/
 .service-herder-moum {
@@ -31,6 +37,7 @@ main {
   width: auto;
   height: 40px;
   gap: 10px;
+  padding-bottom: 3px;
 }
 .service-main-herder {
   display: flex;
@@ -48,72 +55,128 @@ main {
 .service-all-main {
   display: flex;
   flex-direction: column;
+  max-width: 1155px;
 }
+
 /*버전*/
 
 .service-main-colum {
   display: flex;
   flex-direction: row;
+  gap: 35px;
+  box-sizing: border-box;
 }
 
 .service-bergen {
   display: flex;
   width: 100%;
+  max-width: 580px;
+  max-height: 320px;
   flex-direction: column;
   align-items: center;
-  background-color: var(--box-shadow);
+  background-color: var(--card);
   border-radius: 20px;
   padding: 30px;
-  gap: 10px;
+  box-sizing: border-box;
 }
 .service-bergen h3 {
-  font-size: 30px;
+  display: flex;
+  font-size: 26px;
   margin: 0px;
+  width: 219px;
+  height: 35px;
+  justify-content: center;
+  align-items: center;
 }
 .service-bergen img {
   display: flex;
-  width: 100px;
-  height: 100px;
+  width: 140px;
+  height: 140px;
 }
 .service-bergen p {
   display: flex;
   margin: 0px;
+  font-size: 20px;
+  width: 219px;
+  height: 27px;
+  justify-content: center;
+  align-items: center;
 }
 
 /*내용*/
+
 .service-main-neyong {
   display: flex;
   flex-direction: column;
-  background-color: var(--box-shadow);
-  padding: 15px;
-  gap: 10px;
+  width: 100%;
+  height: 100%;
+  max-width: 1155px;
+  min-height: 151px;
+  background-color: var(--card);
+  padding: 40px 30px;
   border-radius: 20px;
+  box-sizing: border-box;
+}
+.service-main-neyong div {
+  border-left: 2px solid var(--health);
+  padding-left: 8px;
+  height: 74px;
 }
 .service-main-neyong h3 {
   display: flex;
   margin: 0px;
+  font-size: 26px;
+  padding-bottom: 5px;
 }
 .service-main-neyong p {
   margin: 0px;
+  font-size: 18px;
+  height: 25px;
 }
 
 /*버톤*/
 .service-main {
-  background-color: var(--box-shadow);
+  box-sizing: border-box;
+  background-color: var(--card);
   border-radius: 20px;
-  height: 320px;
   width: 100%;
+  height: 320px;
+  max-width: 535px;
+  max-height: 320px;
+  padding: 38px 35px;
 }
 .service-main div {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 15px;
   margin: 0px;
-  padding-top: 20px;
-  padding-bottom: 20px;
+}
+.service-main-1 {
+  width: 100%;
+  height: 100%;
+  max-width: 476px;
+  max-height: 65px;
+  margin: 0px;
+  padding-bottom: 25px;
+}
+.service-main-2 {
+  width: 100%;
+  height: 100%;
+  max-width: 476px;
+  max-height: 65px;
+  margin: 0px;
+  padding-bottom: 25px;
+}
+.service-main-3 {
+  width: 100%;
+  height: 100%;
+  max-width: 476px;
+  max-height: 65px;
+  margin: 0px;
 }
 .service-main h3 {
   margin: 0px;
+  font-size: 20px;
 }
 .service-main img {
   width: 24px;
