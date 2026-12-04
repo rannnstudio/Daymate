@@ -1,109 +1,124 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>todo-list</title>
     <link rel="stylesheet" href="./css/common2.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <script src="./js/script.js" defer></script>
-</head>
+  </head>
 
-    <body>
-        <aside class="sidebar">
-            <header class="sidebar-header">
-                <!-- 로고: 220 x 120 -->
-                <a href="./index.html" class="home-logo">
-                    <div class="logo-title">
-                        <h1 class="header-title">DAYMATE</h1>
-                        <p class="logo-subtitle">나만의 할 일 플래너</p>
-                    </div>
-                </a>
-            </header>
+  <body>
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <!-- 로고: 220 x 120 -->
+        <a href="./index.html" class="home-logo">
+          <div class="logo-title">
+            <h1 class="header-title">DAYMATE</h1>
+            <p class="logo-subtitle">나만의 할 일 플래너</p>
+          </div>
+        </a>
+      </header>
 
-            <nav class="sidebar-nav">
-                <!-- 목록 이동: 220 × 297px gap:5px-->
-                <ul class="nav-list">
-                    <li>
-                        <a href="./index.html" class="nav-item"><svg></svg> 오늘 할 일</a>
-                    </li>
-                    <li>
-                        <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
-                    </li>
-                    <li>
-                        <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
-                    </li>
-                    <li>
-                        <a href="./service.html" class="nav-item active"><svg></svg> 서비스 정보</a>
-                    </li>
-                    <li>
-                        <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
-                    </li>
-                </ul>
-            </nav>
+      <nav class="sidebar-nav">
+        <!-- 목록 이동: 220 × 297px gap:5px-->
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-item"><svg></svg> 오늘 할 일</a>
+          </li>
+          <li>
+            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+          </li>
+          <li>
+            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+          </li>
+          <li>
+            <a href="./service.html" class="nav-item active"
+              ><svg></svg> 서비스 정보</a
+            >
+          </li>
+          <li>
+            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+          </li>
+        </ul>
+      </nav>
 
-            <section class="category-section">
-                <!-- 카테고리 색상: 220 × 176px -->
-                <h2>카테고리</h2>
-                <ul class="category-list">
-                    <li class="category-item"><svg></svg> Work</li>
-                    <li class="category-item"><svg></svg> Study</li>
-                    <li class="category-item"><svg></svg> Personal</li>
-                    <li class="category-item"><svg></svg> Health</li>
-                </ul>
-            </section>
+      <section class="category-section">
+        <!-- 카테고리 색상: 220 × 176px -->
+        <h2>카테고리</h2>
+        <ul class="category-list">
+          <li class="category-item"><svg></svg> Work</li>
+          <li class="category-item"><svg></svg> Study</li>
+          <li class="category-item"><svg></svg> Personal</li>
+          <li class="category-item"><svg></svg> Health</li>
+        </ul>
+      </section>
 
-            <svg class="nav-img"></svg>
+      <svg class="nav-img"></svg>
+    </aside>
 
-        </aside>
+    <main>
+      <div class="main-header-search">
+        <form id="search-form" class="row">
+          <input
+            id="search-input"
+            placeholder="할 일을 검색해보세요!"
+            aria-label="검색어"
+          />
+          <svg></svg>
+        </form>
 
-        <main>
-            <div class="main-header-search">
-                <form id="search-form" class="row">
-                    <input id="search-input" placeholder="할 일을 검색해보세요!" aria-label="검색어"/>
-                    <svg></svg>
-                </form>
+        <button type="button"><svg></svg></button>
+        <button type="button"><svg></svg></button>
+      </div>
 
-                <button type="button"><svg></svg></button>
-                <button type="button"><svg></svg></button>
+      <section class="service-herder">
+        <div class="service-herder-moum">
+          <img src="./icons/info_icon.svg" class="service-main-herder" />
+          <h2>서비스 정보</h2>
+        </div>
+        <p class="service-herder-text">DAYMATE에 대한 정보를 확인해요.</p>
+      </section>
+
+      <section class="service-all-main">
+        <div class="service-main-colum">
+          <div class="service-bergen">
+            <img src=".//images/DAYMMATE 로고.svg" />
+            <h3>DAYMATE</h3>
+            <p>버전 1.0.0</p>
+          </div>
+
+          <div class="service-main">
+            <div class="service-main-1">
+              <img src="./icons/announcement_icon.svg" />
+              <h3>공지사항</h3>
+              <img src="./icons/right_icon.svg" class="service-main-icon" />
             </div>
 
-            <section>
-                <div class="service-herder-moum">
-                    <img src="./icons/info_icon.svg" class="service-main-herder">
-                    <h2>서비스 정보</h2>
-                </div>
-                <p class="service-herder-text">DAYMATE에 대한 정보를 확인해요.</p>
-            </section>
+            <div class="service-main-2">
+              <img src="./icons/question_icon.svg" />
+              <h3>자주 묻는 질문</h3>
+              <img src="./icons/right_icon.svg" class="service-main-icon" />
+            </div>
 
-            <section class="service-all-main"> 
-                <div class="service-main-colum">
-                    <div class="service-bergen">
-                        <img src="./icons/bi_gear.svg">
-                        <h3>DAYMATE</h3>
-                        <p>버전 1.0.0</p>
-                    </div>
-                    <div class="service-main">
-                        <img src="./icons/notice_icon.svg" >
-                        <h3>공지사항</h3>
-                        <img src="./icons/right_icon.svg" class="service-main-icon">
-                    </div>
-                    <div>
-                        <img src="">
-                        <h3>자주 묻는 질문</h3>
-                        <img src="./icons/right_icon.svg" class="service-main-icon">
-                    </div>
-                    <div>
-                        <img src="./icons/mail_icon.svg">
-                        <h3>문의하기</h3>
-                        <img src="./icons/right_icon.svg" class="service-main-icon">
-                    </div>
-                </div>
-                <div class="service-main-neyong">
-                    <h3>DAYMATE</h3>
-                    <p>일상을 더 체계적이고, 더 가볍게 관리할 수 있도록<br>도와주는 할 일 관리 서비스입니다.</p>
-                </div>
-            </section>
-        </main>
-    </body>
+            <div class="service-main-3">
+              <img src="./icons/mail_icon.svg" />
+              <h3>문의하기</h3>
+              <img src="./icons/right_icon.svg" class="service-main-icon" />
+            </div>
+          </div>
+        </div>
+        <div class="service-main-neyong">
+          <div>
+            <h3>DAYMATE</h3>
+            <p>
+              일상을 더 체계적이고, 더 가볍게 관리할 수 있도록 도와주는 할 일
+              관리 서비스입니다.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
