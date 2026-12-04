@@ -25,6 +25,10 @@
   box-sizing: border-box;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
   display: flex;
   background-color: var(--background);
@@ -202,4 +206,286 @@ main {
   bottom: 0;
   left: 0;
   pointer-events: none;
+}
+
+/* 검색창 */
+.search-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1172px;
+  gap: 24px;
+  padding-bottom: 26px;
+  padding-top: 26px;
+}
+.search-box {
+  display: flex;
+  width: 320px;
+  height: 44px;
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  align-items: center;
+  background-color: white;
+  padding: 5px 16px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.search-box button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.search-box img {
+  flex-shrink: 0;
+  width: 24;
+  height: 24;
+}
+.serch-header-button-moum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-header-button-bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0px;
+}
+.search-header-button-bell img {
+  width: 30px;
+  height: 30px;
+}
+.search-header-button-profile {
+  background: transparent;
+  border: 1px solid var(--study);
+  width: 30px;
+  height: 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  background-color: #fce8e9;
+}
+.search-header-button-profile img {
+  width: 100%;
+  height: 100%;
+}
+
+/* =========================
+   3. 설정 페이지 제목
+========================= */
+.setting-title {
+  display: flex;
+  align-items: top;
+  gap: 10px;
+  padding-bottom: 30px;
+}
+
+/* 제목 아이콘 */
+.setting-icon {
+  width: 40px;
+  height: 40px;
+}
+
+/* 제목 */
+.setting-h2 {
+  margin: 0;
+  font-size: 24px;
+  color: var(--main-text);
+  font-weight: medium;
+}
+
+/* 제목 아래 설명 */
+.setting-description {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+/* =========================
+   설정 카드 공통 디자인
+========================= */
+
+.setting-notice-section {
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+/* 설정 카드 상단 연두색 제목 바 */
+.setting-card-header {
+  display: flex;
+  align-items: center;
+  background-color: var(--sub-main);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  padding: 10px 10px;
+  font-size: 16px;
+  font-weight: medium;
+  color: var(--logo-text);
+  gap: 6px;
+}
+
+/* 설정 카드 제목 아이콘 */
+.setting-section-title-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.setting-category-item,
+.setting-service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 10px;
+}
+
+.setting-etc {
+  align-items: center;
+}
+
+.setting-etc-section {
+  margin-bottom: 20px;
+  background-color: #ffffff;
+  border-radius: 0 0 16px 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  width: 100%;
+}
+
+.setting-card-icon .setting-card-icon .setting-card-icon {
+  width: 24px;
+  height: 24px;
+}
+
+.setting-item-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 10px;
+}
+
+.setting-time-button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+
+  /* 버튼 크기 초기화 */
+  width: auto;
+  height: auto;
+  min-width: 0;
+  min-height: 0;
+  flex: 0 0 auto;
+
+  /* 기본 버튼 스타일 제거 */
+  margin: 0;
+  padding: 4px 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+
+  color: #666;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.setting-explain {
+  gap: 12px;
+  font-size: 14px;
+  font-weight: normal;
+}
+
+.setting-title-h4 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--main-text);
+  font-weight: medium;
+}
+
+.setting-description-p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--sub-text);
+}
+
+.setting-right {
+  width: 24px;
+  height: 24px;
+}
+
+#todo-alarm-toggle,
+#due-date-alarm-toggle {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  background-color: #ccc; /* OFF 상태 */
+  cursor: pointer;
+}
+
+#todo-alarm-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+#due-date-alarm-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+.toggle-circle {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: white;
+  transition: transform 0.2s;
+}
+
+#todo-alarm-toggle.active,
+#due-date-alarm-toggle.active {
+  background-color: #86aa68;
+}
+
+#todo-alarm-toggle.active .toggle-circle,
+#due-date-alarm-toggle.active .toggle-circle {
+  transform: translateX(14px);
+}
+
+#todo-alarm-toggle:focus-visible,
+#due-date-alarm-toggle:focus-visible {
+  outline: 2px solid #4c7435;
+  outline-offset: 3px;
 }
