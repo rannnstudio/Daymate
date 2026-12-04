@@ -120,7 +120,7 @@ main {
 .service-main-neyong div {
   border-left: 2px solid var(--health);
   padding-left: 8px;
-  height: 74px;
+  height: auto;
 }
 .service-main-neyong h3 {
   display: flex;
@@ -131,7 +131,7 @@ main {
 .service-main-neyong p {
   margin: 0px;
   font-size: 18px;
-  height: 25px;
+  height: 3x;
 }
 
 /*버톤*/
