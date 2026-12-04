@@ -105,6 +105,16 @@ function renderCalendar() {
     cell.type = "button";
     cell.dataset.date = date;
 
+    // 해당 날짜에 등록된 할 일이 있는지 확인
+    const hasTodo = state.todos.some((todo) => {
+      return todo.dueDate === date;
+    });
+
+    // 할 일이 있는 날짜에만 점 표시
+    if (hasTodo) {
+      cell.classList.add("has-todo");
+    }
+
     cell.setAttribute("aria-label", `${prettyDate(date)} 할 일 보기`);
 
     cell.setAttribute("aria-pressed", String(state.date === date));
@@ -118,11 +128,6 @@ function renderCalendar() {
     // 선택한 날짜 강조
     if (state.date === date) {
       cell.classList.add("selected");
-    }
-
-    // 할 일이 있는 날짜에 점 표시
-    if (state.todos.some((todo) => todo.dueDate === date)) {
-      cell.append(element("span", "", "dot"));
     }
 
     cells.push(cell);
