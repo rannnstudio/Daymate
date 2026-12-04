@@ -1,18 +1,24 @@
 :root {
-  --main: #e5eedd;
+  --main: #dae5c7;
   --sub-main: #eff0e2;
-  --work: #fbd59d;
-  --study: #f7dbd5;
   --logo-text: #111111;
   --main-text: #333333;
-  --personal: #b2c7ef;
-  --health: #a4cb83;
   --background: #faf7f0;
   --card: #ffffff;
-  --delete: #d34b4b;
-  --cancel: #eceaed;
+  --work: #fbd59d;
+  --study: #f7dbd5;
+  --Personal: #b2c7ef;
+  --Health: #a4cb83;
+  --delete-btn: #d34b4b;
+  --cancellation-btn: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
+  /*입력상 클릭 했을 떄 색상*/
+  --input-field: #a8c49a;
+  /* 해야 할 일 색상  */
+  --things-to-do: #86a967;
+  /* 진행 중 색상 */
+  --ongoing: #67C2BB;
 }
 
 body {
@@ -45,61 +51,68 @@ main {
 /**form 끝**/
 
 /**오늘의 할 일 시작**/
+.today-todo{
+  display: flex;
+}
+
+.today-todo-header{
+  background-color: var(--card);
+  width: 539px;
+  height: 364px;
+  border-radius: 16px;
+  padding: 16px 30px;
+}
+
+.todo-title-container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
 /**오늘의 할 일 끝**/
 
-/**갤린더 시작**/
+/** 캘린더 시작 **/
 
-/**캘린더 시작**/
-
-/* 캘린더 컨테이너 */
+/* 캘린더와 오늘의 진행률을 감싸는 영역 */
 .calendar-area {
   display: flex;
   flex-direction: column;
-  gap: 24px;
-
+  gap: 16px;
   width: 100%;
   max-width: 332px;
   min-width: 0;
 }
 
-.calendar {
+/* 캘린더와 오늘의 진행률 공통 스타일 */
+.calendar,
+.today-progress {
   box-sizing: border-box;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: 30px 20px minmax(0, 1fr);
-  gap: 10px;
-
   width: 100%;
   max-width: 332px;
-  height: 240px;
-  padding: 8px;
-
+  min-width: 0;
+  font-family: "Noto Sans", "Noto Sans KR", sans-serif;
   background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px var(--box-shadow);
-
-  container-type: inline-size;
 }
 
-.calendar .calendar-body {
+/* 캘린더 카드 */
+.calendar {
   display: grid;
-  grid-template-rows: 20px minmax(0, 1fr);
-  gap: 4px;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 30px minmax(0, 1fr);
+  gap: 8px;
+  height: 240px;
+  padding: 8px;
+  container-type: inline-size;
 }
 
 /* 캘린더 헤더 */
 .calendar .header {
-  box-sizing: border-box;
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 24px;
   align-items: center;
-
   width: 100%;
   height: 30px;
-  padding: 2px 0;
 }
 
 /* 연도와 월 */
@@ -109,7 +122,7 @@ main {
   text-align: center;
   font-size: 16px;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 22px;
   color: #6b6b6b;
   white-space: nowrap;
 }
@@ -121,20 +134,35 @@ main {
 
 /* 이동 버튼 공통 스타일 */
 .calendar .nav-btn {
-  box-sizing: border-box;
-
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 24px;
   height: 26px;
   padding: 0;
-
   border: none;
   border-radius: 8px;
   background-color: transparent;
-
-  font-family: inherit;
-  font-size: 16px;
-  color: #6b6b6b;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+/* 이동 버튼 SVG 아이콘 */
+.calendar .nav-btn img {
+  display: block;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+/* 이전 달, 다음 달 버튼 호버 */
+.calendar .nav-btn:hover {
+  background-color: #dae5c7;
+}
+
+/* 마우스로 클릭하는 순간 */
+.calendar .nav-btn:active {
+  background-color: #a8c49a;
 }
 
 /* 이전 달 버튼 */
@@ -149,81 +177,93 @@ main {
   grid-row: 1;
 }
 
-/* Today 버튼 숨기기 */
-.calendar .go-today {
-  display: none;
+/* 요일 및 날짜를 감싸는 영역 */
+.calendar .calendar-body {
+  display: grid;
+  grid-template-rows: 22px minmax(0, 1fr);
+  justify-items: center;
+  align-content: center;
+  gap: 6px;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 310px;
+  height: 185px;
+  min-height: 0;
+  margin: 0 auto;
+  padding: 0 10px;
 }
 
 /* 요일과 날짜 공통 배치 */
 .calendar .days,
 .calendar .dates {
-  box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-
+  justify-items: center;
+  align-items: center;
   column-gap: 16px;
-
   width: 100%;
-  max-width: 310px;
+  max-width: 250px;
   min-width: 0;
-  margin: 0 auto;
-  padding: 0 10px;
 }
 
 /* 개별 요일 */
 .calendar .day {
-  text-align: center;
-
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
   font-size: 16px;
   font-weight: 500;
-  line-height: 20px;
+  line-height: 22px;
   color: #6b6b6b;
 }
 
 /* 날짜 전체 배치 */
 .calendar .dates {
-  grid-template-rows: repeat(6, minmax(22px, 1fr));
-  row-gap: 2px;
-
-  justify-items: center;
-  align-items: center;
-  height: 100%;
-  min-height: 0;
+  grid-auto-rows: 22px;
+  align-content: start;
+  row-gap: 6px;
 }
 
 /* 개별 날짜 버튼 */
 .calendar .date {
+  position: relative;
   box-sizing: border-box;
   display: grid;
   place-items: center;
-
   width: 22px;
   height: 22px;
-  min-width: 0;
-  min-height: 0;
   padding: 0;
-
   border: none;
   border-radius: 50%;
   background-color: transparent;
-
   font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
   color: #6b6b6b;
-
   cursor: pointer;
 }
 
+.calendar .date.has-todo::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #86a967;
+  pointer-events: none;
+}
 /* 이전 달과 다음 달 날짜 숨기기 */
 .calendar .date.other {
   visibility: hidden;
 }
 
 /* 마우스를 올렸을 때 */
-.calendar .date:hover,
-.calendar .nav-btn:hover {
+.calendar .date:hover {
   background-color: var(--hover);
 }
 
@@ -245,16 +285,19 @@ main {
   outline-offset: 1px;
 }
 
-/* 반응형: 캘린더 내부 공간이 좁을 때 */
+/* 캘린더 내부 공간이 좁을 때 */
 @container (max-width: 290px) {
   .calendar .days,
   .calendar .dates {
     column-gap: 8px;
+  }
+
+  .calendar .calendar-body {
     padding-inline: 4px;
   }
 }
 
-/* 반응형: 작은 모바일 화면 */
+/* 작은 모바일 화면 */
 @container (max-width: 240px) {
   .calendar .days,
   .calendar .dates {
@@ -267,91 +310,103 @@ main {
   }
 }
 
-/**갤린더 끝**/
+/** 캘린더 끝 **/
 
-/**오늘의 진행률 시작**/
+/** 오늘의 진행률 시작 **/
 
+/* 오늘의 진행률 카드 */
 .today-progress {
-  box-sizing: border-box;
-
-  width: 100%;
-  max-width: 332px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
   height: 108px;
-  padding: 20px;
-
-  background: var(--card);
-  border-radius: 16px;
-  box-shadow: 0 2px 6px var(--box-shadow);
+  padding: 16px 17px 16px 19px;
 }
 
 /* 진행률 제목과 퍼센트 배치 */
-
 .today-progress .progress-info {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
-  margin-bottom: 8px;
+  width: 100%;
+  height: 25px;
 }
 
-/* 진행률 제목과 퍼센트 글자 */
-
-.today-progress .progress-info h2,
-.today-progress .progress-percent {
+/* 진행률 제목과 아이콘 배치 */
+.today-progress .progress-info h2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   margin: 0;
-
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
   color: #333333;
+
+  white-space: nowrap;
+}
+
+/* 진행률 SVG 아이콘 */
+.today-progress .progress-info img {
+  display: block;
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+}
+
+/* 진행률 퍼센트 */
+.today-progress .progress-percent {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  color: #333333;
+  white-space: nowrap;
 }
 
 /* 진행률 막대 */
-
 .today-progress .progress-bar {
   appearance: none;
+  -webkit-appearance: none;
   display: block;
-
   width: 100%;
   height: 15px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 100px;
+  background-color: #edece8;
 
-  border: 0;
-  border-radius: 12px;
-  background: #a8c49a;
   overflow: hidden;
 }
 
 /* 진행률 막대 배경 */
-
 .today-progress .progress-bar::-webkit-progress-bar {
-  background: #edece8;
-  border-radius: 12px;
+  background-color: #edece8;
+  border-radius: 100px;
 }
 
-/* Chrome, Eadge, Safari 완료 색상 */
-
+/* Chrome, Edge, Safari 진행 색상 */
 .today-progress .progress-bar::-webkit-progress-value {
-  background: #a8c49a;
-  border-radius: 12px;
+  background-color: #a8c49a;
+  border-radius: 100px;
 }
 
-/* Firefox 완료 색상 */
-
+/* Firefox 진행 색상 */
 .today-progress .progress-bar::-moz-progress-bar {
-  background: #a8c49a;
-  border-radius: 12px;
+  background-color: #a8c49a;
+  border-radius: 100px;
 }
 
 /* 완료된 할 일 개수 */
-
 .today-progress .progress-count {
-  margin: 6px 0 0;
-
+  margin: 0;
   font-size: 12px;
-  line-height: 18px;
+  font-weight: 500;
+  line-height: 16px;
   color: #222222;
 }
-/**오늘의 진행률 끝**/
+
+/** 오늘의 진행률 끝 **/
 
 /**할 일 보드 시작**/
 .todo-board {
@@ -364,7 +419,7 @@ main {
 .todo-board-top {
   display: flex;
   align-items: center;
-  max-width: 100%px;
+  max-width: 100%;
   max-height: 64px;
   padding-bottom: 20px;
 }
