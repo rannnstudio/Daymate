@@ -72,6 +72,31 @@ const state = {
   layout: "board",
 };
 
+// 할 일 데이터 저장 키
+const storageKey = "daymate-todos-v1";
+
+// 할 일 데이터 저장
+function saveTodos() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(state.todos));
+  } catch (error) {
+    console.error("할 일을 저장하지 못했습니다.", error);
+  }
+}
+
+// 저장된 할 일 데이터 불러오기
+function loadTodos() {
+  try {
+    const saved = localStorage.getItem(storageKey);
+    const todos = saved ? JSON.parse(saved) : [];
+
+    state.todos = Array.isArray(todos) ? todos : [];
+  } catch (error) {
+    console.error("할 일을 불러오지 못했습니다.", error);
+    state.todos = [];
+  }
+}
+
 // 캘린더 화면 그리기
 function renderCalendar() {
   const year = calendarMonth.getFullYear();
@@ -107,7 +132,7 @@ function renderCalendar() {
 
     // 해당 날짜에 등록된 할 일이 있는지 확인
     const hasTodo = state.todos.some((todo) => {
-      return todo.dueDate === date;
+      return todo?.dueDate === date;
     });
 
     // 할 일이 있는 날짜에만 점 표시
@@ -195,5 +220,17 @@ $(".calendar .dates").addEventListener("click", (event) => {
   $(`.calendar .date[data-date="${selectedDate}"]`)?.focus();
 });
 
+// 다른 탭에서 데이터가 변경되면 갱신
+window.addEventListener("storage", (event) => {
+  if (
+    event.storageArea === localStorage &&
+    (event.key === storageKey || event.key === null)
+  ) {
+    loadTodos();
+    renderCalendar();
+  }
+});
+
 // 최초 캘린더 실행
+loadTodos();
 renderCalendar();

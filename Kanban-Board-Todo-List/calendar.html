@@ -19,72 +19,95 @@
           </div>
         </a>
       </header>
-        <nav class="sidebar-nav">
-          <!-- 목록 이동: 220 × 244px gap:5px-->
-          <ul class="nav-list">
-            <li>
-              <a href="./index.html" class="nav-item active"
-                ><svg></svg> 오늘 할 일</a>
-            </li>
-            <li>
-              <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
-            </li>
-            <li>
-              <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
-            </li>
-            <li>
-              <a href="./service.html" class="nav-item active"
-                ><svg></svg> 서비스 정보</a>
-            </li>
-            <li>
-              <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
-            </li>
+      <nav class="sidebar-nav">
+        <!-- 목록 이동: 220 × 244px gap:5px-->
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-item active"
+              ><svg></svg> 오늘 할 일</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+          </li>
+          <li>
+            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+          </li>
+          <li>
+            <a href="./service.html" class="nav-item active"
+              ><svg></svg> 서비스 정보</a
+            >
+          </li>
+          <li>
+            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+          </li>
         </ul>
       </nav>
 
-        <section class="category-section">
-          <!-- 카테고리 색상: 320 × 176px -->
-          <h2>카테고리</h2>
-          <ul class="category-list">
-            <li class="category-item"><svg></svg> Work</li>
-            <li class="category-item"><svg></svg> Study</li>
-            <li class="category-item"><svg></svg> Personal</li>
-            <li class="category-item"><svg></svg> Health</li>
-          </ul>
-        </section>
+      <section class="category-section">
+        <!-- 카테고리 색상: 320 × 176px -->
+        <h2>카테고리</h2>
+        <ul class="category-list">
+          <li class="category-item"><svg></svg> Work</li>
+          <li class="category-item"><svg></svg> Study</li>
+          <li class="category-item"><svg></svg> Personal</li>
+          <li class="category-item"><svg></svg> Health</li>
+        </ul>
+      </section>
 
       <svg class="nav-img"></svg>
-
     </aside>
 
     <main>
-      <div class="main-header">
-        <form form id="search-form" class="row" role="search">
+      <section class="search-header">
+        <form class="search-box">
+          <button type="submit" aria-label="검색">
+            <img src="./icons/search_icon.svg" alt="" />
+          </button>
+
           <input
             type="search"
-            id="search-input"
-            name="search"
-            placeholder="할 일을 검색해보세요!"
+            id="todo-search"
+            name="todo-search"
+            placeholder="할 일을 검색해 보세요!"
             aria-label="할 일 검색"
           />
-          <svg class="search-icon" aria-hidden="true"></svg>
         </form>
-
-        <div class="header-buttons">
-          <button type="button" aria-label="알림">
-            <svg class="header-button-icon"></svg>
+        <div class="serch-header-button-moum">
+          <button class="search-header-button-bell">
+            <img src="./icons/bell-on_icon.svg" />
           </button>
-
-          <button type="button" aria-label="프로필">
-            <svg class="header-button-icon"></svg>
+          <button class="search-header-button-profile">
+            <img src="./icons/profile_icon.svg" />
           </button>
         </div>
-      </div>
-      <section id="calendar-page" class="calendar-page" 
-      aria-labelledby="calendar-page-title">
+      </section>
+      <section
+        id="calendar-page"
+        class="calendar-page"
+        aria-labelledby="calendar-page-title"
+      >
         <!-- 캘린더 제목 -->
         <div class="calendar-page-header">
-          <h2 id="calendar-page-title">캘린더</h2>
+          <h2 id="calendar-page-title">
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 30 30"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M25.625 8.75C25.625 8.25272 25.4275 7.77581 25.0758 7.42417C24.7242 7.07254 24.2473 6.875 23.75 6.875H6.25C5.75272 6.875 5.27581 7.07254 4.92417 7.42417C4.57254 7.77581 4.375 8.25272 4.375 8.75V23.75C4.375 24.2473 4.57254 24.7242 4.92417 25.0758C5.27581 25.4275 5.75272 25.625 6.25 25.625H23.75C24.2473 25.625 24.7242 25.4275 25.0758 25.0758C25.4275 24.7242 25.625 24.2473 25.625 23.75V8.75ZM26.875 23.75C26.875 24.5788 26.5458 25.3737 25.9597 25.9597C25.3737 26.5458 24.5788 26.875 23.75 26.875H6.25C5.4212 26.875 4.62634 26.5458 4.04029 25.9597C3.45424 25.3737 3.125 24.5788 3.125 23.75V8.75C3.125 7.9212 3.45424 7.12634 4.04029 6.54029C4.62634 5.95424 5.4212 5.625 6.25 5.625H23.75C24.5788 5.625 25.3737 5.95424 25.9597 6.54029C26.5458 7.12634 26.875 7.9212 26.875 8.75V23.75Z"
+                fill="#555555"
+              />
+              <path
+                d="M26.25 10.625V11.875H3.75V10.625H26.25ZM9.375 3.125C9.375 2.95924 9.44085 2.80027 9.55806 2.68306C9.67527 2.56585 9.83424 2.5 10 2.5C10.1658 2.5 10.3247 2.56585 10.4419 2.68306C10.5592 2.80027 10.625 2.95924 10.625 3.125V6.25H9.375V3.125ZM19.375 3.125C19.375 2.95924 19.4408 2.80027 19.5581 2.68306C19.6753 2.56585 19.8342 2.5 20 2.5C20.1658 2.5 20.3247 2.56585 20.4419 2.68306C20.5592 2.80027 20.625 2.95924 20.625 3.125V6.25H19.375V3.125ZM8.125 16.25C8.125 15.9185 8.2567 15.6005 8.49112 15.3661C8.72554 15.1317 9.04348 15 9.375 15C9.70652 15 10.0245 15.1317 10.2589 15.3661C10.4933 15.6005 10.625 15.9185 10.625 16.25C10.625 16.5815 10.4933 16.8995 10.2589 17.1339C10.0245 17.3683 9.70652 17.5 9.375 17.5C9.04348 17.5 8.72554 17.3683 8.49112 17.1339C8.2567 16.8995 8.125 16.5815 8.125 16.25ZM13.75 16.25C13.75 15.9185 13.8817 15.6005 14.1161 15.3661C14.3505 15.1317 14.6685 15 15 15C15.3315 15 15.6495 15.1317 15.8839 15.3661C16.1183 15.6005 16.25 15.9185 16.25 16.25C16.25 16.5815 16.1183 16.8995 15.8839 17.1339C15.6495 17.3683 15.3315 17.5 15 17.5C14.6685 17.5 14.3505 17.3683 14.1161 17.1339C13.8817 16.8995 13.75 16.5815 13.75 16.25ZM19.375 16.25C19.375 15.9185 19.5067 15.6005 19.7411 15.3661C19.9755 15.1317 20.2935 15 20.625 15C20.9565 15 21.2745 15.1317 21.5089 15.3661C21.7433 15.6005 21.875 15.9185 21.875 16.25C21.875 16.5815 21.7433 16.8995 21.5089 17.1339C21.2745 17.3683 20.9565 17.5 20.625 17.5C20.2935 17.5 19.9755 17.3683 19.7411 17.1339C19.5067 16.8995 19.375 16.5815 19.375 16.25ZM8.125 21.25C8.125 20.9185 8.2567 20.6005 8.49112 20.3661C8.72554 20.1317 9.04348 20 9.375 20C9.70652 20 10.0245 20.1317 10.2589 20.3661C10.4933 20.6005 10.625 20.9185 10.625 21.25C10.625 21.5815 10.4933 21.8995 10.2589 22.1339C10.0245 22.3683 9.70652 22.5 9.375 22.5C9.04348 22.5 8.72554 22.3683 8.49112 22.1339C8.2567 21.8995 8.125 21.5815 8.125 21.25ZM13.75 21.25C13.75 20.9185 13.8817 20.6005 14.1161 20.3661C14.3505 20.1317 14.6685 20 15 20C15.3315 20 15.6495 20.1317 15.8839 20.3661C16.1183 20.6005 16.25 20.9185 16.25 21.25C16.25 21.5815 16.1183 21.8995 15.8839 22.1339C15.6495 22.3683 15.3315 22.5 15 22.5C14.6685 22.5 14.3505 22.3683 14.1161 22.1339C13.8817 21.8995 13.75 21.5815 13.75 21.25ZM19.375 21.25C19.375 20.9185 19.5067 20.6005 19.7411 20.3661C19.9755 20.1317 20.2935 20 20.625 20C20.9565 20 21.2745 20.1317 21.5089 20.3661C21.7433 20.6005 21.875 20.9185 21.875 21.25C21.875 21.5815 21.7433 21.8995 21.5089 22.1339C21.2745 22.3683 20.9565 22.5 20.625 22.5C20.2935 22.5 19.9755 22.3683 19.7411 22.1339C19.5067 21.8995 19.375 21.5815 19.375 21.25Z"
+                fill="#555555"
+              />
+            </svg>
+            캘린더
+          </h2>
           <p>날짜별 할 일을 확인하고 관리해요.</p>
         </div>
 
@@ -100,7 +123,19 @@
                 class="nav-btn go-prev"
                 aria-label="이전 달"
               >
-                <img src="./icons/left_icon.svg" alt="" />
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 30 30"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M18.75 7.5L11.25 15L18.75 22.5"
+                    stroke-width="1"
+                    stroke="#555555"
+                  />
+                </svg>
               </button>
 
               <button
@@ -108,7 +143,19 @@
                 class="nav-btn go-next"
                 aria-label="다음 달"
               >
-                <img src="./icons/right_icon.svg" alt="" />
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 30 30"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M11.25 7.5L18.75 15L11.25 22.5"
+                    stroke-width="1"
+                    stroke="#555555"
+                  />
+                </svg>
               </button>
 
               <button type="button" class="nav-btn go-today">오늘</button>
