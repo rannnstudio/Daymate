@@ -1,0 +1,348 @@
+/*검색창*/
+.search-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1172px;
+  gap: 24px;
+  padding-bottom: 26px;
+  padding-top: 26px;
+}
+.search-box {
+  display: flex;
+  width: 320px;
+  height: 44px;
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  align-items: center;
+  background-color: white;
+  padding: 5px 16px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.search-box button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.search-box img {
+  flex-shrink: 0;
+  width: 24;
+  height: 24;
+}
+.serch-header-button-moum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-header-button-bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0px;
+}
+.search-header-button-bell img {
+  width: 30px;
+  height: 30px;
+}
+.search-header-button-profile {
+  background: transparent;
+  border: 1px solid var(--study);
+  width: 30px;
+  height: 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  background-color: #fce8e9;
+}
+.search-header-button-profile img {
+  width: 100%;
+  height: 100%;
+}
+
+/* 캘린더 페이지 */
+.calendar-page {
+  width: 100%;
+  font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+}
+
+/* 캘린더 페이지 제목 영역 */
+.calendar-page-header {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 40px;
+}
+
+/* 캘린더 제목 */
+.calendar-page-header h2 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  gap: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 33px;
+  color: #333333;
+}
+
+/* 캘린더 제목 아이콘 */
+.calendar-page-header h2 img {
+  width: 32px;
+  height: 32px;
+  position: relative;
+  top: 3px;
+  flex-shrink: 0;
+}
+
+/* 캘린더 설명 */
+.calendar-page-header p {
+  margin: 0;
+  margin-left: 38px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: #222222;
+}
+
+/* 캘린더 카드 */
+.calendar-page .calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 27px;
+  width: 100%;
+  max-width: 980px;
+  min-height: 702px;
+  padding: 20px 50px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 2px 6px #e5eedd;
+}
+
+/* 캘린더 헤더 */
+
+.calendar-page .header {
+  display: grid;
+  grid-template-columns: 28px 1fr 28px;
+  align-items: center;
+  width: 100%;
+  height: 42px;
+}
+
+/* 연도와 월 */
+.calendar-page .year-month {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 38px;
+  color: #333333;
+  text-align: center;
+}
+
+/* 이동 버튼 영역 */
+.calendar-page .nav {
+  display: contents;
+}
+
+/* 이동 버튼 공통 */
+.calendar-page .nav-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 8px;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* 이전 달 버튼 */
+.calendar-page .go-prev {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+/* 다음 달 버튼 */
+.calendar-page .go-next {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+/* 오늘 버튼 숨기기 */
+.calendar-page .go-today {
+  display: none;
+}
+
+/* 이동 버튼 아이콘 */
+.calendar-page .nav-btn img {
+  width: 28px;
+  height: 28px;
+}
+
+/* 마우스를 올렸을 때 */
+.calendar-page .nav-btn:hover {
+  background-color: #dae5c7;
+}
+
+/* 마우스를 클릭하는 순간 */
+.calendar-page .nav-btn:active {
+  background-color: #a8c49a;
+}
+
+/* 캘린더 본문 */
+
+.calendar-page .calendar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* 요일 영역 */
+
+.calendar-page .days {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 24px;
+  width: 100%;
+  height: 52px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+/* 개별 요일 */
+.calendar-page .day {
+  text-align: center;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 35px;
+  color: #6b6b6b;
+}
+
+/* 날짜 영역 */
+.calendar-page .dates {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: 105px;
+  column-gap: 24px;
+  row-gap: 0;
+}
+
+/* 개별 날짜 버튼 */
+.calendar-page .date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 날짜 숫자 버튼 */
+.calendar-page .date-btn {
+  width: 50px;
+  height: 50px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background-color: transparent;
+  font-family: inherit;
+  font-size: 32px;
+  font-weight: 500;
+  color: #6b6b6b;
+  cursor: pointer;
+}
+
+/* 날짜 호버 */
+.calendar-page .date-btn:hover {
+  background-color: #dae5c7;
+}
+
+/* 오늘 날짜 */
+.calendar-page .date-btn.today {
+  background-color: #86a967;
+  color: #ffffff;
+}
+
+/* 선택한 날짜 */
+.calendar-page .date-btn.selected {
+  background-color: #f8d59d;
+  color: #594a32;
+}
+
+.calendar-page .date-btn:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* 날짜 아래 동그라미 영역 */
+.calendar-page .date-dots {
+  position: absolute;
+  bottom: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+/* 동그라미 공통 스타일 */
+.calendar-page .date-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* 카테고리별 색상 */
+.calendar-page .date-dot.work {
+  background-color: #fbd59d;
+}
+
+.calendar-page .date-dot.study {
+  background-color: #f7dbd5;
+}
+
+.calendar-page .date-dot.personal {
+  background-color: #b2c7ef;
+}
+
+.calendar-page .date-dot.health {
+  background-color: #a4cb83;
+}
+
+/* 할 일이 있는 날짜 표시 */
+.calendar-page .date.has-todo::after {
+  content: "";
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #86a967;
+}
+
+/* 키보드 접근성 */
+.calendar-page button:focus-visible {
+  outline: 2px solid #86a967;
+  outline-offset: 2px;
+}

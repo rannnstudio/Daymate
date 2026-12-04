@@ -19,72 +19,80 @@
           </div>
         </a>
       </header>
-        <nav class="sidebar-nav">
-          <!-- 목록 이동: 220 × 244px gap:5px-->
-          <ul class="nav-list">
-            <li>
-              <a href="./index.html" class="nav-item active"
-                ><svg></svg> 오늘 할 일</a>
-            </li>
-            <li>
-              <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
-            </li>
-            <li>
-              <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
-            </li>
-            <li>
-              <a href="./service.html" class="nav-item active"
-                ><svg></svg> 서비스 정보</a>
-            </li>
-            <li>
-              <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
-            </li>
+      <nav class="sidebar-nav">
+        <!-- 목록 이동: 220 × 244px gap:5px-->
+        <ul class="nav-list">
+          <li>
+            <a href="./index.html" class="nav-item active"
+              ><svg></svg> 오늘 할 일</a
+            >
+          </li>
+          <li>
+            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+          </li>
+          <li>
+            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+          </li>
+          <li>
+            <a href="./service.html" class="nav-item active"
+              ><svg></svg> 서비스 정보</a
+            >
+          </li>
+          <li>
+            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+          </li>
         </ul>
       </nav>
 
-        <section class="category-section">
-          <!-- 카테고리 색상: 320 × 176px -->
-          <h2>카테고리</h2>
-          <ul class="category-list">
-            <li class="category-item"><svg></svg> Work</li>
-            <li class="category-item"><svg></svg> Study</li>
-            <li class="category-item"><svg></svg> Personal</li>
-            <li class="category-item"><svg></svg> Health</li>
-          </ul>
-        </section>
+      <section class="category-section">
+        <!-- 카테고리 색상: 320 × 176px -->
+        <h2>카테고리</h2>
+        <ul class="category-list">
+          <li class="category-item"><svg></svg> Work</li>
+          <li class="category-item"><svg></svg> Study</li>
+          <li class="category-item"><svg></svg> Personal</li>
+          <li class="category-item"><svg></svg> Health</li>
+        </ul>
+      </section>
 
       <svg class="nav-img"></svg>
-
     </aside>
 
     <main>
-      <div class="main-header">
-        <form form id="search-form" class="row" role="search">
+      <section class="search-header">
+        <form class="search-box">
+          <button type="submit" aria-label="검색">
+            <img src="./icons/search_icon.svg" alt="" />
+          </button>
+
           <input
             type="search"
-            id="search-input"
-            name="search"
-            placeholder="할 일을 검색해보세요!"
+            id="todo-search"
+            name="todo-search"
+            placeholder="할 일을 검색해 보세요!"
             aria-label="할 일 검색"
           />
-          <svg class="search-icon" aria-hidden="true"></svg>
         </form>
-
-        <div class="header-buttons">
-          <button type="button" aria-label="알림">
-            <svg class="header-button-icon"></svg>
+        <div class="serch-header-button-moum">
+          <button class="search-header-button-bell">
+            <img src="./icons/bell-on_icon.svg" />
           </button>
-
-          <button type="button" aria-label="프로필">
-            <svg class="header-button-icon"></svg>
+          <button class="search-header-button-profile">
+            <img src="./icons/profile_icon.svg" />
           </button>
         </div>
-      </div>
-      <section id="calendar-page" class="calendar-page" 
-      aria-labelledby="calendar-page-title">
+      </section>
+      <section
+        id="calendar-page"
+        class="calendar-page"
+        aria-labelledby="calendar-page-title"
+      >
         <!-- 캘린더 제목 -->
         <div class="calendar-page-header">
-          <h2 id="calendar-page-title">캘린더</h2>
+          <h2 id="calendar-page-title">
+            <img src="./icons/calendar_icon.svg" />
+            캘린더
+          </h2>
           <p>날짜별 할 일을 확인하고 관리해요.</p>
         </div>
 
