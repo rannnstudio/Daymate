@@ -38,11 +38,12 @@ main {
   width: 100%;
 }
 
-/*사이드바 정렬*/
+/* 사이드바 전체 레이아웃 */
 .sidebar {
   position: relative;
   width: 220px;
-  min-height: 0;
+  min-height: 100vh;
+  flex: 0 0 220px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -57,13 +58,13 @@ main {
   display: flex;
   align-items: center;
   font-family: "Noto Sans KR", sans-serif;
-  padding: 0 14px 0 18px;
+  padding: 0 10px;
 }
 
 .home-logo {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   text-decoration: none;
 }
 
@@ -92,6 +93,7 @@ main {
   font-size: 14px;
   color: var(--logo-text);
   margin: 0;
+  white-space: nowrap;
 }
 
 /*목록 이동*/
@@ -288,21 +290,24 @@ main {
 }
 
 /* =========================
-   3. 설정 페이지 제목
+   설정 페이지 제목
 ========================= */
 
+/* 설정 페이지 콘텐츠의 최대 너비 제한 */
 .setting-box {
   width: 100%;
   max-width: 1172px;
   min-width: 0;
 }
 
+/* 설정 페이지 제목 영역의 너비 설정 */
 .setting-page-header {
   width: 100%;
   max-width: 1172px;
   min-width: 0;
 }
 
+/* 설정 제목 아이콘과 문구를 가로로 정렬 */
 .setting-title {
   display: flex;
   align-items: top;
@@ -335,6 +340,7 @@ main {
    설정 카드 공통 디자인
 ========================= */
 
+/* 알림 설정 카드의 흰색 배경과 아래 모서리 */
 .setting-notice-section {
   margin-bottom: 20px;
   background-color: #ffffff;
@@ -364,11 +370,14 @@ main {
   height: 24px;
 }
 
+/* 카드 내부 소제목 스타일 */
 .setting-h3 {
   margin: 0;
   font-size: 20px;
   color: var(--main-text);
 }
+
+/* 설정 항목의 설명과 오른쪽 조작 요소를 양 끝에 배치 */
 .setting-category-item,
 .setting-service-item {
   display: flex;
@@ -379,10 +388,12 @@ main {
   padding: 0 10px;
 }
 
+/* 기타 설정 항목의 세로 정렬 */
 .setting-etc {
   align-items: center;
 }
 
+/* 기타 설정 카드의 배경과 그림자 */
 .setting-etc-section {
   margin-bottom: 20px;
   background-color: #ffffff;
@@ -391,12 +402,13 @@ main {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
   width: 100%;
 }
-
-.setting-card-icon .setting-card-icon .setting-card-icon {
+/* 설정 아이콘 크기 선택자*/
+.setting-card-icon {
   width: 24px;
   height: 24px;
 }
 
+/* 설정 항목 아이콘과 설명을 가로로 정렬 */
 .setting-item-info {
   display: flex;
   align-items: center;
@@ -404,6 +416,7 @@ main {
   padding: 10px 0;
 }
 
+/* 알림 시간 버튼의 기본 스타일 제거 및 오른쪽 정렬 */
 .setting-time-button {
   display: flex;
   align-items: center;
@@ -429,12 +442,14 @@ main {
   cursor: pointer;
 }
 
+/* 설정 항목의 보조 설명 글자 스타일 */
 .setting-explain {
   gap: 12px;
   font-size: 14px;
   font-weight: normal;
 }
 
+/* 설정 항목 제목 글자 스타일 */
 .setting-title-h4 {
   margin: 0;
   font-size: 16px;
@@ -442,12 +457,14 @@ main {
   font-weight: medium;
 }
 
+/* 설정 항목 상세 설명 글자 스타일 */
 .setting-description-p {
   margin: 4px 0 0;
   font-size: 14px;
   color: var(--sub-text);
 }
 
+/* 오른쪽 화살표 아이콘 크기 */
 .setting-right {
   width: 24px;
   height: 24px;
