@@ -12,10 +12,10 @@
     <aside class="sidebar">
       <header class="sidebar-header">
         <!-- 로고: 220 x 120 -->
-        <a href="index.html" class="logo">
-          <div>
-            <h1>DAYMATE</h1>
-            <p>나만의 할 일 플래너</p>
+        <a href="./index.html" class="home-logo">
+          <div class="logo-title">
+            <h1 class="header-title">DAYMATE</h1>
+            <p class="logo-subtitle">나만의 할 일 플래너</p>
           </div>
         </a>
       </header>
@@ -23,16 +23,23 @@
         <!-- 목록 이동: 220 × 244px gap:5px-->
         <ul class="nav-list">
           <li>
-            <a href="#" class="nav-item active"><svg></svg> 오늘 할 일</a>
+            <a href="./index.html" class="nav-item active"
+              ><svg></svg> 오늘 할 일</a
+            >
           </li>
           <li>
             <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
           </li>
           <li>
-            <a href="#" class="nav-item"><svg></svg> 캘린더</a>
+            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
           </li>
           <li>
-            <a href="#" class="nav-item"><svg></svg> 완료한 일</a>
+            <a href="./service.html" class="nav-item"
+              ><svg></svg> 서비스 정보</a
+            >
+          </li>
+          <li>
+            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
           </li>
         </ul>
       </nav>
@@ -48,50 +55,44 @@
       </section>
     </aside>
     <main>
-      <article>
-        <section>
-          <header>
+      <div class="main-content">
+        <section class="main-header">
+          <div class="main-header-logo">
             <!-- 사이트 제목: 368 × 96px -->
-            <p></p>
-            <h2>좋은 하루예요, 지민님!</h2>
-            <p>오늘도 작은 실천으로, 더 나은 하루를 만들어가요.</p>
-          </header>
-        </section>
-        <section>
+            <p class="today-date"></p>
+            <h2 class="main-header-title">좋은 하루예요, 지민님!</h2>
+            <p class="main-header-subtitle">
+              오늘도 작은 실천으로, 더 나은 하루를 만들어가요.
+            </p>
+          </div>
           <!-- 할일 검색 -->
-          <form id="search-form" class="row">
-            <input
-              id="search-input"
-              placeholder="할 일을 검색해보세요!"
-              aria-label="검색어"
-            />
-            <svg></svg>
-          </form>
-          <div>
+          <div class="main-header-search">
+            <form id="search-form" class="row">
+              <input
+                id="search-input"
+                placeholder="할 일을 검색해보세요!"
+                aria-label="검색어"
+              />
+              <svg></svg>
+            </form>
             <button type="button"><svg></svg></button>
-          </div>
-          <div>
             <button type="button"><svg></svg></button>
           </div>
         </section>
-        <section class="today-todo">
-          <div>
-            <!-- 배경 이미지: 248 × 364px -->
-            <figure>
-              <img src="" alt="오늘도 좋은 하루 보내세요" />
-            </figure>
-            <article class="today-todo">
-              <!-- 할일 추가하기: 561 × 364px -->
-              <div class="today-todo-header">
-                <h3><svg></svg>오늘의 할 일</h3>
-                <span class="today-total"></span>
-              </div>
-              <ul class="today-todo-list"></ul>
-              <button type="button" class="add-todo-btn">
-                + 할 일 추가하기
-              </button>
-            </article>
-          </div>
+        <article class="today-todo">
+          <!-- 배경 이미지: 248 × 364px -->
+          <figure class="todo-image">
+            <img src="" alt="오늘도 좋은 하루 보내세요" />
+          </figure>
+          <article class="today-todo">
+            <!-- 할일 추가하기: 561 × 364px -->
+            <div class="today-todo-header">
+              <h3><svg></svg>오늘의 할 일</h3>
+              <span class="today-total"></span>
+            </div>
+            <ul class="today-todo-list"></ul>
+            <button type="button" class="add-todo-btn">+ 할 일 추가하기</button>
+          </article>
           <section class="calendar-area" aria-label="달력 및 진행률">
             <!-- 캘린더: 340 × 236px -->
             <div class="calendar">
@@ -156,122 +157,127 @@
               <p class="progress-count" role="status">0 / 0개 완료</p>
             </div>
           </section>
-        </section>
-      </article>
-      <article>
-        <!-- 할일 보드 전체: 1173 × 448px -->
-        <section class="todo-board">
-          <!-- 할 일 보드 제목: 1173 × 64px -->
-          <div class="todo-board-top">
-            <div class="todo-board-header">
-              <div class="todo-board-header-start">
-                <div>
-                  <img src="./icons/panel_icon.svg" />
-                  <h2>할 일 보드</h2>
+        </article>
+
+        <article>
+          <!-- 할일 보드 전체: 1173 × 448px -->
+          <section class="todo-board">
+            <!-- 할 일 보드 제목: 1173 × 64px -->
+            <div class="todo-board-top">
+              <div class="todo-board-header">
+                <div class="todo-board-header-start">
+                  <div>
+                    <img src="./icons/panel_icon.svg" />
+                    <h2>할 일 보드</h2>
+                  </div>
+                  <p class="todo-board-description">
+                    할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
+                  </p>
+                  <p class="todo-board-description-mob">
+                    할 일을 단계별로 관리해요.
+                  </p>
                 </div>
-                <p class="todo-board-description">
-                  할 일을 단계별로 관리하며, 하나씩 차근차근 완료해요.
-                </p>
-                <p class="todo-board-description-mob">
-                  할 일을 단계별로 관리해요.
-                </p>
+              </div>
+              <div class="todo-list-button-moum">
+                <div>
+                  <button class="todo-board-top-plus-button">
+                    <img
+                      src="./icons/plus_icon.svg"
+                      alt="할 일 추가하기 버튼"
+                    />
+                    <span class="todo-board-top-plus-button-text"
+                      >할 일 추가하기</span
+                    >
+                  </button>
+                </div>
+                <div class="todo-board-view-options">
+                  <button class="todo-board-button-a">
+                    <img
+                      src="./icons/panel_icon.svg"
+                      class="todo-board-button-icon"
+                      alt="보드"
+                    /><span class="todo-board-button-text">보드</span>
+                  </button>
+                  <button class="todo-board-button-b">
+                    <img
+                      src="./icons/list_icon.svg"
+                      class="todo-board-button-icon"
+                      alt="목록"
+                    /><span class="todo-board-button-text">목록</span>
+                  </button>
+                </div>
               </div>
             </div>
-            <div class="todo-list-button-moum">
-              <div>
-                <button class="todo-board-top-plus-button">
-                  <img src="./icons/plus_icon.svg" alt="할 일 추가하기 버튼" />
-                  <span class="todo-board-top-plus-button-text"
-                    >할 일 추가하기</span
-                  >
-                </button>
-              </div>
-              <div class="todo-board-view-options">
-                <button class="todo-board-button-a">
+            <div class="todo-board-columns">
+              <div class="todo-board-column">
+                <!-- 해야할 일: 375 × 329px -->
+                <div class="todo-board-column-header">
                   <img
-                    src="./icons/panel_icon.svg"
-                    class="todo-board-button-icon"
-                    alt="보드"
-                  /><span class="todo-board-button-text">보드</span>
-                </button>
-                <button class="todo-board-button-b">
+                    src="./icons/todo_state.svg"
+                    class="todo-board-icon"
+                    alt="해야 할 일"
+                  />
+                  <h3>해야 할 일</h3>
                   <img
-                    src="./icons/list_icon.svg"
-                    class="todo-board-button-icon"
-                    alt="목록"
-                  /><span class="todo-board-button-text">목록</span>
+                    src="./icons/up_icon.svg"
+                    class="todo-board-icon-button"
+                    alt="열림버튼"
+                  />
+                </div>
+                <ul class="todo-list"></ul>
+                <button class="todo-board-column-plus-button">
+                  <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                  추가
+                </button>
+              </div>
+              <div class="todo-board-column">
+                <!-- 진행 중: 375 × 329px -->
+                <div class="todo-board-column-header">
+                  <img
+                    src="./icons/ing_state.svg"
+                    class="todo-board-icon"
+                    alt="진행 중"
+                  />
+                  <h3>진행 중</h3>
+                  <img
+                    src="./icons/up_icon.svg"
+                    class="todo-board-icon-button"
+                    alt="열림버튼"
+                  />
+                </div>
+                <ul class="progress-list"></ul>
+                <button class="todo-board-column-plus-button">
+                  <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                  추가
+                </button>
+              </div>
+              <div class="todo-board-column">
+                <!-- 완료한 일: 375 × 329px -->
+                <div class="todo-board-column-header">
+                  <img
+                    src="./icons/finish_state.svg"
+                    class="todo-board-icon"
+                    alt="완료함"
+                  />
+                  <h3>완료함</h3>
+                  <img
+                    src="./icons/up_icon.svg"
+                    class="todo-board-icon-button"
+                    alt="열림버튼"
+                  />
+                </div>
+                <ul class="done-list"></ul>
+                <button class="todo-board-column-plus-button">
+                  <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
+                  추가
                 </button>
               </div>
             </div>
-          </div>
-          <div class="todo-board-columns">
-            <div class="todo-board-column">
-              <!-- 해야할 일: 375 × 329px -->
-              <div class="todo-board-column-header">
-                <img
-                  src="./icons/todo_state.svg"
-                  class="todo-board-icon"
-                  alt="해야 할 일"
-                />
-                <h3>해야 할 일</h3>
-                <img
-                  src="./icons/up_icon.svg"
-                  class="todo-board-icon-button"
-                  alt="열림버튼"
-                />
-              </div>
-              <ul class="todo-list"></ul>
-              <button class="todo-board-column-plus-button">
-                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
-                추가
-              </button>
-            </div>
-            <div class="todo-board-column">
-              <!-- 진행 중: 375 × 329px -->
-              <div class="todo-board-column-header">
-                <img
-                  src="./icons/ing_state.svg"
-                  class="todo-board-icon"
-                  alt="진행 중"
-                />
-                <h3>진행 중</h3>
-                <img
-                  src="./icons/up_icon.svg"
-                  class="todo-board-icon-button"
-                  alt="열림버튼"
-                />
-              </div>
-              <ul class="progress-list"></ul>
-              <button class="todo-board-column-plus-button">
-                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
-                추가
-              </button>
-            </div>
-            <div class="todo-board-column">
-              <!-- 완료한 일: 375 × 329px -->
-              <div class="todo-board-column-header">
-                <img
-                  src="./icons/finish_state.svg"
-                  class="todo-board-icon"
-                  alt="완료함"
-                />
-                <h3>완료함</h3>
-                <img
-                  src="./icons/up_icon.svg"
-                  class="todo-board-icon-button"
-                  alt="열림버튼"
-                />
-              </div>
-              <ul class="done-list"></ul>
-              <button class="todo-board-column-plus-button">
-                <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
-                추가
-              </button>
-            </div>
-          </div>
-        </section>
-      </article>
+          </section>
+        </article>
+      </div>
     </main>
+
     <!-- 할일 추가하기 모달-->
     <section
       id="todo-modal"
