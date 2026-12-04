@@ -1,0 +1,25 @@
+:root {
+  --main: #e5eedd;
+  --sub-main: #eff0e2;
+  --work: #fbd59d;
+  --study: #f7dbd5;
+  --logo-text: #111111;
+  --main-text: #333333;
+  --personal: #b2c7ef;
+  --health: #a4cb83;
+  --background: #faf7f0;
+  --card: #ffffff;
+  --delete: #d34b4b;
+  --cancel: #eceaed;
+  --button: #e8e9d7;
+  --divider: #d9d9d9;
+}
+
+body {
+  background-color: var(--background);
+  margin: 0;
+  padding: 0;
+}
+main {
+  padding: 20px;
+}
