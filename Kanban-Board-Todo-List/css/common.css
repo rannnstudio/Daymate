@@ -22,6 +22,12 @@
   --things-to-do: #86a967;
   /* 진행 중 색상 */
   --ongoing: #67C2BB;
+  /* 글자 수 제한 색상 */
+  --limit: #919191;
+  /* 버튼 글씨 색상 */
+  --lettering-btn: #5C7844;
+  /* 완료함 색상 */
+  --completion: #9D9D9D;
 }
 
 body {
@@ -29,43 +35,99 @@ body {
   margin: 0;
   padding: 0;
 }
+
 main {
   padding: 20px;
 }
+
 /**aside 시작**/
 .sidebar-header {
   width: 220px;
   height: 120px;
 }
+
 .sidebar-nav {
   width: 220px;
   height: 297px;
 }
-/**aside 끝**/
 
-/**main 시작**/
-
-/**main 끝**/
-
-/**header 시작**/
-/**header 끝**/
-
-/**form 시작**/
-/**form 끝**/
-
-/**오늘의 할 일 시작**/
-.today-todo{
-  display: flex;
+/* 베너 이미지 */
+.todo-image{
+  margin: 0;
+  padding: 0;
 }
 
-/** 캘린더 시작 **/
+/**이미지, 오늘의 할일 ,캘린더, 오늘의 진행률 컨테이너**/
+.today-todo{
+  box-sizing: border-box;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  width: 100%;
+  max-width: 1172px;
+  height: 364px;
+  gap: 27px;
+  margin: 0 auto;
+  border-radius: 16px;
+}
+
+/**오늘의 할 일 컨테이너**/
+.todo-container{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 오늘의 할일 컨테이너 2번 */
+.today-todo-header{
+  background-color: var(--card);
+  width: 505px;
+  height: 364px;
+  border-radius: 16px;
+}
+
+/* 오늘의 할일 머리 전체 컨테이너 */
+.todo-title-container{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 0;
+  gap: 5px;
+  border-bottom: 1px solid var(--divider);;
+  margin: 0 30px;
+}
+
+/* 오늘의 할일 머리 컨테이너 */
+.todo-title{
+  display: flex;
+  gap: 10px;
+}
+
+.todo-title-container h3{
+  color: var(--main-text);
+  font-size: 20px;
+  font-weight: 400;
+  font-family: "Noto Sans", sans-serif;
+  align-items: center;
+  margin: 0;
+}
+
+.today-todo-header svg {
+  stroke: var(--things-to-do);
+  stroke-width: 0.5;
+}
+
+.today-todo-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
 .calendar-area {
   display: flex;
   flex-direction: column;
   gap: 16px;
-
   width: 100%;
   max-width: 332px;
   min-width: 0;
@@ -78,24 +140,21 @@ main {
   width: 100%;
   max-width: 332px;
   min-width: 0;
-
-  font-family: "Noto Sans", "Noto Sans KR", sans-serif;
-
+  font-family: "Noto Sans", sans-serif;
   background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px var(--box-shadow);
 }
 
+/* 캘린더 영역 */
 /* 캘린더 카드 */
 .calendar {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 30px minmax(0, 1fr);
   gap: 8px;
-
   height: 240px;
   padding: 8px;
-
   container-type: inline-size;
 }
 
@@ -112,13 +171,11 @@ main {
 .calendar .year-month {
   grid-column: 2;
   grid-row: 1;
-
-  text-align: center;
+  color: var(--main-text);
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
-  color: #6b6b6b;
-
+  text-align: center;
   white-space: nowrap;
 }
 
@@ -132,14 +189,12 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
-
   width: 24px;
   height: 26px;
   padding: 0;
   border: none;
   border-radius: 8px;
-  background-color: transparent;
-
+  background-color: var(--card);
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -149,18 +204,17 @@ main {
   display: block;
   width: 16px;
   height: 16px;
-
   pointer-events: none;
 }
 
 /* 이전 달, 다음 달 버튼 호버 */
 .calendar .nav-btn:hover {
-  background-color: #dae5c7;
+  background-color: var(--main);
 }
 
 /* 마우스로 클릭하는 순간 */
 .calendar .nav-btn:active {
-  background-color: #a8c49a;
+  background-color: var(--input-field);
 }
 
 /* 이전 달 버튼 */
@@ -177,19 +231,16 @@ main {
 
 /* 요일 및 날짜를 감싸는 영역 */
 .calendar .calendar-body {
+  box-sizing: border-box;
   display: grid;
-  grid-template-rows: 22px minmax(0, 1fr);
   justify-items: center;
+  grid-template-rows: 22px minmax(0, 1fr);
   align-content: center;
   gap: 6px;
-
-  box-sizing: border-box;
-
   width: 100%;
   max-width: 310px;
   height: 185px;
   min-height: 0;
-
   margin: 0 auto;
   padding: 0 10px;
 }
@@ -211,10 +262,8 @@ main {
 .calendar .day {
   display: grid;
   place-items: center;
-
   width: 22px;
   height: 22px;
-
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
@@ -230,9 +279,8 @@ main {
 
 /* 개별 날짜 버튼 */
 .calendar .date {
-  position: relative;
   box-sizing: border-box;
-
+  position: relative;
   display: grid;
   place-items: center;
   width: 22px;
@@ -240,8 +288,8 @@ main {
   padding: 0;
   border: none;
   border-radius: 50%;
-  background-color: transparent;
-  font-family: inherit;
+  background-color: var(--card);
+  font-family: "Noto Sans", sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
@@ -261,6 +309,7 @@ main {
   background-color: #86a967;
   pointer-events: none;
 }
+
 /* 이전 달과 다음 달 날짜 숨기기 */
 .calendar .date.other {
   visibility: hidden;
@@ -274,7 +323,7 @@ main {
 /* 오늘 날짜 */
 .calendar .date.today {
   background-color: #a8c49a;
-  color: #ffffff;
+  color: var(--card);
 }
 
 /* 선택한 날짜 */
@@ -295,7 +344,7 @@ main {
   .calendar .dates {
     column-gap: 8px;
   }
-
+  
   .calendar .calendar-body {
     padding-inline: 4px;
   }
@@ -307,17 +356,14 @@ main {
   .calendar .dates {
     column-gap: 4px;
   }
-
+  
   .calendar .day,
   .calendar .date {
     font-size: 14px;
   }
 }
 
-/** 캘린더 끝 **/
-
 /** 오늘의 진행률 시작 **/
-
 /* 오늘의 진행률 카드 */
 .today-progress {
   display: flex;
@@ -346,8 +392,6 @@ main {
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
-  color: #333333;
-
   white-space: nowrap;
 }
 
@@ -364,22 +408,22 @@ main {
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
+  color: var(--main-text);
   color: #333333;
   white-space: nowrap;
 }
 
 /* 진행률 막대 */
 .today-progress .progress-bar {
+  background-color: #edece8;
+  display: block;
   appearance: none;
   -webkit-appearance: none;
-  display: block;
   width: 100%;
   height: 15px;
   flex-shrink: 0;
   border: none;
   border-radius: 100px;
-  background-color: #edece8;
-
   overflow: hidden;
 }
 
@@ -397,29 +441,28 @@ main {
 
 /* Firefox 진행 색상 */
 .today-progress .progress-bar::-moz-progress-bar {
-  background-color: #a8c49a;
+  background-color: var(--input-field);
   border-radius: 100px;
 }
 
 /* 완료된 할 일 개수 */
 .today-progress .progress-count {
   margin: 0;
+  color: var(--main-text);
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
-  color: #222222;
 }
-
-/** 오늘의 진행률 끝 **/
 
 /**할 일 보드 시작**/
 .todo-board {
+  box-sizing: border-box;
   max-width: 1172px;
   max-height: 448px;
-  box-sizing: border-box;
   margin: 0 auto;
   border-radius: 10px;
 }
+
 .todo-board-top {
   display: flex;
   align-items: center;
@@ -427,31 +470,37 @@ main {
   max-height: 64px;
   padding-bottom: 20px;
 }
+
 .todo-board-header {
   display: flex;
   justify-content: space-between;
 }
+
 .todo-board-header-start {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
+
 .todo-board-header-start div {
   display: flex;
   align-items: center;
   gap: 12px;
 }
+
 .todo-board-header-start img {
   display: flex;
   width: 25px;
   height: 25px;
 }
+
 .todo-board-header-start h2 {
   display: flex;
   align-items: center;
   margin: 0px;
   font-size: 24px;
 }
+
 .todo-board-header-start p {
   display: flex;
   align-items: center;
@@ -463,6 +512,7 @@ main {
   align-items: center;
   margin-left: auto;
 }
+
 .todo-board-top-plus-button {
   display: flex;
   justify-content: center;
@@ -476,39 +526,43 @@ main {
   gap: 10px;
   padding: 0px;
 }
+
 .todo-board-top-plus-button-text {
   font-size: 18px;
 }
+
 .todo-board-top-plus-button img {
   width: 24px;
   height: 24px;
 }
-.todo-board-view-options {
-  display: flex;
-  box-sizing: border-box;
 
+.todo-board-view-options {
+  box-sizing: border-box;
+  background-color: var(--sub-background);
+  display: flex;
   gap: 10px;
   padding: 4px;
-  background-color: var(--sub-background);
   border-radius: 30px;
 }
+
 .todo-board-button-icon {
   width: 20px;
   height: 20px;
   margin-left: 3.3px;
 }
+
 .todo-board-button-a,
 .todo-board-button-b {
+  background-color: var(--card);
   width: 83px;
   height: 32px;
   display: flex;
   align-items: center;
-  background-color: var(--card);
-  border: none;
   gap: 8px;
-  border-radius: 20px;
-  padding: 0px 10px;
   margin: 0px;
+  padding: 0px 10px;
+  border: none;
+  border-radius: 20px;
   cursor: pointer;
 }
 .todo-board-button-text {
@@ -519,57 +573,61 @@ main {
 }
 
 /**할일보드 아래 3칸**/
-
 .todo-board-columns {
   display: flex;
   gap: 20px;
-
   flex-wrap: wrap;
 }
+
 .todo-board-column {
-  flex: 1;
-  width: 100%;
   background-color: var(--card);
+  width: 100%;
+  flex: 1;
   border-radius: 10px;
   box-shadow: 0px 4px 4px #00000040;
 }
 .todo-board-header-start .todo-board-description {
   display: block;
 }
+
 .todo-board-header-start .todo-board-description-mob {
   display: none;
 }
 
 .todo-board-column-header {
-  width: 100%;
   box-sizing: border-box;
-  height: 54px;
-  padding-left: 16px;
+  background-color: var(--sub-background);
   display: flex;
   align-items: center;
   gap: 9px;
-  background-color: var(--sub-background);
+  width: 100%;
+  height: 54px;
+  padding-left: 16px;
   border-top-left-radius: 10px;
   border-top-right-radius: 10px;
 }
+
 .todo-board-column h3 {
   display: flex;
   margin: 0px;
   font-size: 18px;
   font-weight: bold;
 }
+
 .todo-board-icon {
   display: flex;
   width: 24px;
   height: 24px;
   margin: 0px;
 }
+
 .todo-board-column ul {
   height: 275px;
   list-style: none;
   padding: 0px;
   margin: 0px;
 }
+
 .todo-board-icon-button {
   display: none;
   margin-left: auto;
@@ -577,15 +635,15 @@ main {
   width: 24px;
   height: 24px;
 }
+
 .todo-board-column-plus-button {
+  box-sizing: border-box;
+  background-color: var(--card-background);
   display: none;
   width: 100%;
-
   padding: 0px;
   border: none;
-  box-sizing: border-box;
   margin: 9px;
-  background-color: var(--card-background);
 }
 
 @media (max-width: 1023px) {
@@ -593,24 +651,30 @@ main {
     flex-direction: column;
   }
 }
+
 @media (max-width: 390px) {
   .todo-board-header-start .todo-board-description {
     display: none;
   }
+
   .todo-board-header-start .todo-board-description-mob {
     display: block;
     font-size: 14px;
   }
+
   .todo-board-header-start h2 {
     font-size: 20px;
   }
+
   .todo-board-header-start img {
     width: 24px;
     height: 24px;
   }
+
   .todo-board-button-text {
     display: none;
   }
+
   .todo-board-view-options {
     width: 100px;
     height: 40px;
@@ -622,12 +686,15 @@ main {
     width: 100%;
     padding: 0px;
   }
+
   .todo-board-button-icon {
     margin-left: 14px;
   }
+
   .todo-board-icon-button {
     display: block;
   }
+
   .todo-board-column-plus-button {
     display: block;
   }
