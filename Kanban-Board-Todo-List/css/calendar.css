@@ -328,19 +328,6 @@
   background-color: #a4cb83;
 }
 
-/* 할 일이 있는 날짜 표시 */
-.calendar-page .date.has-todo::after {
-  content: "";
-  position: absolute;
-  bottom: -10px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #86a967;
-}
-
 /* 키보드 접근성 */
 .calendar-page button:focus-visible {
   outline: 2px solid #86a967;

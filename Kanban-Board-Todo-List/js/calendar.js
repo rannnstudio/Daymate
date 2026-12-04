@@ -175,7 +175,7 @@ dates.addEventListener("click", (event) => {
 
 // 12. 다른 탭에서 할 일 데이터가 변경되면 갱신
 window.addEventListener("storage", (event) => {
-  if (event.key === storageKey) {
+  if (event.key === storageKey || event.key === null) {
     loadTodos();
     renderCalendarPage();
   }
