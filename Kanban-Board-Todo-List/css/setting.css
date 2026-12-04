@@ -7,21 +7,26 @@
   --card: #ffffff;
   --work: #fbd59d;
   --study: #f7dbd5;
-  --Personal: #b2c7ef;
-  --Health: #a4cb83;
+  --personal: #b2c7ef;
+  --health: #a4cb83;
   --delete-btn: #d34b4b;
   --cancellation-btn: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
-  /* 입력상 클릭 했을 떄 색상 /
+  /* 입력상 클릭 했을 떄 색상 */
   --input-field: #a8c49a;
-  / 해야 할 일 색상 /
+  /* 해야 할 일 색상 */
   --things-to-do: #86a967;
-  / 진행 중 색상 */
+  /* 진행 중 색상 */
   --ongoing: #67c2bb;
 }
 
+* {
+  box-sizing: border-box;
+}
+
 body {
+  display: flex;
   background-color: var(--background);
   margin: 0;
   padding: 0;
@@ -40,38 +45,43 @@ main {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  border-right: 1px solid color(var(--divider));
+  border-right: 1px solid var(--divider);
   padding-bottom: 145px;
 }
 
 /*사이드바 헤더 정렬*/
 .sidebar-header {
+  width: 100%;
+  height: 120px;
+  display: flex;
+  align-items: center;
   font-family: "Noto Sans KR", sans-serif;
-  padding: 0 10px 0 26px;
+  padding: 0 14px 0 18px;
 }
 
 .home-logo {
-  width: 68px;
-  height: 68px;
   display: flex;
   align-items: center;
+  gap: 10px;
+  text-decoration: none;
 }
 
 .logo-icon {
-  width: 68px;
-  height: 68px;
+  width: 57px;
+  height: 57px;
   flex-shrink: 0;
 }
 
 .logo-title {
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 5px;
 }
 
 .header-title {
   font-size: 24px;
-  font-weight: bold;
+  font-weight: 700;
   color: var(--logo-text);
   margin: 0;
   line-height: 1.2;
@@ -86,9 +96,10 @@ main {
 /*목록 이동*/
 .sidebar-nav {
   padding: 18px 20px;
-  border-bottom: 1px solid color(#d9d9d9);
+  border-bottom: 1px solid var(--divider);
 }
 .nav-list {
+  list-style: none;
   display: flex;
   flex-direction: column;
   width: 100%;
@@ -114,10 +125,11 @@ main {
   width: 100%;
   height: 100%;
   box-sizing: border-box;
+  text-decoration: none;
   padding: 0 15px;
   border-radius: 16px;
   font-size: 17px;
-  font-weight: medium;
+  font-weight: 500;
   color: var(--main-text);
 }
 .nav-icon {
@@ -129,7 +141,7 @@ main {
   background-color: var(--sub-main);
 }
 .nav-item.active {
-  background-color: color(#dae5c7);
+  background-color: var(--main);
   font-weight: 600;
 }
 
@@ -159,8 +171,8 @@ main {
   gap: 10px;
   padding: 0 15px;
   font-size: 16px;
-  font-weight: regular;
-  line-height: auto;
+  font-weight: 400;
+  line-height: normal;
   color: var(--main-text);
 }
 
@@ -168,18 +180,19 @@ main {
   width: 16px;
   height: 16px;
   flex-shrink: 0;
+  border-radius: 50%;
 }
 
-.category-icon work {
+.category-icon.work {
   background-color: var(--work);
 }
-.category-icon study {
+.category-icon.study {
   background-color: var(--study);
 }
-.category-icon personal {
+.category-icon.personal {
   background-color: var(--personal);
 }
-.category-icon health {
+.category-icon.health {
   background-color: var(--health);
 }
 
