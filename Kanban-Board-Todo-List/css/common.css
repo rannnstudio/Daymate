@@ -3,6 +3,9 @@
   --sub-main: #eff0e2;
   --logo-text: #111111;
   --main-text: #333333;
+  --personal: #b2c7ef;
+  --sub-text: #555555;
+  --health: #a4cb83;
   --background: #faf7f0;
   --card: #ffffff;
   --work: #fbd59d;
@@ -55,21 +58,6 @@ main {
   display: flex;
 }
 
-.today-todo-header{
-  background-color: var(--card);
-  width: 539px;
-  height: 364px;
-  border-radius: 16px;
-  padding: 16px 30px;
-}
-
-.todo-title-container{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-/**오늘의 할 일 끝**/
-
 /** 캘린더 시작 **/
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
@@ -77,6 +65,7 @@ main {
   display: flex;
   flex-direction: column;
   gap: 16px;
+
   width: 100%;
   max-width: 332px;
   min-width: 0;
@@ -89,7 +78,9 @@ main {
   width: 100%;
   max-width: 332px;
   min-width: 0;
+
   font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+
   background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px var(--box-shadow);
@@ -101,8 +92,10 @@ main {
   grid-template-columns: minmax(0, 1fr);
   grid-template-rows: 30px minmax(0, 1fr);
   gap: 8px;
+
   height: 240px;
   padding: 8px;
+
   container-type: inline-size;
 }
 
@@ -119,11 +112,13 @@ main {
 .calendar .year-month {
   grid-column: 2;
   grid-row: 1;
+
   text-align: center;
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
   color: #6b6b6b;
+
   white-space: nowrap;
 }
 
@@ -137,12 +132,14 @@ main {
   display: flex;
   justify-content: center;
   align-items: center;
+
   width: 24px;
   height: 26px;
   padding: 0;
   border: none;
   border-radius: 8px;
   background-color: transparent;
+
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
@@ -152,6 +149,7 @@ main {
   display: block;
   width: 16px;
   height: 16px;
+
   pointer-events: none;
 }
 
@@ -184,11 +182,14 @@ main {
   justify-items: center;
   align-content: center;
   gap: 6px;
+
   box-sizing: border-box;
+
   width: 100%;
   max-width: 310px;
   height: 185px;
   min-height: 0;
+
   margin: 0 auto;
   padding: 0 10px;
 }
@@ -210,8 +211,10 @@ main {
 .calendar .day {
   display: grid;
   place-items: center;
+
   width: 22px;
   height: 22px;
+
   font-size: 16px;
   font-weight: 500;
   line-height: 22px;
@@ -229,6 +232,7 @@ main {
 .calendar .date {
   position: relative;
   box-sizing: border-box;
+
   display: grid;
   place-items: center;
   width: 22px;

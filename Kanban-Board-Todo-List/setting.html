@@ -14,58 +14,77 @@
       <header class="sidebar-header">
         <!-- 로고: 220 x 120 -->
         <a href="./index.html" class="home-logo">
+          <svg class="logo-icon"></svg>
           <div class="logo-title">
             <h1 class="header-title">DAYMATE</h1>
             <p class="logo-subtitle">나만의 할 일 플래너</p>
           </div>
         </a>
       </header>
+
       <nav class="sidebar-nav">
         <!-- 목록 이동: 220 × 244px gap:5px-->
         <ul class="nav-list">
           <li>
-            <a href="./index.html" class="nav-item active"
-              ><svg></svg> 오늘 할 일</a>
+            <a href="./index.html" class="nav-item">
+              <svg class="nav-icon"></svg>
+              <span>오늘 할 일</span>
+            </a>
           </li>
           <li>
-            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+            <a href="#" class="nav-item">
+              <svg class="nav-icon"></svg><span>할 일 목록</span>
+            </a>
           </li>
           <li>
-            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+            <a href="./calendar.html" class="nav-item">
+              <svg class="nav-icon"></svg><span>캘린더</span>
+            </a>
           </li>
           <li>
-            <a href="./service.html" class="nav-item active"
-              ><svg></svg> 서비스 정보</a>
+            <a href="./service.html" class="nav-item">
+              <svg class="nav-icon"></svg><span>서비스 정보</span>
+            </a>
           </li>
           <li>
-            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+            <a href="./setting.html" class="nav-item active">
+              <svg class="nav-icon"></svg><span>설정</span>
+            </a>
           </li>
         </ul>
       </nav>
       <section class="category-section">
         <!-- 카테고리 색상: 320 × 176px -->
-        <h2>카테고리</h2>
+        <h2 class="category-title">카테고리</h2>
         <ul class="category-list">
-          <li class="category-item"><svg></svg> Work</li>
-          <li class="category-item"><svg></svg> Study</li>
-          <li class="category-item"><svg></svg> Personal</li>
-          <li class="category-item"><svg></svg> Health</li>
+          <li class="category-item">
+            <svg class="category-icon work"></svg><span>Work</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon study"></svg><span>Study</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon personal"></svg><span>Personal</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon health"></svg><span>Health</span>
+          </li>
         </ul>
       </section>
 
       <svg class="nav-img"></svg>
-
     </aside>
 
     <main>
       <div class="main-header">
-        <form form id="search-form" class="row" role="search">
+        <form id="search-form" class="row" role="search">
           <input
             type="search"
             id="search-input"
             name="search"
             placeholder="할 일을 검색해보세요!"
-            aria-label="할 일 검색"/>
+            aria-label="할 일 검색"
+          />
           <svg class="search-icon" aria-hidden="true"></svg>
         </form>
 
@@ -151,7 +170,8 @@
                 <button
                   id="alarm-time-btn"
                   class="setting-time-button"
-                  type="button">
+                  type="button"
+                >
                   <span class="alarm-time-value">오전 08:00</span>
                   <svg aria-hidden="true"></svg>
                 </button>
@@ -175,14 +195,15 @@
                 <div class="setting-explain">
                   <h4 class="setting-title-h4">카테고리 관리</h4>
                   <p class="setting-description-p">
-                    할 일의 카테고리를 관리해요>
+                    할 일의 카테고리를 관리해요.
                   </p>
                 </div>
               </div>
               <a
                 href="#"
                 class="setting-link-button"
-                aria-label="카테고리 관리">
+                aria-label="카테고리 관리"
+              >
                 <svg></svg>
               </a>
             </div>
