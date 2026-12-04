@@ -1,8 +1,6 @@
 :root {
-  --main: #e5eedd;
+  --main: #dae5c7;
   --sub-main: #eff0e2;
-  --work: #fbd59d;
-  --study: #f7dbd5;
   --logo-text: #111111;
   --main-text: #333333;
   --personal: #b2c7ef;
@@ -10,10 +8,20 @@
   --health: #a4cb83;
   --background: #faf7f0;
   --card: #ffffff;
-  --delete: #d34b4b;
-  --cancel: #eceaed;
+  --work: #fbd59d;
+  --study: #f7dbd5;
+  --Personal: #b2c7ef;
+  --Health: #a4cb83;
+  --delete-btn: #d34b4b;
+  --cancellation-btn: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
+  /*입력상 클릭 했을 떄 색상*/
+  --input-field: #a8c49a;
+  /* 해야 할 일 색상  */
+  --things-to-do: #86a967;
+  /* 진행 중 색상 */
+  --ongoing: #67C2BB;
 }
 
 body {
@@ -46,7 +54,9 @@ main {
 /**form 끝**/
 
 /**오늘의 할 일 시작**/
-/**오늘의 할 일 끝**/
+.today-todo{
+  display: flex;
+}
 
 /** 캘린더 시작 **/
 
@@ -94,7 +104,6 @@ main {
   display: grid;
   grid-template-columns: 24px minmax(0, 1fr) 24px;
   align-items: center;
-
   width: 100%;
   height: 30px;
 }
@@ -127,7 +136,6 @@ main {
   width: 24px;
   height: 26px;
   padding: 0;
-
   border: none;
   border-radius: 8px;
   background-color: transparent;
@@ -194,7 +202,6 @@ main {
   justify-items: center;
   align-items: center;
   column-gap: 16px;
-
   width: 100%;
   max-width: 250px;
   min-width: 0;
@@ -228,35 +235,28 @@ main {
 
   display: grid;
   place-items: center;
-
   width: 22px;
   height: 22px;
   padding: 0;
-
   border: none;
   border-radius: 50%;
   background-color: transparent;
-
   font-family: inherit;
   font-size: 16px;
   font-weight: 500;
   line-height: 1;
   color: #6b6b6b;
-
   cursor: pointer;
 }
 
 .calendar .date.has-todo::after {
   content: "";
   position: absolute;
-
   bottom: -5px;
   left: 50%;
   transform: translateX(-50%);
-
   width: 4px;
   height: 4px;
-
   border-radius: 50%;
   background-color: #86a967;
   pointer-events: none;
@@ -324,7 +324,6 @@ main {
   flex-direction: column;
   justify-content: center;
   gap: 10px;
-
   height: 108px;
   padding: 16px 17px 16px 19px;
 }
@@ -334,7 +333,6 @@ main {
   display: flex;
   justify-content: space-between;
   align-items: center;
-
   width: 100%;
   height: 25px;
 }
@@ -344,9 +342,7 @@ main {
   display: flex;
   align-items: center;
   gap: 10px;
-
   margin: 0;
-
   font-size: 15px;
   font-weight: 500;
   line-height: 20px;
@@ -358,10 +354,8 @@ main {
 /* 진행률 SVG 아이콘 */
 .today-progress .progress-info img {
   display: block;
-
   width: 25px;
   height: 25px;
-
   flex-shrink: 0;
 }
 
@@ -371,7 +365,6 @@ main {
   font-weight: 500;
   line-height: 20px;
   color: #333333;
-
   white-space: nowrap;
 }
 
@@ -379,13 +372,10 @@ main {
 .today-progress .progress-bar {
   appearance: none;
   -webkit-appearance: none;
-
   display: block;
-
   width: 100%;
   height: 15px;
   flex-shrink: 0;
-
   border: none;
   border-radius: 100px;
   background-color: #edece8;
@@ -414,7 +404,6 @@ main {
 /* 완료된 할 일 개수 */
 .today-progress .progress-count {
   margin: 0;
-
   font-size: 12px;
   font-weight: 500;
   line-height: 16px;
@@ -434,7 +423,7 @@ main {
 .todo-board-top {
   display: flex;
   align-items: center;
-  max-width: 100%px;
+  max-width: 100%;
   max-height: 64px;
   padding-bottom: 20px;
 }

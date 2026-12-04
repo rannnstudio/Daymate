@@ -9,52 +9,72 @@
     <script src="./js/script.js" defer></script>
   </head>
   <body>
+<!-- 헤더 로고 및 검색 -->
     <aside class="sidebar">
       <header class="sidebar-header">
         <!-- 로고: 220 x 120 -->
         <a href="./index.html" class="home-logo">
+          <svg class="logo-icon"></svg>
           <div class="logo-title">
             <h1 class="header-title">DAYMATE</h1>
             <p class="logo-subtitle">나만의 할 일 플래너</p>
           </div>
         </a>
       </header>
+
       <nav class="sidebar-nav">
         <!-- 목록 이동: 220 × 244px gap:5px-->
         <ul class="nav-list">
           <li>
-            <a href="./index.html" class="nav-item active"
-              ><svg></svg> 오늘 할 일</a
-            >
+            <a href="./index.html" class="nav-item">
+              <svg class="nav-icon"></svg>
+              <span>오늘 할 일</span>
+            </a>
           </li>
           <li>
-            <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+            <a href="#" class="nav-item">
+              <svg class="nav-icon"></svg><span>할 일 목록</span>
+            </a>
           </li>
           <li>
-            <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+            <a href="./calendar.html" class="nav-item">
+              <svg class="nav-icon"></svg><span>캘린더</span>
+            </a>
           </li>
           <li>
-            <a href="./service.html" class="nav-item"
-              ><svg></svg> 서비스 정보</a
-            >
+            <a href="./service.html" class="nav-item">
+              <svg class="nav-icon"></svg><span>서비스 정보</span>
+            </a>
           </li>
           <li>
-            <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+            <a href="./setting.html" class="nav-item active">
+              <svg class="nav-icon"></svg><span>설정</span>
+            </a>
           </li>
         </ul>
       </nav>
       <section class="category-section">
         <!-- 카테고리 색상: 320 × 176px -->
-        <h2>카테고리</h2>
+        <h2 class="category-title">카테고리</h2>
         <ul class="category-list">
-          <li class="category-item"><svg></svg> Work</li>
-          <li class="category-item"><svg></svg> Study</li>
-          <li class="category-item"><svg></svg> Personal</li>
-          <li class="category-item"><svg></svg> Health</li>
+          <li class="category-item">
+            <svg class="category-icon work"></svg><span>Work</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon study"></svg><span>Study</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon personal"></svg><span>Personal</span>
+          </li>
+          <li class="category-item">
+            <svg class="category-icon health"></svg><span>Health</span>
+          </li>
         </ul>
       </section>
+
       <svg class="nav-img"></svg>
     </aside>
+
     <main>
       <div class="main-content">
         <section class="main-header">
@@ -80,20 +100,27 @@
             <button type="button"><svg></svg></button>
           </div>
         </section>
+
         <article class="today-todo">
           <!-- 배경 이미지: 248 × 364px -->
           <figure class="todo-image">
-            <img src="" alt="오늘도 좋은 하루 보내세요" />
+            <img src="./images/PC_image.jpg" alt="오늘도 좋은 하루 보내세요" width="248" height="364"/>
           </figure>
           <article class="today-todo">
             <!-- 할일 추가하기: 561 × 364px -->
             <div class="today-todo-header">
-              <h3><svg></svg>오늘의 할 일</h3>
+              <div class="todo-title-container">
+                <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M19.7627 13C19.821 12.9417 19.8672 12.8726 19.8988 12.7964C19.9303 12.7203 19.9465 12.6387 19.9465 12.5563C19.9465 12.4739 19.9303 12.3923 19.8988 12.3161C19.8672 12.24 19.821 12.1708 19.7627 12.1125C19.7044 12.0542 19.6353 12.008 19.5591 11.9765C19.483 11.9449 19.4014 11.9287 19.319 11.9287C19.2366 11.9287 19.1549 11.9449 19.0788 11.9765C19.0027 12.008 18.9335 12.0542 18.8752 12.1125L14.4252 16.5625L12.2627 14.4C12.145 14.2823 11.9854 14.2162 11.819 14.2162C11.6525 14.2162 11.4929 14.2823 11.3752 14.4C11.2575 14.5177 11.1914 14.6773 11.1914 14.8438C11.1914 15.0102 11.2575 15.1698 11.3752 15.2875L13.9752 17.8875C14.0946 18.002 14.2536 18.0659 14.419 18.0659C14.5843 18.0659 14.7433 18.002 14.8627 17.8875L19.7627 13Z" fill="#555555"/>
+                <path d="M14.9998 27.4175C12.5438 27.4178 10.1429 26.6897 8.10068 25.3254C6.05846 23.9611 4.46669 22.0218 3.52665 19.7529C2.5866 17.4839 2.34052 14.9871 2.81951 12.5783C3.2985 10.1694 4.48105 7.95671 6.21762 6.21997C7.95419 4.48322 10.1668 3.30045 12.5756 2.82122C14.9844 2.34198 17.4812 2.58782 19.7502 3.52763C22.0193 4.46745 23.9587 6.05903 25.3232 8.1011C26.6878 10.1432 27.4161 12.544 27.4161 15C27.4124 18.292 26.1032 21.4482 23.7755 23.7761C21.4478 26.104 18.2918 27.4136 14.9998 27.4175ZM14.9998 3.83377C12.791 3.83353 10.6317 4.48831 8.79501 5.71532C6.95833 6.94232 5.52677 8.68644 4.68138 10.7271C3.83598 12.7677 3.61472 15.0132 4.04558 17.1796C4.47644 19.346 5.54007 21.336 7.10195 22.8979C8.66382 24.4598 10.6538 25.5234 12.8202 25.9543C14.9866 26.3851 17.2321 26.1639 19.2728 25.3185C21.3134 24.4731 23.0575 23.0415 24.2845 21.2048C25.5115 19.3681 26.1663 17.2089 26.1661 15C26.1624 12.0397 24.9848 9.2016 22.8915 7.10831C20.7982 5.01502 17.9602 3.83741 14.9998 3.83377Z" fill="#555555"/>
+                </svg>
+                <h3>오늘의 할 일</h3>
+              </div>
               <span class="today-total"></span>
             </div>
             <ul class="today-todo-list"></ul>
-            <button type="button" class="add-todo-btn">+ 할 일 추가하기</button>
           </article>
+
           <section class="calendar-area" aria-label="달력 및 진행률">
             <!-- 캘린더: 340 × 236px -->
             <div class="calendar">
@@ -106,19 +133,19 @@
                     type="button"
                     class="nav-btn go-prev"
                     aria-label="이전 달"
-                  >
+                    >
                     <img src="./icons/left_icon.svg" alt="" />
                   </button>
                   <button
-                    type="button"
-                    class="nav-btn go-next"
+                  type="button"
+                  class="nav-btn go-next"
                     aria-label="다음 달"
-                  >
+                    >
                     <img src="./icons/right_icon.svg" alt="" />
                   </button>
                 </div>
               </div>
-
+              
               <!-- 요일 및 날짜 영역: 310 × 185px -->
               <div class="calendar-body">
                 <!-- 요일 -->
@@ -144,21 +171,21 @@
                 </h2>
                 <span class="progress-percent">0%</span>
               </div>
-
+              
               <!-- 진행률 막대 -->
               <progress
-                class="progress-bar"
-                value="0"
-                max="100"
-                aria-label="오늘의 진행률"
+              class="progress-bar"
+              value="0"
+              max="100"
+              aria-label="오늘의 진행률"
               ></progress>
-
+              
               <!-- 완료 개수 -->
               <p class="progress-count" role="status">0 / 0개 완료</p>
             </div>
           </section>
         </article>
-
+        
         <article>
           <!-- 할일 보드 전체: 1173 × 448px -->
           <section class="todo-board">
