@@ -9,61 +9,77 @@
     <script src="./js/calendar.js" defer></script>
   </head>
   <body>
-    <header class="top-header">
-      <div class="header-logo">
-        <a href="./index.html" class="home-button">
-          <svg class="home-icon"></svg>
-          <h1 class="header-title">DAYMATE</h1>
+    <aside class="sidebar">
+      <header class="sidebar-header">
+        <!-- 로고: 220 x 120 -->
+        <a href="./index.html" class="home-logo">
+          <div class="logo-title">
+            <h1 class="header-title">DAYMATE</h1>
+            <p class="logo-subtitle">나만의 할 일 플래너</p>
+          </div>
         </a>
-      </div>
-      <form id="search-form" class="row" role="search">
-        <input
-          type="search"
-          id="search-input"
-          name="search"
-          placeholder="할 일을 검색해보세요!"
-          aria-label="할 일 검색"
-        />
-        <svg class="search-icon" aria-hidden="true"></svg>
-      </form>
-      <div class="header-buttons">
-        <button type="button" aria-label="알림">
-          <svg class="header-button-icon"></svg>
-        </button>
-        <button type="button" aria-label="프로필">
-          <svg class="header-button-icon"></svg>
-        </button>
-      </div>
-    </header>
-    <!-- 이동 목록 -->
-    <nav class="header-nav">
-      <div class="nav-logo">
-        <ul>
-          <li class="nav-item">
-            <a href="./index.html"><svg></svg>홈</a>
-          </li>
-          <li class="nav-item">
-            <a href="#"><svg></svg>할 일 목록</a>
-          </li>
-          <li class="nav-item active">
-            <a href="./calendar.html"><svg></svg>캘린더</a>
-          </li>
+      </header>
+        <nav class="sidebar-nav">
+          <!-- 목록 이동: 220 × 244px gap:5px-->
+          <ul class="nav-list">
+            <li>
+              <a href="./index.html" class="nav-item active"
+                ><svg></svg> 오늘 할 일</a>
+            </li>
+            <li>
+              <a href="#" class="nav-item"><svg></svg> 할 일 목록</a>
+            </li>
+            <li>
+              <a href="./calendar.html" class="nav-item"><svg></svg> 캘린더</a>
+            </li>
+            <li>
+              <a href="./service.html" class="nav-item active"
+                ><svg></svg> 서비스 정보</a>
+            </li>
+            <li>
+              <a href="./setting.html" class="nav-item"><svg></svg> 설정</a>
+            </li>
         </ul>
-      </div>
+      </nav>
 
-      <!-- 설정 및 서비스 정보 -->
-      <div class="nav-settings">
-        <ul>
-          <li class="setting-item">
-            <a href="#"><svg></svg>설정</a>
-          </li>
-          <li class="service-item">
-            <a href="#"><svg></svg>서비스 정보</a>
-          </li>
-        </ul>
-      </div>
-    </nav>
+        <section class="category-section">
+          <!-- 카테고리 색상: 320 × 176px -->
+          <h2>카테고리</h2>
+          <ul class="category-list">
+            <li class="category-item"><svg></svg> Work</li>
+            <li class="category-item"><svg></svg> Study</li>
+            <li class="category-item"><svg></svg> Personal</li>
+            <li class="category-item"><svg></svg> Health</li>
+          </ul>
+        </section>
+
+      <svg class="nav-img"></svg>
+
+    </aside>
+
     <main>
+      <div class="main-header">
+        <form form id="search-form" class="row" role="search">
+          <input
+            type="search"
+            id="search-input"
+            name="search"
+            placeholder="할 일을 검색해보세요!"
+            aria-label="할 일 검색"
+          />
+          <svg class="search-icon" aria-hidden="true"></svg>
+        </form>
+
+        <div class="header-buttons">
+          <button type="button" aria-label="알림">
+            <svg class="header-button-icon"></svg>
+          </button>
+
+          <button type="button" aria-label="프로필">
+            <svg class="header-button-icon"></svg>
+          </button>
+        </div>
+      </div>
       <section id="calendar-page" class="calendar-page" 
       aria-labelledby="calendar-page-title">
         <!-- 캘린더 제목 -->
