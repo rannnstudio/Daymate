@@ -1,18 +1,24 @@
 :root {
-  --main: #e5eedd;
+  --main: #dae5c7;
   --sub-main: #eff0e2;
-  --work: #fbd59d;
-  --study: #f7dbd5;
   --logo-text: #111111;
   --main-text: #333333;
-  --personal: #b2c7ef;
-  --health: #a4cb83;
   --background: #faf7f0;
   --card: #ffffff;
-  --delete: #d34b4b;
-  --cancel: #eceaed;
+  --work: #fbd59d;
+  --study: #f7dbd5;
+  --Personal: #b2c7ef;
+  --Health: #a4cb83;
+  --delete-btn: #d34b4b;
+  --cancellation-btn: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
+  /* 입력상 클릭 했을 떄 색상 /
+  --input-field: #a8c49a;
+  / 해야 할 일 색상 /
+  --things-to-do: #86a967;
+  / 진행 중 색상 */
+  --ongoing: #67c2bb;
 }
 body {
   background-color: var(--background);
@@ -55,7 +61,7 @@ main {
 .service-all-main {
   display: flex;
   flex-direction: column;
-  max-width: 1155px;
+  max-width: 1172px;
 }
 
 /*버전*/
@@ -184,4 +190,84 @@ main {
 }
 .service-main-icon {
   margin-left: auto;
+}
+
+/*검색창*/
+.search-header {
+  display: flex;
+  justify-content: flex-end;
+  width: 100%;
+  max-width: 1172px;
+  gap: 24px;
+  padding-bottom: 26px;
+  padding-top: 26px;
+}
+.search-box {
+  display: flex;
+  width: 320px;
+  height: 44px;
+  border: 1px solid var(--divider);
+  border-radius: 30px;
+  align-items: center;
+  background-color: white;
+  padding: 5px 16px;
+  gap: 10px;
+  box-sizing: border-box;
+}
+.search-box button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+.search-box input {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+.search-box img {
+  flex-shrink: 0;
+  width: 24;
+  height: 24;
+}
+.serch-header-button-moum {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.search-header-button-bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0px;
+}
+.search-header-button-bell img {
+  width: 30px;
+  height: 30px;
+}
+.search-header-button-profile {
+  background: transparent;
+  border: 1px solid var(--study);
+  width: 30px;
+  height: 30px;
+  border-radius: 50px;
+  cursor: pointer;
+  background-color: #fce8e9;
+}
+.search-header-button-profile img {
+  width: 100%;
+  height: 100%;
 }
