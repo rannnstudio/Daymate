@@ -1,14 +1,20 @@
-// HTML 요소 선택
+// DOM 요소 선택
+
 const $ = (selector) => document.querySelector(selector);
+// 캘린더 요소
+const calendar = $(".calendar");
+const yearMonth = $(".calendar .year-month");
+const dates = $(".calendar .dates");
+const prevBtn = $(".calendar .go-prev");
+const nextBtn = $(".calendar .go-next");
+const todayBtn = $(".calendar .go-today");
+// 오늘의 진행률 요소
+const progressPercent = $(".progress-percent");
+const progressBar = $(".progress-bar");
+const progressCount = $(".progress-count");
 
-// 날짜를 YYYY-MM-DD 형식으로 변환
-function localDate(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
+// 기본 설정
+const storageKey = "daymate-todos-v1";
 
 // 오늘 날짜
 let today = localDate();
@@ -19,6 +25,26 @@ let calendarMonth = new Date(
   new Date().getMonth(),
   1,
 );
+
+const state = {
+  todos: [],
+  keyword: "",
+  category: "all",
+  priority: "all",
+  sortBy: "dueDate",
+  sortDirection: "asc",
+  date: "",
+  nav: "all",
+  layout: "board",
+};
+
+// 날짜를 YYYY-MM-DD 형식으로 변환
+function localDate(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return year + "-" + month + "-" + day;
+}
 
 // 날짜 유효성 검사
 function validDate(text) {
@@ -49,7 +75,7 @@ function prettyDate(dateText) {
   return `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")} (${weekday})`;
 }
 
-// HTML 요소 생성
+// 요소 생성
 function element(tag, text, className) {
   const node = document.createElement(tag);
 
@@ -59,23 +85,7 @@ function element(tag, text, className) {
   return node;
 }
 
-// 캘린더 상태 관리
-const state = {
-  todos: [],
-  keyword: "",
-  category: "all",
-  priority: "all",
-  sortBy: "dueDate",
-  sortDirection: "asc",
-  date: "",
-  nav: "all",
-  layout: "board",
-};
-
-// 할 일 데이터 저장 키
-const storageKey = "daymate-todos-v1";
-
-// 할 일 데이터 저장
+// 할 일 데이터 정리하기
 function saveTodos() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state.todos));
@@ -84,7 +94,7 @@ function saveTodos() {
   }
 }
 
-// 저장된 할 일 데이터 불러오기
+// 저장된 할 일 불러오기
 function loadTodos() {
   try {
     const saved = localStorage.getItem(storageKey);
@@ -97,15 +107,18 @@ function loadTodos() {
   }
 }
 
-// 캘린더 화면 그리기
+// 캘린더 화면 렌더링
 function renderCalendar() {
+  if (!calendar || !yearMonth || !dates) {
+    renturn;
+  }
   const year = calendarMonth.getFullYear();
   const month = calendarMonth.getMonth();
 
   today = localDate();
 
   // 연도와 월 표시
-  $(".calendar .year-month").textContent = `${year}년 ${month + 1}월`;
+  yearMonth.textContent = `${year}년 ${month + 1}월`;
 
   // 날짜를 저장할 배열
   const cells = [];
@@ -124,22 +137,22 @@ function renderCalendar() {
   // 날짜 버튼 생성
   for (let day = 1; day <= lastDate; day++) {
     const date = localDate(new Date(year, month, day));
-
     const cell = element("button", day, "date");
 
     cell.type = "button";
     cell.dataset.date = date;
 
-    // 해당 날짜에 등록된 할 일이 있는지 확인
+    // 해당 날짜에 할 일이 있는지 확인
     const hasTodo = state.todos.some((todo) => {
       return todo?.dueDate === date;
     });
 
-    // 할 일이 있는 날짜에만 점 표시
+    // 할 일이 있는 날짜에 점 표시
     if (hasTodo) {
       cell.classList.add("has-todo");
     }
 
+    // 날짜 버튼 접근성 설정
     cell.setAttribute("aria-label", `${prettyDate(date)} 할 일 보기`);
 
     cell.setAttribute("aria-pressed", String(state.date === date));
@@ -163,12 +176,41 @@ function renderCalendar() {
     cells.push(element("span", "", "date other"));
   }
 
-  // 날짜를 HTML에 표시
-  $(".calendar .dates").replaceChildren(...cells);
+  // 생성한 날짜를 HTML에 표시
+  dates.replaceChildren(...cells);
 }
 
-// 이전 달 이동
-$(".calendar .go-prev").addEventListener("click", () => {
+// 오늘의 진행률 렌더링
+function renderProgress() {
+  if (!progressPercent || !progressBar || !progressCount) {
+    return;
+  }
+  const currentDate = localDate();
+  const todayTodos = state.todos.filter((todo) => {
+    return todo?.dueDate === currentDate;
+  });
+  const total = todayTodos.length;
+  const completed = todayTodos.filter((todo) => {
+    return todo.status === "done";
+  }).length;
+  // 진행률 계산
+  const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
+  progressPercent.textContent = percent + "%";
+  progressBar.max = 100;
+  progressBar.value = percent;
+  progressCount.textContent = completed + " / " + total + "개 완료";
+}
+
+// 전체 화면 렌더링
+function render() {
+  // 팀원 코드 통합 후 연결
+  // renderBoard();
+  renderCalendar();
+  renderProgress();
+}
+
+// 이전 달 버튼 이벤트
+prevBtn?.addEventListener("click", () => {
   calendarMonth = new Date(
     calendarMonth.getFullYear(),
     calendarMonth.getMonth() - 1,
@@ -178,8 +220,8 @@ $(".calendar .go-prev").addEventListener("click", () => {
   renderCalendar();
 });
 
-// 다음 달 이동
-$(".calendar .go-next").addEventListener("click", () => {
+// 다음 달 버튼 이벤트
+nextBtn?.addEventListener("click", () => {
   calendarMonth = new Date(
     calendarMonth.getFullYear(),
     calendarMonth.getMonth() + 1,
@@ -189,48 +231,45 @@ $(".calendar .go-next").addEventListener("click", () => {
   renderCalendar();
 });
 
-// 오늘 날짜로 이동
-$(".calendar .go-today")?.addEventListener("click", () => {
+// 오늘 날짜 이동 이벤트
+todayBtn?.addEventListener("click", () => {
   const now = new Date();
-
   calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-
   state.date = "";
-
   renderCalendar();
 });
 
-// 날짜 선택 — 이벤트 위임
-$(".calendar .dates").addEventListener("click", (event) => {
+// 날짜 선택 이벤트
+dates?.addEventListener("click", (event) => {
   const clicked = event.target.closest("button[data-date]");
-
   if (!clicked) return;
-
   const selectedDate = clicked.dataset.date;
 
   // 같은 날짜를 다시 클릭하면 선택 해제
   state.date = state.date === selectedDate ? "" : selectedDate;
+  state.nav = state.date ? "calendar" : "all";
 
-  state.nav = "calendar";
-
-  // 캘린더 다시 그리기
+  // 캘린더 화면 갱신
   renderCalendar();
 
+  // 칸반보드 화면 갱신 -팀원 코드 통합 후 연결
+  //renderBoard();
+
   // 선택한 날짜에 키보드 포커스 복원
-  $(`.calendar .date[data-date="${selectedDate}"]`)?.focus();
+  dates.querySelector(`[data-date="` + selectedDate + `"]`)?.focus();
 });
 
-// 다른 탭에서 데이터가 변경되면 갱신
+// 다른 탭 데이터 변경 감지
 window.addEventListener("storage", (event) => {
   if (
     event.storageArea === localStorage &&
     (event.key === storageKey || event.key === null)
   ) {
     loadTodos();
-    renderCalendar();
+    render();
   }
 });
 
-// 최초 캘린더 실행
+// 최초 화면 설정
 loadTodos();
-renderCalendar();
+render();
