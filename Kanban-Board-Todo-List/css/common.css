@@ -5,6 +5,7 @@
   --study: #f7dbd5;
   --logo-text: #111111;
   --main-text: #333333;
+  --sub-text: #555555;
   --personal: #b2c7ef;
   --health: #a4cb83;
   --background: #faf7f0;
@@ -16,10 +17,86 @@
 }
 
 body {
+  display: flex;
   background-color: var(--background);
   margin: 0;
   padding: 0;
 }
 main {
   padding: 20px;
+}
+
+/* PC에서는 모바일 요소 숨기기 */
+.mobile-header,
+.sidebar-overlay,
+.sidebar-close-btn {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: calc(100% - 40px);
+    height: 64px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+
+    background-color: var(--sub-main);
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .sidebar,
+  .main-header,
+  .search-header {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--logo-text);
+  }
+
+  .mobile-logo-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mobile-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--study);
+    width: 36px;
+    height: 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: #fce8e9;
+  }
 }
