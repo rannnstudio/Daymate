@@ -651,3 +651,181 @@ main {
 .todo-board-plus-button {
   display: none;
 }
+
+/* 모바일 반응형 미디어 쿼리*/
+@media (max-width: 768px) {
+  body {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  /*모바일 상단 헤더*/
+
+  /*검색창 숨김*/
+  .search-header {
+    display: none;
+  }
+
+  main {
+    width: 100%;
+    padding: 16px 20px 20px 20px;
+  }
+
+  /* 캘린더 페이지 전체 간격 */
+  .calendar-page {
+    gap: 16px;
+  }
+
+  /* 캘린더 제목 영역 */
+  .calendar-page-header {
+    margin-bottom: 4px;
+  }
+
+  .calendar-page-header h2 {
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  .calendar-page-header h2 img {
+    width: 24px;
+    height: 24px;
+    top: 1px;
+  }
+
+  .calendar-page-header p {
+    margin-left: 30px;
+    font-size: 13px;
+    line-height: 19px;
+  }
+
+  /* 캘린더 카드 + 할 일 카드 세로 배치 */
+  .calendar-day-card {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 캘린더 카드 */
+  .calendar-page .calendar {
+    padding: 20px 16px;
+    gap: 16px;
+    border-radius: 20px;
+  }
+
+  /* 달력 상단 (< 2026년 12월 > 왼쪽 정렬) */
+  .calendar-page .header {
+    grid-template-columns: 24px 1fr 24px;
+    height: 32px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .calendar-page .year-month {
+    text-align: left;
+    padding-left: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
+  }
+
+  .calendar-page .nav-btn,
+  .calendar-page .nav-btn img {
+    width: 22px;
+    height: 22px;
+  }
+
+  .calendar-page .calendar-body {
+    gap: 8px;
+  }
+
+  /* 요일 영역 (하단 구분선 제거) */
+  .calendar-page .days {
+    gap: 0;
+    height: auto;
+    padding-bottom: 4px;
+    border-bottom: none;
+  }
+
+  .calendar-page .day {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* 날짜 영역 */
+  .calendar-page .dates {
+    grid-auto-rows: 42px;
+    column-gap: 0;
+    row-gap: 2px;
+  }
+
+  .calendar-page .date-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 15px;
+  }
+
+  .calendar-page .date-dots {
+    bottom: 0;
+    gap: 3px;
+  }
+
+  .calendar-page .date-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* 그날의 할 일 컨테이너 */
+  .todo-container {
+    border-radius: 20px;
+    overflow: auto;
+  }
+
+  .today-todo-header {
+    padding: 10px;
+  }
+
+  .todo-card-title {
+    gap: 6px;
+  }
+
+  .todo-card-title svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .todo-title-container h3 {
+    font-size: 16px;
+    font-weight: 500;
+  }
+
+  /* 모바일에서 '전체보기 >' 버튼 숨김 */
+  .todo-card-buttons {
+    display: none;
+  }
+
+  .today-todo-list {
+    padding: 16px 20px;
+  }
+
+  /* 하단 '+ 할 일 추가하기' 가로형 버튼 */
+  .todo-board-plus-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 1px 0;
+    width: 100%;
+    height: 44px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 16px;
+    background-color: var(--sub-main);
+    color: #5c7844;
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+}
