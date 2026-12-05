@@ -7,23 +7,36 @@
   --card: #ffffff;
   --work: #fbd59d;
   --study: #f7dbd5;
-  --Personal: #b2c7ef;
-  --Health: #a4cb83;
+  --personal: #b2c7ef;
+  --health: #a4cb83;
   --delete-btn: #d34b4b;
   --cancellation-btn: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
-  /* 입력상 클릭 했을 떄 색상 /
+  /* 입력상 클릭 했을 떄 색상 */
   --input-field: #a8c49a;
-  / 해야 할 일 색상 /
+  /* 해야 할 일 색상 */
   --things-to-do: #86a967;
-  / 진행 중 색상 */
+  /* 진행 중 색상 */
   --ongoing: #67c2bb;
 }
 body {
   background-color: var(--background);
   margin: 0;
   padding: 0;
+  display: flex;
+  gap: 32px;
+  font-family: "Noto Sans KR", sans-serif;
+  width: 100%;
+}
+
+main {
+  flex: 1;
+  min-width: 0%;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 32px 56px 0;
+  box-sizing: border-box;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -43,6 +56,7 @@ body {
 .sidebar-header {
   width: 100%;
   height: 120px;
+  max-width: 220px;
   display: flex;
   align-items: center;
   font-family: "Noto Sans KR", sans-serif;
@@ -206,6 +220,7 @@ body {
   gap: 24px;
   padding-bottom: 26px;
   padding-top: 26px;
+  box-sizing: border-box;
 }
 .search-box {
   display: flex;
@@ -243,7 +258,7 @@ body {
   width: 24;
   height: 24;
 }
-.serch-header-button-moum {
+.search-header-button-moum {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -424,7 +439,7 @@ body {
 .calendar-page .days {
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 24px;
   width: 100%;
   height: 52px;
