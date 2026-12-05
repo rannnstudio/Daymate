@@ -3,6 +3,7 @@
   --sub-main: #eff0e2;
   --logo-text: #111111;
   --main-text: #333333;
+  --sub-text: #555555;
   --background: #faf7f0;
   --card: #ffffff;
   --work: #fbd59d;
@@ -36,6 +37,13 @@ body {
 main {
   padding: 20px;
   width: 100%;
+}
+
+/* PC에서는 모바일 요소 숨기기 */
+.mobile-header,
+.sidebar-overlay,
+.sidebar-close-btn {
+  display: none;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -255,7 +263,7 @@ main {
   width: 24;
   height: 24;
 }
-.serch-header-button-moum {
+.search-header-button-moum {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -271,10 +279,7 @@ main {
   height: 30px;
   padding: 0px;
 }
-.search-header-button-bell img {
-  width: 30px;
-  height: 30px;
-}
+
 .search-header-button-profile {
   display: flex;
   align-items: center;
@@ -288,7 +293,7 @@ main {
   cursor: pointer;
   background-color: #fce8e9;
 }
-.search-header-button-profile img {
+.search-header-button-profile svg {
   display: block;
   width: 25px;
   height: 25px;
@@ -318,7 +323,7 @@ main {
   display: flex;
   align-items: top;
   gap: 10px;
-  padding-bottom: 30px;
+  padding-bottom: 24px;
 }
 
 /* 제목 아이콘 */
@@ -340,6 +345,7 @@ main {
   margin: 4px 0 0;
   font-size: 14px;
   color: var(--sub-text);
+  white-space: nowrap;
 }
 
 /* =========================
@@ -348,11 +354,12 @@ main {
 
 /* 알림 설정 카드의 흰색 배경과 아래 모서리 */
 .setting-notice-section {
-  margin-bottom: 20px;
+  padding-bottom: 5px;
   background-color: #ffffff;
   border-radius: 0 0 16px 16px;
   overflow: hidden;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  margin: 0 0 16px;
 }
 
 /* 설정 카드 상단 연두색 제목 바 */
@@ -732,4 +739,152 @@ main {
 .alarm-time-actions button:focus-visible {
   outline: 2px solid #4c7435;
   outline-offset: 3px;
+}
+
+/* ===================== */
+/*반응형 */
+/* ===================== */
+
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: calc(100% - 40px);
+    height: 64px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+
+    background-color: var(--sub-main);
+    border-radius: 16px;
+    box-sizing: border-box;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .sidebar,
+  .search-header {
+    display: none;
+  }
+
+  .mobile-logo {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--logo-text);
+  }
+
+  .mobile-logo-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+
+  .mobile-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .mobile-profile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: transparent;
+    border: 1px solid var(--study);
+    width: 36px;
+    height: 36px;
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: #fce8e9;
+  }
+
+  /* 설정 헤더 */
+  .setting-title {
+    padding-bottom: 16px;
+  }
+
+  .setting-icon {
+    width: 30px;
+    height: 30px;
+    margin-top: 6px;
+  }
+
+  .setting-h2 {
+    font-size: 20px;
+  }
+
+  .setting-description {
+    font-size: 14px;
+  }
+
+  /* 알림 설정 항목 */
+  .setting-section-title-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .setting-h3 {
+    font-size: 18px;
+  }
+
+  .setting-card-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .setting-title-h4 {
+    font-size: 16px;
+    margin: 0;
+  }
+
+  .setting-description-p {
+    font-size: 12px;
+  }
+
+  .alarm-time-value {
+    font-size: 14px;
+  }
+
+  /* 모바일 토글 전체 크기 */
+  .track {
+    width: 40px;
+    height: 24px;
+    padding: 3px;
+  }
+
+  /* 토글 안쪽 흰색 동그라미 */
+  .toggle-circle {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ON 상태일 때 동그라미 이동 거리 */
+  .switch input:checked + .track .toggle-circle {
+    transform: translateX(16px);
+  }
+
+  .alarm-time-actions {
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .alarm-time-actions button {
+    min-height: 36px;
+    padding: 6px 12px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
 }
