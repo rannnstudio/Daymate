@@ -445,11 +445,7 @@ main {
   cursor: pointer;
   background-color: #fce8e9;
 }
-.search-header-button-profile img {
-  display: block;
-  width: 25px;
-  height: 25px;
-  object-fit: contain;
+
 .search-header-button-profile svg {
   width: 100%;
   height: 100%;
