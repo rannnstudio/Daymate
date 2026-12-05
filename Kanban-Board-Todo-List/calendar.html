@@ -242,74 +242,166 @@
           <p>날짜별 할 일을 확인하고 관리해요.</p>
         </div>
 
-        <!-- 캘린더 카드 -->
-        <div class="calendar">
-          <!-- 캘린더 헤더 -->
-          <div class="header">
-            <div class="year-month" aria-live="polite"></div>
+        <section class="calendar-day-card">
+          <!-- 캘린더 카드 -->
+          <div class="calendar">
+            <!-- 캘린더 헤더 -->
+            <div class="header">
+              <div class="year-month" aria-live="polite"></div>
 
-            <div class="nav">
-              <button
-                type="button"
-                class="nav-btn go-prev"
-                aria-label="이전 달"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 30 30"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
+              <div class="nav">
+                <button
+                  type="button"
+                  class="nav-btn go-prev"
+                  aria-label="이전 달"
                 >
-                  <path
-                    d="M18.75 7.5L11.25 15L18.75 22.5"
-                    stroke-width="1"
-                    stroke="#555555"
-                  />
-                </svg>
-              </button>
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 30 30"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M18.75 7.5L11.25 15L18.75 22.5"
+                      stroke-width="1"
+                      stroke="#555555"
+                    />
+                  </svg>
+                </button>
 
-              <button
-                type="button"
-                class="nav-btn go-next"
-                aria-label="다음 달"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 30 30"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
+                <button
+                  type="button"
+                  class="nav-btn go-next"
+                  aria-label="다음 달"
                 >
-                  <path
-                    d="M11.25 7.5L18.75 15L11.25 22.5"
-                    stroke-width="1"
-                    stroke="#555555"
-                  />
-                </svg>
-              </button>
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 30 30"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M11.25 7.5L18.75 15L11.25 22.5"
+                      stroke-width="1"
+                      stroke="#555555"
+                    />
+                  </svg>
+                </button>
 
-              <button type="button" class="nav-btn go-today">오늘</button>
+                <button type="button" class="nav-btn go-today">오늘</button>
+              </div>
+            </div>
+
+            <!-- 캘린더 본문 -->
+            <div class="calendar-body">
+              <!-- 요일 -->
+              <div class="days">
+                <div class="day">일</div>
+                <div class="day">월</div>
+                <div class="day">화</div>
+                <div class="day">수</div>
+                <div class="day">목</div>
+                <div class="day">금</div>
+                <div class="day">토</div>
+              </div>
+
+              <!-- JavaScript에서 날짜 생성 -->
+              <div class="dates"></div>
             </div>
           </div>
 
-          <!-- 캘린더 본문 -->
-          <div class="calendar-body">
-            <!-- 요일 -->
-            <div class="days">
-              <div class="day">일</div>
-              <div class="day">월</div>
-              <div class="day">화</div>
-              <div class="day">수</div>
-              <div class="day">목</div>
-              <div class="day">금</div>
-              <div class="day">토</div>
+          <!-- 그날 할 일 목록-->
+          <article class="todo-container">
+            <!-- 할일 추가하기: 359px × 364px -->
+            <div class="today-todo-header">
+              <div class="todo-title-container">
+                <div class="todo-card-titles">
+                  <div class="todo-card-title">
+                    <svg
+                      width="30"
+                      height="30"
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M19.7627 13C19.821 12.9417 19.8672 12.8726 19.8988 12.7964C19.9303 12.7203 19.9465 12.6387 19.9465 12.5563C19.9465 12.4739 19.9303 12.3923 19.8988 12.3161C19.8672 12.24 19.821 12.1708 19.7627 12.1125C19.7044 12.0542 19.6353 12.008 19.5591 11.9765C19.483 11.9449 19.4014 11.9287 19.319 11.9287C19.2366 11.9287 19.1549 11.9449 19.0788 11.9765C19.0027 12.008 18.9335 12.0542 18.8752 12.1125L14.4252 16.5625L12.2627 14.4C12.145 14.2823 11.9854 14.2162 11.819 14.2162C11.6525 14.2162 11.4929 14.2823 11.3752 14.4C11.2575 14.5177 11.1914 14.6773 11.1914 14.8438C11.1914 15.0102 11.2575 15.1698 11.3752 15.2875L13.9752 17.8875C14.0946 18.002 14.2536 18.0659 14.419 18.0659C14.5843 18.0659 14.7433 18.002 14.8627 17.8875L19.7627 13Z"
+                        fill="#555555"
+                      />
+                      <path
+                        d="M14.9998 27.4175C12.5438 27.4178 10.1429 26.6897 8.10068 25.3254C6.05846 23.9611 4.46669 22.0218 3.52665 19.7529C2.5866 17.4839 2.34052 14.9871 2.81951 12.5783C3.2985 10.1694 4.48105 7.95671 6.21762 6.21997C7.95419 4.48322 10.1668 3.30045 12.5756 2.82122C14.9844 2.34198 17.4812 2.58782 19.7502 3.52763C22.0193 4.46745 23.9587 6.05903 25.3232 8.1011C26.6878 10.1432 27.4161 12.544 27.4161 15C27.4124 18.292 26.1032 21.4482 23.7755 23.7761C21.4478 26.104 18.2918 27.4136 14.9998 27.4175ZM14.9998 3.83377C12.791 3.83353 10.6317 4.48831 8.79501 5.71532C6.95833 6.94232 5.52677 8.68644 4.68138 10.7271C3.83598 12.7677 3.61472 15.0132 4.04558 17.1796C4.47644 19.346 5.54007 21.336 7.10195 22.8979C8.66382 24.4598 10.6538 25.5234 12.8202 25.9543C14.9866 26.3851 17.2321 26.1639 19.2728 25.3185C21.3134 24.4731 23.0575 23.0415 24.2845 21.2048C25.5115 19.3681 26.1663 17.2089 26.1661 15C26.1624 12.0397 24.9848 9.2016 22.8915 7.10831C20.7982 5.01502 17.9602 3.83741 14.9998 3.83377Z"
+                        fill="#555555"
+                      />
+                    </svg>
+                    <h3 class="day-list-title">dd</h3>
+                  </div>
+                  <div class="todo-card-buttons">
+                    <a
+                      href="#"
+                      class="setting-link-button"
+                      aria-label="전체보기"
+                    >
+                      <p>전체보기</p>
+                      <svg
+                        class="setting-right"
+                        width="30"
+                        height="30"
+                        viewBox="0 0 30 30"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <path
+                          d="M11.25 7.5L18.75 15L11.25 22.5"
+                          stroke-width="0.666667"
+                          stroke="#555555"
+                        />
+                      </svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
-
-            <!-- JavaScript에서 날짜 생성 -->
-            <div class="dates"></div>
-          </div>
-        </div>
+            <ul class="today-todo-list"></ul>
+          </article>
+        </section>
+        <button class="todo-board-plus-button">
+          <svg
+            width="25"
+            height="25"
+            viewBox="0 0 30 30"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <mask
+              id="mask0_277_477"
+              style="mask-type: luminance"
+              maskUnits="userSpaceOnUse"
+              x="4"
+              y="4"
+              width="22"
+              height="22"
+            >
+              <path
+                d="M25.5 15C25.5 20.799 20.799 25.5 15 25.5C9.20101 25.5 4.5 20.799 4.5 15C4.5 9.20101 9.20101 4.5 15 4.5C20.799 4.5 25.5 9.20101 25.5 15Z"
+                stroke-width="0.8"
+                stroke="#C0C0C0"
+                stroke-opacity="0.25"
+              />
+              <path
+                d="M15 10V20M20 15H10"
+                stroke-width="0.8"
+                stroke-linecap="round"
+                stroke="white"
+              />
+            </mask>
+            <g mask="url(#mask0_277_477)">
+              <path d="M0 0H30V30H0V0Z" fill="#5C7844" />
+            </g>
+          </svg>
+          <span class="todo-board-top-plus-button-text"> 할 일 추가하기</span>
+        </button>
       </section>
       <!-- 캘린더 페이지 끝 -->
     </main>
