@@ -300,7 +300,11 @@ main {
 /* 캘린더 페이지 */
 .calendar-page {
   width: 100%;
+  max-width: 1172px;
   font-family: "Noto Sans", "Noto Sans KR", sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
 }
 
 /* 캘린더 페이지 제목 영역 */
@@ -342,17 +346,24 @@ main {
   color: #222222;
 }
 
+/*캘린더 카드와 그날의 할 일 목록*/
+.calendar-day-card {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  width: 100%;
+}
+
 /* 캘린더 카드 */
 .calendar-page .calendar {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   gap: 27px;
-  width: 100%;
-  max-width: 980px;
-  min-height: 702px;
-  padding: 20px 50px;
-  background-color: #ffffff;
+  flex: 1;
+  min-height: 0;
+  padding: 24px 28px;
+  background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px #e5eedd;
 }
@@ -440,7 +451,6 @@ main {
 }
 
 /* 요일 영역 */
-
 .calendar-page .days {
   box-sizing: border-box;
   display: grid;
@@ -449,7 +459,7 @@ main {
   width: 100%;
   height: 52px;
   padding-bottom: 16px;
-  border-bottom: 1px solid #d9d9d9;
+  border-bottom: 1px solid var(--divider);
 }
 
 /* 개별 요일 */
@@ -532,23 +542,112 @@ main {
 
 /* 카테고리별 색상 */
 .calendar-page .date-dot.work {
-  background-color: #fbd59d;
+  background-color: var(--work);
 }
 
 .calendar-page .date-dot.study {
-  background-color: #f7dbd5;
+  background-color: var(--study);
 }
 
 .calendar-page .date-dot.personal {
-  background-color: #b2c7ef;
+  background-color: var(--personal);
 }
 
 .calendar-page .date-dot.health {
-  background-color: #a4cb83;
+  background-color: var(--health);
 }
 
 /* 키보드 접근성 */
 .calendar-page button:focus-visible {
   outline: 2px solid #86a967;
   outline-offset: 2px;
+}
+
+/**그날의 할 일 컨테이너**/
+.todo-container {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background-color: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 6px #e5eedd;
+  overflow-y: auto;
+}
+
+/* 오늘의 할일 헤더 영역 */
+.today-todo-header {
+  background-color: var(--sub-main);
+  padding: 18px 24px;
+  box-sizing: border-box;
+}
+
+/* 오늘의 할일 머리 전체 컨테이너 */
+.todo-title-container {
+  width: 100%;
+}
+
+.todo-card-titles {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 왼쪽 아이콘 + 제목 */
+.todo-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.todo-card-title svg {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+.todo-card-title svg path {
+  fill: #86a967; /* 사진 속 연두색 체크 아이콘 색상 */
+}
+
+.todo-title-container h3 {
+  color: var(--main-text);
+  font-size: 20px;
+  font-weight: 400;
+  font-family: "Noto Sans", sans-serif;
+  align-items: center;
+  margin: 0;
+}
+
+.todo-card-buttons {
+  flex-shrink: 0;
+}
+.setting-link-button {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  text-decoration: none;
+  color: #555555;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.setting-link-button p {
+  margin: 0;
+}
+
+.setting-link-button .setting-right {
+  width: 18px;
+  height: 18px;
+}
+
+/*카드 본문: 할 일 목록 (.today-todo-list)*/
+.today-todo-list {
+  display: flex;
+  flex-direction: column;
+}
+
+/*모바일 추가 버튼*/
+.todo-board-plus-button {
+  display: none;
 }
