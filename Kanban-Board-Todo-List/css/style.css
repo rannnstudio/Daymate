@@ -761,6 +761,9 @@ main {
   max-height: 448px;
   margin: 0 auto;
   border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 .todo-board-top {
@@ -782,6 +785,12 @@ main {
   gap: 5px;
 }
 
+.todo-board-header-start h2 {
+  font-size: 20px;
+  color: #000000;
+  font-weight: 400;
+  letter-spacing: 0;
+}
 .todo-board-header-start div {
   display: flex;
   align-items: center;
@@ -821,14 +830,18 @@ main {
   height: 44px;
   margin-right: 19px;
   border: none;
-  background-color: var(--category-green);
+  background-color: var(--button);
   border-radius: 16px;
+  border: 1px solid var(--lettering-btn);
   gap: 10px;
   padding: 0px;
 }
 
 .todo-board-top-plus-button-text {
   font-size: 18px;
+  font-weight: 500;
+  color: var(--lettering-btn);
+  line-height: normal;
 }
 
 .todo-board-top-plus-button img {
@@ -838,7 +851,7 @@ main {
 
 .todo-board-view-options {
   box-sizing: border-box;
-  background-color: var(--sub-background);
+  background-color: var(--sub-main);
   display: flex;
   gap: 10px;
   padding: 4px;
@@ -888,6 +901,8 @@ main {
 }
 .todo-board-header-start .todo-board-description {
   display: block;
+  font-size: 10px;
+  color: var(--sub-text);
 }
 
 .todo-board-header-start .todo-board-description-mob {
@@ -896,7 +911,7 @@ main {
 
 .todo-board-column-header {
   box-sizing: border-box;
-  background-color: var(--sub-background);
+  background-color: var(--sub-main);
   display: flex;
   align-items: center;
   gap: 9px;
@@ -911,7 +926,7 @@ main {
   display: flex;
   margin: 0px;
   font-size: 18px;
-  font-weight: bold;
+  font-weight: 500;
 }
 
 .todo-board-icon {
