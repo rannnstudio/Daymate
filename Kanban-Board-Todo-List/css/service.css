@@ -23,7 +23,15 @@
 body {
   background-color: var(--background);
   margin: 0;
-  padding: 0;
+  padding: 40px;
+}
+.main-all {
+  width: 1220px;
+  padding: 40px;
+}
+.body-all {
+  display: flex;
+  max-width: 1440px;
 }
 
 /* 사이드바 전체 레이아웃 */
