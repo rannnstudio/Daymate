@@ -276,6 +276,10 @@ main {
   height: 30px;
 }
 .search-header-button-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   background: transparent;
   border: 1px solid var(--study);
   width: 40px;
@@ -285,8 +289,10 @@ main {
   background-color: #fce8e9;
 }
 .search-header-button-profile img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
 
 /* =========================

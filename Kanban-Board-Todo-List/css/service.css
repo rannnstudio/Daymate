@@ -410,7 +410,7 @@ main {
   width: 24;
   height: 24;
 }
-.serch-header-button-moum {
+.search-header-button-moum {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -431,15 +431,21 @@ main {
   height: 30px;
 }
 .search-header-button-profile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
   background: transparent;
   border: 1px solid var(--study);
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   border-radius: 50px;
   cursor: pointer;
   background-color: #fce8e9;
 }
 .search-header-button-profile img {
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
 }
