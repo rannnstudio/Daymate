@@ -286,3 +286,17 @@ document.addEventListener("visibilitychange", () => {
 // 10. 최초 화면 설정
 loadTodos();
 render();
+
+// 오늘 날짜 표시
+const todayDate = document.querySelector(".today-date");
+
+if (todayDate) {
+  const today = new Date();
+
+  todayDate.textContent = today.toLocaleDateString("ko-KR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long",
+  });
+}
