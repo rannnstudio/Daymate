@@ -893,3 +893,321 @@ main {
     border-radius: 8px;
   }
 }
+
+/* =========================
+   카테고리 모달
+========================= */
+#category-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.5);
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+#category-modal.is-open {
+  display: flex;
+}
+
+/* 모달 흰색 카드 박스 (480x540 기준) */
+.category-box {
+  background: var(--card);
+  box-sizing: border-box;
+  width: 480px;
+  height: auto;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 30px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0;
+}
+
+.category-close {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#category-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+.category-subtitle {
+  font-size: 12px;
+  font-weight: 400px;
+  color: var(--sub-text);
+}
+
+/* 내 카테고리 영역 */
+.mycategory {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 0 16px 0;
+  margin-top: 5px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.category-box .my-category-list {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 12px;
+  height: auto;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+  border-radius: 16px;
+}
+
+/* 새 카테고리 추가 영역 */
+.category-add-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-add-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.category-content h4 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500px;
+  color: var(--main-text);
+}
+
+.category-add-title p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sub-text);
+  font-weight: 400px;
+}
+
+/* 카테고리 이름 입력창 */
+.category-input-group input {
+  width: 100%;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  background-color: var(--card);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--main-text);
+  outline: none;
+}
+
+.category-input-group input::placeholder {
+  color: #9d9d9d;
+}
+
+.category-input-group input:focus {
+  border-color: var(--input-field);
+}
+
+/* 색상 선택 영역 */
+.category-color-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.category-color-group > p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--sub-text);
+  font-weight: 400px;
+}
+
+/* 공통 색상 동그라미 */
+.category-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: inline-block;
+  border: none;
+  flex-shrink: 0;
+}
+
+/* 8가지 파스텔 색상 */
+.category-dot.pink {
+  background-color: var(--category-pink);
+}
+.category-dot.orange {
+  background-color: var(--category-orange);
+}
+.category-dot.blue {
+  background-color: var(--category-blue);
+}
+.category-dot.green {
+  background-color: var(--category-green);
+}
+.category-dot.purple {
+  background-color: var(--category-purple);
+}
+.category-dot.mint {
+  background-color: var(--category-mint);
+}
+.category-dot.brown {
+  background-color: var(--category-brown);
+}
+.category-dot.coral {
+  background-color: var(--category-coral);
+}
+
+/* 카테고리 색상 선택 팔레트 */
+.color-palette-list {
+  gap: 8px;
+  display: flex;
+  justify-content: flex-start;
+  list-style: none;
+  padding: 0;
+  align-items: center;
+}
+
+.color-palette-list .category-dot {
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+}
+.color-palette-list span {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: block;
+}
+
+/* 나의 카테고리 리스트 */
+.my-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  list-style: none;
+  padding: 0;
+}
+
+.my-category-item {
+  width: 100%;
+  height: 44px;
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  background-color: #f8faf6;
+  box-sizing: border-box;
+}
+
+.my-category-item .category-name {
+  flex: 1;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis; /* 넘친 부분을 ... 으로 표시 */
+}
+
+.category-info {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 14px;
+}
+
+.category-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.category-actions button {
+  width: 24px;
+  height: 24px;
+}
+/* 색상을 클릭(선택)했을 때 테두리 표시용 클래스 */
+.color-palette-list .category-dot.selected {
+  outline: 2px solid #555555;
+  outline-offset: 2px;
+}
+
+/* 하단 + 추가 버튼 */
+.category-add-btn {
+  width: 100%;
+  height: 44px;
+  border-radius: 16px;
+  background-color: var(--button);
+  color: #5c7844;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.category-add-btn:hover {
+  background-color: var(--main);
+}
+
+.category-add-button {
+  width: 24px;
+  height: 24px;
+}
+
+.color-palette-list {
+  flex-wrap: wrap;
+}
+
+.my-category-item.is-editing {
+  height: auto;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.my-category-item.is-editing .category-info {
+  flex: 1;
+}
+
+.edit-category-input {
+  min-width: 0;
+  width: 100%;
+}
+
+.my-category-item.is-editing .category-actions button {
+  width: auto;
+  white-space: nowrap;
+}
+
+.edit-color-palette {
+  width: 100%;
+  margin: 0;
+}

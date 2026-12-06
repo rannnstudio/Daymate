@@ -16,6 +16,14 @@
   --divider: #d9d9d9;
   --todo-btn: #5c7844;
   --add-btn: #86a967;
+  --category-pink: #f6d5d3;
+  --category-orange: #fad398;
+  --category-blue: #b4c8f0;
+  --category-green: #a4ce85;
+  --category-purple: #b8aed8;
+  --category-mint: #93cbc0;
+  --category-brown: #d1b59c;
+  --category-coral: #c88081;
 }
 
 body {
@@ -23,6 +31,17 @@ body {
   background-color: var(--background);
   margin: 0 auto;
   padding: 0;
+}
+
+/* 긴 이름은 기존 사이드바 너비 안에서 줄바꿈 */
+.sidebar .category-item > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* 목록이 길어지면 내용만큼 늘어남 */
+.sidebar .category-section {
+  flex-shrink: 0;
 }
 
 main {

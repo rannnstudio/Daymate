@@ -19,6 +19,14 @@
   --things-to-do: #86a967;
   /* 진행 중 색상 */
   --ongoing: #67c2bb;
+  --category-pink: #f6d5d3;
+  --category-orange: #fad398;
+  --category-blue: #b4c8f0;
+  --category-green: #a4ce85;
+  --category-purple: #b8aed8;
+  --category-mint: #93cbc0;
+  --category-brown: #d1b59c;
+  --category-coral: #c88081;
 }
 
 * {
