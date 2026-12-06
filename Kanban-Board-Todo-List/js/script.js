@@ -153,7 +153,10 @@ function renderCalendar() {
     }
 
     // 날짜 버튼 접근성 설정
-    cell.setAttribute("aria-label", `${prettyDate(date)} 할 일 보기`);
+    cell.setAttribute(
+      "aria-label",
+      prettyDate(date) + (hasTodo ? "할 일 있음" : "할 일 없음"),
+    );
 
     cell.setAttribute("aria-pressed", String(state.date === date));
 
