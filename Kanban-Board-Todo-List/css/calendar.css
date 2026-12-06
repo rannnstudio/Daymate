@@ -29,7 +29,9 @@ body {
   font-family: "Noto Sans KR", sans-serif;
   width: 100%;
 }
-
+.mobile-header {
+  display: none;
+}
 main {
   flex: 1;
   min-width: 0%;
@@ -378,12 +380,14 @@ main {
   align-items: center;
   width: 100%;
   height: clamp(32px, 7cqw, 42px);
+  border-bottom: none;
 }
 
 /* 연도와 월 */
 .calendar-page .year-month {
   grid-column: 2;
   grid-row: 1;
+  padding-left: 0;
   font-size: clamp(18px, 4.5cqw, 28px);
   font-weight: 500;
   line-height: 1.4;
@@ -625,7 +629,7 @@ main {
   flex-shrink: 0;
 }
 .todo-card-title svg path {
-  fill: #86a967;
+  fill: #86a967; /* 사진 속 연두색 체크 아이콘 색상 */
 }
 
 .todo-title-container h3 {
@@ -675,6 +679,12 @@ main {
   body {
     flex-direction: column;
     gap: 0;
+  }
+
+  .mobile-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
   }
 
   .sidebar {
@@ -733,17 +743,19 @@ main {
     border-radius: 20px;
   }
 
-  /* 달력 상단 (< 2026년 12월 > 왼쪽 정렬) */
+  /* 달력 상단 */
   .calendar-page .header {
-    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    grid-template-columns: 24px 1fr 24px;
     height: 32px;
     border-bottom: none;
   }
 
   .calendar-page .year-month {
     text-align: center;
-    padding-left: 0;
-    font-weight: 500;
+    padding-left: 12px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 26px;
   }
 
   .calendar-page .nav-btn,
@@ -751,9 +763,52 @@ main {
     width: 22px;
     height: 22px;
   }
-  /* 모바일 요일 영역 */
-  .calendar-page .day {
+
+  .calendar-page .calendar-body {
+    gap: 8px;
+  }
+
+  /* 요일 영역 (하단 구분선 제거) */
+  .calendar-page .days {
+    gap: 0;
+    height: auto;
+    padding-bottom: 4px;
     border-bottom: none;
+  }
+
+  .calendar-page .day {
+    font-size: 14px;
+    line-height: 20px;
+  }
+
+  /* 날짜 영역 */
+  .calendar-page .dates {
+    grid-auto-rows: 42px;
+    column-gap: 0;
+    row-gap: 2px;
+  }
+
+  .calendar-page .date-btn {
+    box-sizing: border-box;
+    width: min(32px, 100%);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    font-size: 15px;
+    line-height: 1;
+  }
+
+  .calendar-page .date-dots {
+    bottom: 0;
+    gap: 3px;
+  }
+
+  .calendar-page .date-dot {
+    width: 5px;
+    height: 5px;
   }
 
   /* 그날의 할 일 컨테이너 */
