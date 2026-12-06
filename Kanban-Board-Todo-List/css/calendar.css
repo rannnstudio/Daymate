@@ -307,7 +307,7 @@ main {
   gap: 24px;
 }
 
-/* 캘린더 페이지 제목 영역 */
+/* 제목 영역 */
 .calendar-page-header {
   display: flex;
   flex-direction: column;
@@ -315,7 +315,7 @@ main {
   margin-bottom: 40px;
 }
 
-/* 캘린더 제목 */
+/* 제목 */
 .calendar-page-header h2 {
   display: flex;
   align-items: center;
@@ -327,7 +327,7 @@ main {
   color: #333333;
 }
 
-/* 캘린더 제목 아이콘 */
+/* 제목 아이콘 */
 .calendar-page-header h2 img {
   width: 32px;
   height: 32px;
@@ -336,7 +336,7 @@ main {
   flex-shrink: 0;
 }
 
-/* 캘린더 설명 */
+/* 설명 */
 .calendar-page-header p {
   margin: 0;
   margin-left: 38px;
@@ -359,34 +359,37 @@ main {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 27px;
   flex: 1;
+  min-width: 0;
   min-height: 0;
-  padding: 24px 28px;
+  gap: clamp(16px, 2vw, 27px);
+  padding: clamp(12px, 2vw, 24px) clamp(12px, 2vw, 28px);
   background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px #e5eedd;
+  container-type: inline-size;
 }
 
-/* 캘린더 헤더 */
+/* 헤더 */
 
 .calendar-page .header {
   display: grid;
-  grid-template-columns: 28px 1fr 28px;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
   align-items: center;
   width: 100%;
-  height: 42px;
+  height: clamp(32px, 7cqw, 42px);
 }
 
 /* 연도와 월 */
 .calendar-page .year-month {
   grid-column: 2;
   grid-row: 1;
-  font-size: 28px;
+  font-size: clamp(18px, 4.5cqw, 28px);
   font-weight: 500;
-  line-height: 38px;
+  line-height: 1.4;
   color: #333333;
   text-align: center;
+  white-space: nowrap;
 }
 
 /* 이동 버튼 영역 */
@@ -446,8 +449,9 @@ main {
 .calendar-page .calendar-body {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: clamp(8px, 2cqw, 16px);
   width: 100%;
+  min-width: 0;
 }
 
 /* 요일 영역 */
@@ -455,19 +459,19 @@ main {
   box-sizing: border-box;
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 24px;
+  column-gap: clamp(0px, 2cqw, 24px);
   width: 100%;
-  height: 52px;
-  padding-bottom: 16px;
+  height: auto;
+  padding-bottom: clamp(4px, 2cqw, 16px);
   border-bottom: 1px solid var(--divider);
 }
 
 /* 개별 요일 */
 .calendar-page .day {
   text-align: center;
-  font-size: 26px;
+  font-size: clamp(14px, 4cqw, 26px);
   font-weight: 500;
-  line-height: 35px;
+  line-height: 1.4;
   color: #6b6b6b;
 }
 
@@ -475,9 +479,10 @@ main {
 .calendar-page .dates {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  grid-auto-rows: 105px;
-  column-gap: 24px;
+  grid-auto-rows: clamp(48px, 16cqw, 105px);
+  column-gap: clamp(0px, 2cqw, 24px);
   row-gap: 0;
+  width: 100%;
 }
 
 /* 개별 날짜 버튼 */
@@ -486,19 +491,30 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
 }
 
 /* 날짜 숫자 버튼 */
 .calendar-page .date-btn {
-  width: 50px;
-  height: 50px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(28px, 8cqw, 40px);
+  max-width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
   padding: 0;
   border: none;
   border-radius: 50%;
   background-color: transparent;
   font-family: inherit;
-  font-size: 32px;
+  font-size: clamp(14px, 4.5cqw, 26px);
   font-weight: 500;
+  line-height: 1;
   color: #6b6b6b;
   cursor: pointer;
 }
@@ -527,16 +543,18 @@ main {
 /* 날짜 아래 동그라미 영역 */
 .calendar-page .date-dots {
   position: absolute;
-  bottom: 10px;
+  bottom: clamp(0px, 1cqw, 10px);
   display: flex;
   justify-content: center;
-  gap: 4px;
+  gap: clamp(2px, 0.5cqw, 4px);
+  max-width: 100%;
 }
 
 /* 동그라미 공통 스타일 */
 .calendar-page .date-dot {
-  width: 10px;
-  height: 10px;
+  width: clamp(4px, 1.2cqw, 10px);
+  height: auto;
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
 }
 
@@ -607,7 +625,7 @@ main {
   flex-shrink: 0;
 }
 .todo-card-title svg path {
-  fill: #86a967; /* 사진 속 연두색 체크 아이콘 색상 */
+  fill: #86a967;
 }
 
 .todo-title-container h3 {
@@ -717,17 +735,15 @@ main {
 
   /* 달력 상단 (< 2026년 12월 > 왼쪽 정렬) */
   .calendar-page .header {
-    grid-template-columns: 24px 1fr 24px;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
     height: 32px;
-    border-bottom: 1px solid var(--divider);
+    border-bottom: none;
   }
 
   .calendar-page .year-month {
-    text-align: left;
-    padding-left: 12px;
-    font-size: 18px;
-    font-weight: 700;
-    line-height: 26px;
+    text-align: center;
+    padding-left: 0;
+    font-weight: 500;
   }
 
   .calendar-page .nav-btn,
@@ -735,45 +751,9 @@ main {
     width: 22px;
     height: 22px;
   }
-
-  .calendar-page .calendar-body {
-    gap: 8px;
-  }
-
-  /* 요일 영역 (하단 구분선 제거) */
-  .calendar-page .days {
-    gap: 0;
-    height: auto;
-    padding-bottom: 4px;
-    border-bottom: none;
-  }
-
+  /* 모바일 요일 영역 */
   .calendar-page .day {
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  /* 날짜 영역 */
-  .calendar-page .dates {
-    grid-auto-rows: 42px;
-    column-gap: 0;
-    row-gap: 2px;
-  }
-
-  .calendar-page .date-btn {
-    width: 32px;
-    height: 32px;
-    font-size: 15px;
-  }
-
-  .calendar-page .date-dots {
-    bottom: 0;
-    gap: 3px;
-  }
-
-  .calendar-page .date-dot {
-    width: 5px;
-    height: 5px;
+    border-bottom: none;
   }
 
   /* 그날의 할 일 컨테이너 */

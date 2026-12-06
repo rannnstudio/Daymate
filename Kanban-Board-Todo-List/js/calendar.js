@@ -164,6 +164,20 @@ window.addEventListener("storage", (event) => {
   }
 });
 
+// 페이지로 돌아왔을 때 최신 데이터 갱신
+window.addEventListener("pageshow", () => {
+  loadTodos();
+  renderCalendarPage();
+});
+
+// 다른 탭을 이용하다가 캘린더로 돌아왔을 때 갱신
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    loadTodos();
+    renderCalendarPage();
+  }
+});
+
 // 12. 최초 실행
 loadTodos();
 renderCalendarPage();
