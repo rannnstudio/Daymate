@@ -150,6 +150,7 @@ todos.forEach((todo) => {
   todoList.append(item);
 
 });
+// 1. DOM 요소 선택
 
 const $ = (selector) => document.querySelector(selector);
 // 캘린더 요소
@@ -164,7 +165,7 @@ const progressPercent = $(".progress-percent");
 const progressBar = $(".progress-bar");
 const progressCount = $(".progress-count");
 
-// 기본 설정
+// 2.기본 설정
 const storageKey = "daymate-todos-v1";
 
 // 오늘 날짜
@@ -188,7 +189,7 @@ const state = {
   nav: "all",
   layout: "board",
 };
-
+// 3. 날짜 및 유틸리티 함수
 // 날짜를 YYYY-MM-DD 형식으로 변환
 function localDate(date = new Date()) {
   const year = date.getFullYear();
@@ -236,7 +237,8 @@ function element(tag, text, className) {
   return node;
 }
 
-// 할 일 데이터 정리하기
+// 4. 할 일 데이터 관리
+// 할 일 데이터 저장하기
 function saveTodos() {
   try {
     localStorage.setItem(storageKey, JSON.stringify(state.todos));
@@ -258,10 +260,10 @@ function loadTodos() {
   }
 }
 
-// 캘린더 화면 렌더링
+// 5. 캘린더 화면 렌더링
 function renderCalendar() {
   if (!calendar || !yearMonth || !dates) {
-    renturn;
+    return;
   }
   const year = calendarMonth.getFullYear();
   const month = calendarMonth.getMonth();
@@ -334,7 +336,7 @@ function renderCalendar() {
   dates.replaceChildren(...cells);
 }
 
-// 오늘의 진행률 렌더링
+// 6. 오늘의 진행률 렌더링
 function renderProgress() {
   if (!progressPercent || !progressBar || !progressCount) {
     return;
@@ -355,14 +357,14 @@ function renderProgress() {
   progressCount.textContent = completed + " / " + total + "개 완료";
 }
 
-// 전체 화면 렌더링
+// 7. 전체 화면 렌더링
 function render() {
   // 팀원 코드 통합 후 연결
   // renderBoard();
   renderCalendar();
   renderProgress();
 }
-
+// 8. 캘린더 이벤트
 // 이전 달 버튼 이벤트
 prevBtn?.addEventListener("click", () => {
   calendarMonth = new Date(
@@ -390,7 +392,8 @@ todayBtn?.addEventListener("click", () => {
   const now = new Date();
   calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   state.date = "";
-  renderCalendar();
+  state.nav = "all";
+  render();
 });
 
 // 날짜 선택 이벤트
@@ -404,16 +407,13 @@ dates?.addEventListener("click", (event) => {
   state.nav = state.date ? "calendar" : "all";
 
   // 캘린더 화면 갱신
-  renderCalendar();
-
-  // 칸반보드 화면 갱신 -팀원 코드 통합 후 연결
-  //renderBoard();
+  render();
 
   // 선택한 날짜에 키보드 포커스 복원
   dates.querySelector(`[data-date="` + selectedDate + `"]`)?.focus();
 });
 
-// 다른 탭 데이터 변경 감지
+// 9. 다른 탭 데이터 변경 감지
 window.addEventListener("storage", (event) => {
   if (
     event.storageArea === localStorage &&
@@ -423,7 +423,32 @@ window.addEventListener("storage", (event) => {
     render();
   }
 });
-
-// 최초 화면 설정
+// 페이지 복귀 시 최신 데이터 갱신
+window.addEventListener("pageshow", () => {
+  loadTodos();
+  render();
+});
+// 다른 탭을 이용하다가 돌아왔을 때 갱신
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    loadTodos();
+    render();
+  }
+});
+// 10. 최초 화면 설정
 loadTodos();
 render();
+
+// 오늘 날짜 표시
+const todayDate = document.querySelector(".today-date");
+
+if (todayDate) {
+  const today = new Date();
+
+  todayDate.textContent = today.toLocaleDateString("ko-KR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    weekday: "long",
+  });
+}

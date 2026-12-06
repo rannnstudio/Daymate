@@ -39,15 +39,7 @@ body {
   margin: 0;
   padding: 0;
   display: flex;
-  max-width: 100%;
-  max-height: 100%;
-}
-
-main {
-  padding: 26px 32px 17px 26px;
   width: 100%;
-  max-width: 1220px;
-  margin: 0 auto;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -217,11 +209,21 @@ main {
   align-items: center;
   width: 100%;
   gap: 24px;
-  padding-bottom: 26px;
+  padding: 24px 0;
 }
 
 .main-header-logo {
   white-space: nowrap;
+}
+
+/* 날짜 */
+.today-date {
+  margin: 0;
+  padding: 0 0 6px;
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--todo-btn);
 }
 
 .main-header-title {
@@ -340,14 +342,15 @@ main {
 
 /* 베너 이미지 */
 .todo-image {
-  margin: 0;
-  padding: 0;
   width: 270px;
   height: 364px;
-  flex-shrink: 0;
+  flex: 270 1 0;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }
 
-.todo-image img {
+.todo-pc-image {
   display: block;
   width: 100%;
   height: 100%;
@@ -355,45 +358,67 @@ main {
   border-radius: 16px;
 }
 
+.todo-image-mobile {
+  display: none;
+}
+
 /**이미지, 오늘의 할일 ,캘린더, 오늘의 진행률 컨테이너**/
 .today-todo {
-  box-sizing: border-box;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-start;
+  flex-wrap: nowrap;
   width: 100%;
   max-width: 1172px;
   height: 364px;
   gap: 27px;
-  margin: 0 auto;
-  border-radius: 16px;
-  margin-bottom: 32px;
+  margin: 0 auto 32px;
 }
 
 /**오늘의 할 일 컨테이너**/
 .todo-container {
   display: flex;
   justify-content: center;
-  align-items: center;
+  align-items: stretch;
+  flex: 505 1 0;
+  min-width: 320px;
 }
 
 /* 오늘의 할일 컨테이너 2번 */
 .today-todo-header {
-  background-color: var(--card);
-  width: 505px;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
   height: 364px;
+  min-width: 0;
+  background-color: var(--card);
   border-radius: 16px;
+  overflow: hidden;
 }
 
 /* 오늘의 할일 머리 전체 컨테이너 */
 .todo-title-container {
   display: flex;
-  justify-content: space-between;
+  justify-content: flex-start;
   align-items: center;
+  flex-shrink: 0;
   padding: 16px 0;
   gap: 5px;
   border-bottom: 1px solid var(--divider);
   margin: 0 30px;
+}
+
+/* 오늘의 할 일 목록 - 내부 스크롤 */
+.today-todo-list {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 /* 오늘의 할일 머리 컨테이너 */
@@ -414,12 +439,6 @@ main {
 .today-todo-header svg {
   stroke: var(--things-to-do);
   stroke-width: 0.5;
-}
-
-.today-todo-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
 }
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
@@ -647,6 +666,26 @@ main {
 
 /* 작은 모바일 화면 */
 @container (max-width: 240px) {
+  .today-todo {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  .todo-container {
+    flex: 1 1 400px;
+    min-width: 0;
+  }
+
+  .today-todo-header {
+    width: 100%;
+  }
+
+  .calendar-area {
+    flex: 1 1 300px;
+    max-width: none;
+  }
+
   .calendar .days,
   .calendar .date {
     width: 100%;
@@ -752,6 +791,8 @@ main {
 }
 
 /**할 일 보드 시작**/
+/**모달창**/
+
 .todo-board {
   box-sizing: border-box;
   width: 100%;
@@ -826,13 +867,18 @@ main {
   align-items: center;
   width: 220px;
   height: 44px;
-  margin-right: 19px;
   border: none;
   background-color: var(--button);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   border-radius: 16px;
   border: 1px solid var(--lettering-btn);
   gap: 10px;
   padding: 0px;
+}
+
+.todo-board-top-plus-button:hover {
+  background-color: var(--health);
+  font-weight: 700;
 }
 
 .todo-board-top-plus-button-text {
@@ -847,42 +893,6 @@ main {
   height: 24px;
 }
 
-.todo-board-view-options {
-  box-sizing: border-box;
-  background-color: var(--sub-main);
-  display: flex;
-  gap: 10px;
-  padding: 4px;
-  border-radius: 30px;
-}
-
-.todo-board-button-icon {
-  width: 20px;
-  height: 20px;
-  margin-left: 3.3px;
-}
-
-.todo-board-button-a,
-.todo-board-button-b {
-  background-color: var(--card);
-  width: 83px;
-  height: 32px;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0px;
-  padding: 0px 10px;
-  border: none;
-  border-radius: 20px;
-  cursor: pointer;
-}
-.todo-board-button-text {
-  display: flex;
-  align-items: center;
-  margin: 0px;
-  font-size: 16px;
-}
-
 /**할일보드 아래 3칸**/
 .todo-board-columns {
   display: flex;
@@ -892,8 +902,8 @@ main {
 
 .todo-board-column {
   background-color: var(--card);
-  width: 100%;
-  flex: 1;
+  flex: 1 1 300px;
+  min-width: 280px;
   border-radius: 10px;
   box-shadow: 0px 4px 4px #00000040;
 }
@@ -959,57 +969,898 @@ main {
   margin: 9px;
 }
 
-@media (max-width: 1023px) {
-  .todo-board-columns {
-    flex-direction: column;
+/* 1200px 이하 - 작은 PC 화면 */
+@media (max-width: 1200px) {
+  /* 메인 콘텐츠의 너비 및 안쪽 여백 */
+  .main-all {
+    width: 100%;
+    min-width: 0;
+    padding: 16px 20px 20px;
+  }
+
+  /* 전체 영역을 줄바꿈 가능한 가로 배치로 설정 */
+  .today-todo {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+  }
+
+  /* 모바일용 배너를 가로 전체 너비로 표시 */
+  .todo-image {
+    display: block;
+    width: 100%;
+    height: 150px;
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+
+  /* PC 전용 배너 숨김 */
+  .todo-pc-image {
+    display: none;
+  }
+
+  /* 모바일용 가로 배너 표시 */
+  .todo-image-mobile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  /* 오늘의 할 일은 캘린더를 제외한 공간을 채움 */
+  .todo-container {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  /* 오늘의 할 일 카드의 너비는 부모에 맞춤 */
+  .today-todo-header {
+    width: 100%;
+  }
+
+  /* 캘린더와 진행률은 332px 너비 유지 */
+  .calendar-area {
+    flex: 0 0 332px;
+    width: 332px;
+    max-width: 332px;
   }
 }
 
-@media (max-width: 390px) {
-  .todo-board-header-start .todo-board-description {
+@media (max-width: 1000px) {
+  /* 헤더를 두 줄로 배치 */
+  .main-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    gap: 20px;
+  }
+
+  /* 인사말: 왼쪽 상단 */
+  .main-header-logo {
+    grid-column: 1;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  /* 검색 영역의 자식 요소를 그리드에 직접 배치 */
+  .search-header {
+    display: contents;
+  }
+
+  /* 검색창: 인사말 아래 */
+  .search-box {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 44px;
+  }
+
+  /* 종 모양과 프로필: 오른쪽 상단 */
+  .serch-header-button-moum {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  /* 검색창이 남는 가로 공간을 채우도록 */
+  .search-box {
+    flex: 1 1 auto;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    height: 40px;
+    padding: 4px 12px;
+    gap: 8px;
+  }
+
+  /* 알림·프로필 버튼은 검색창 오른쪽에 유지 */
+  .serch-header-button-moum {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+  }
+
+  /* 배너 → 진행률 → 오늘의 할 일 세로 배치 */
+  .today-todo {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    gap: 20px;
+  }
+
+  /* 배너를 첫 번째로 배치하고 높이 150px 유지 */
+  .todo-image {
+    order: 1;
+    width: 100%;
+    height: 150px;
+    min-height: 150px;
+    max-height: 150px;
+    flex: 0 0 150px;
+    align-self: stretch;
+    overflow: hidden;
+  }
+
+  /* 모바일 배너를 부모 영역에 맞춰 표시 */
+  .todo-image-mobile {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+  }
+
+  /* 진행률 영역을 배너 바로 아래로 이동 */
+  .calendar-area {
+    order: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: none;
+    align-self: stretch;
+  }
+
+  /* 1000px 이하에서는 캘린더 숨기기 */
+  .calendar {
     display: none;
   }
 
-  .todo-board-header-start .todo-board-description-mob {
-    display: block;
-    font-size: 14px;
+  /* 오늘의 진행률 가로 전체 채우기 */
+  .today-progress {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex-shrink: 0;
   }
 
-  .todo-board-header-start h2 {
-    font-size: 20px;
+  /* 오늘의 할 일을 진행률 아래로 이동 */
+  .todo-container {
+    order: 3;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    flex: none;
   }
 
-  .todo-board-header-start img {
+  /* 오늘의 할 일 카드 크기 유지 */
+  .today-todo-header {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 364px;
+    flex: 1 1 auto;
+  }
+
+  /* 할 일 추가하기 버튼을 오른쪽 하단에 고정 */
+  .todo-board-top-plus-button {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    left: auto;
+    width: 220px;
+    height: 48px;
+    margin: 0;
+    transform: none;
+    z-index: 100;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 배너 → 진행률 → 오늘의 할 일 순서로 세로 배치 */
+  .today-todo {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    width: 100%;
+    height: auto;
+    gap: 16px;
+  }
+
+  /* 배너를 첫 번째 순서로 배치 */
+  .todo-image {
+    order: 1;
+    width: 100%;
+    height: 150px;
+    flex: none;
+  }
+
+  /* 캘린더와 진행률 영역을 두 번째로 배치 */
+  .calendar-area {
+    order: 2;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: none;
+  }
+
+  /* 모바일에서는 캘린더 숨김 */
+  .calendar {
+    display: none;
+  }
+
+  /* 오늘의 진행률만 가로 전체 너비로 표시 */
+  .today-progress {
+    display: flex;
+    width: 100%;
+    max-width: none;
+  }
+
+  .today-progress .progress-info h2 {
+    font-size: 16px;
+  }
+
+  /* 오늘의 할 일 영역을 세 번째로 배치 */
+  .todo-container {
+    order: 3;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: none;
+  }
+
+  /* 배너, 진행률과 동일한 가로 너비 */
+  .today-todo > .todo-container {
+    order: 3;
+    display: flex;
+    justify-content: flex-start;
+    align-items: stretch;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 오늘의 할 일 카드 크기 */
+  .today-todo-header {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 364px;
+    flex: 1 1 auto;
+    border-radius: 20px;
+  }
+
+  /* 모바일 제목 영역 */
+  .todo-title-container {
+    padding: 16px 0 8px;
+    margin: 0 20px;
+  }
+
+  .todo-title-container img {
     width: 24px;
     height: 24px;
+    object-fit: contain;
   }
 
-  .todo-board-button-text {
+  .todo-title-container h3 {
+    font-size: 16px;
+  }
+
+  /* 모바일 할 일 보드 숨김 */
+  /* 할 일 보드 제목 및 설명 숨김 */
+  .todo-board-header-start {
     display: none;
   }
 
-  .todo-board-view-options {
-    width: 100px;
-    height: 40px;
-    background-color: var(--card);
+  /* 해야 할 일, 진행 중, 완료함 3개 칸 숨김 */
+  .todo-board-columns {
+    display: none;
   }
 
-  .todo-board-button-a,
-  .todo-board-button-b {
-    width: 100%;
-    padding: 0px;
+  /* 숨긴 보드가 빈 공간을 차지하지 않도록 */
+  .todo-board,
+  .todo-board-top {
+    height: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    gap: 0;
   }
 
-  .todo-board-button-icon {
-    margin-left: 14px;
-  }
+  /* =====================================
+     모바일 할 일 추가 버튼
+     ===================================== */
 
-  .todo-board-icon-button {
-    display: block;
-  }
-
-  .todo-board-column-plus-button {
-    display: block;
+  /* 버튼을 하단에 고정하고 좌우 20px 여백 유지 */
+  .todo-board-top-plus-button {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+    width: auto;
+    height: 48px;
+    margin: 0;
+    transform: none;
+    z-index: 100;
   }
 }
 /**할 일 보드 끝**/
+/**모달창**/
+.modal,
+.delete-modal,
+.profile-modal,
+.add-modal {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+}
+
+.modal.active,
+.delete-modal.active,
+.profile-modal.active,
+.add-modal.active {
+  display: flex;
+}
+.modal-box {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-add-box {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-header {
+  width: 424px;
+  height: 56px;
+  display: flex;
+}
+.modal-title-group {
+  display: flex;
+}
+.modal-logo {
+  width: 56px;
+  height: 56px;
+}
+.modal-title-text {
+  padding: 4.5px 10px;
+  width: 150px;
+}
+.modal-title-text h3 {
+  margin: 0px;
+  font-size: 20px;
+  padding-bottom: 1px;
+}
+.modal-subtitle {
+  margin: 0px;
+  font-size: 12px;
+}
+.required {
+  color: var(--delete-btn);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  padding: 0px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+/*할일 추가하기*/
+.modal-top-hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.modal-bottom-hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+  width: 100%;
+  margin-top: 23px;
+  margin-bottom: 23px;
+}
+
+/*제목*/
+.modal-content-top {
+  display: flex;
+  flex-direction: column;
+}
+.modal-content strong {
+  display: flex;
+  font-size: 14px;
+  padding-bottom: 4px;
+  align-items: center;
+  gap: 2px;
+}
+.modal-content {
+  display: flex;
+  flex-direction: column;
+}
+#todo-title {
+  width: 424px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  padding-left: 10px;
+  font-size: 12px;
+}
+.todo-description-top-count {
+  font-size: 11px;
+  color: red;
+}
+label[for="todo-title"] {
+  display: flex;
+  justify-content: space-between;
+}
+
+/*상세내용*/
+label[for="todo-description"] {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.todo-description-count {
+  font-size: 11px;
+  color: red;
+}
+#todo-description {
+  width: 424px;
+  height: 76px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 12px;
+}
+
+/*카테고리*/
+.modal-content-moum {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+#todo-category {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*우선순위*/
+.modal-content-sub {
+  display: flex;
+  flex-direction: column;
+}
+#todo-category-sub {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*날짜 선택*/
+.modal-date-moum {
+  display: flex;
+  gap: 10px;
+
+  padding-top: 8px;
+}
+.modal-date {
+  display: flex;
+  flex-direction: column;
+}
+#todo-date {
+  display: flex;
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*시간 선택*/
+.modal-time {
+  display: flex;
+  flex-direction: column;
+}
+#todo-time {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*취소버튼*/
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+.cancel-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: 1px solid var(--divider);
+  background-color: var(--card);
+  border-radius: 16px;
+  cursor: pointer;
+}
+/*추가버튼*/
+.add-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: none;
+  background-color: var(--button);
+  color: red;
+  border-radius: 16px;
+  cursor: pointer;
+}
+/*수정버튼*/
+.edit-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: none;
+  background-color: var(--button);
+  color: red;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/*취소모달*/
+.modal-delete-box {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  width: 490px;
+  height: 315px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  padding: 26px 20px;
+  border-radius: 10px;
+  position: relative;
+}
+.modal-delete-box-moum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-delete-box-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--study);
+  border-radius: 50px;
+}
+.modal-delete-box-moum h3 {
+  margin: 0px;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+}
+.modal-delete-box-moum-p1 {
+  margin: 0px;
+  padding-bottom: 13px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-pe {
+  margin: 0px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-p2 {
+  margin: 0px;
+  padding-bottom: 23px;
+  font-size: 15px;
+}
+.modal-delete-box-button {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+}
+.modal-delete-box-button-cancel {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.modal-delete-box-button-delete {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  background-color: var(--delete-btn);
+  color: var(--cancellation-btn);
+  cursor: pointer;
+}
+
+.modal-delete-box-cancel button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0px;
+  border: none;
+}
+.modal-delete-box-cancel button svg {
+  width: 35px;
+  height: 35px;
+}
+/*취소모달*/
+.modal-delete-box {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  width: 490px;
+  height: 315px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  padding: 26px 20px;
+  border-radius: 10px;
+  position: relative;
+}
+.modal-delete-box-moum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-delete-box-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--study);
+  border-radius: 50px;
+}
+.modal-delete-box-moum h3 {
+  margin: 0px;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+}
+.modal-delete-box-moum-p1 {
+  margin: 0px;
+  padding-bottom: 13px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-pe {
+  margin: 0px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-p2 {
+  margin: 0px;
+  padding-bottom: 23px;
+  font-size: 15px;
+}
+.modal-delete-box-button {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+}
+.modal-delete-box-button-cancel {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.modal-delete-box-button-delete {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  background-color: var(--delete-btn);
+  color: var(--cancellation-btn);
+  cursor: pointer;
+}
+
+.modal-delete-box-cancel button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0px;
+  border: none;
+}
+.modal-delete-box-cancel button svg {
+  width: 35px;
+  height: 35px;
+}
+
+/*프로필 수정*/
+.modal-box-profile {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 28px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-profile-header {
+  display: flex;
+}
+#todo-modal-profile-title {
+  margin: 0px;
+}
+.modal-profile-content-top {
+  margin-top: 24px;
+}
+.madal-profile-profile {
+  position: relative;
+  background-color: var(--study);
+  width: 90px;
+  height: 90px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 34px;
+}
+.modal-profile-img {
+  display: flex;
+  justify-content: center;
+}
+.modal-profile-camera {
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  right: 9px;
+  bottom: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50px;
+  background-color: var(--background);
+  border: navajowhite;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.2);
+}
+label[for="todo-profile"] {
+  display: flex;
+  justify-content: space-between;
+}
+label[for="todo-profile"] strong {
+  font-size: 16px;
+}
+.todo-profile-top-count {
+  font-size: 12px;
+}
+#todo-profile {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+#todo-email {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+.modal-email-content {
+  margin-top: 24px;
+}
+.modal-profile-buttons {
+  display: flex;
+  margin-top: 52px;
+  justify-content: center;
+  gap: 10px;
+}
+.todo-profile-nickname-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  width: 35px;
+  height: 20px;
+  color: #5c7844;
+  background-color: var(--button);
+  font-size: 10px;
+}

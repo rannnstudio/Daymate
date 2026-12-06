@@ -14,16 +14,23 @@
   --cancel: #eceaed;
   --button: #e8e9d7;
   --divider: #d9d9d9;
+  --todo-btn: #5c7844;
+  --add-btn: #86a967;
 }
 
 body {
   display: flex;
   background-color: var(--background);
-  margin: 0;
+  margin: 0 auto;
   padding: 0;
 }
+
 main {
-  padding: 20px;
+  padding: 0 40px;
+  width: 100%;
+  max-width: 1440px;
+  min-width: 0;
+  margin: 0 auto;
 }
 
 /* PC에서는 모바일 요소 숨기기 */
@@ -34,9 +41,41 @@ main {
 }
 
 @media (max-width: 768px) {
+  main {
+    padding: 16px 20px 20px;
+    min-width: 0;
+  }
+
   body {
     display: flex;
     flex-direction: column;
+  }
+
+  /* 모바일에서 PC 사이드바와 헤더 숨기기 */
+  .sidebar,
+  .main-header {
+    display: none;
+  }
+
+  /* 메인 페이지에서만 헤더 다시 표시 */
+  .home-page .main-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+
+  /* 메인 페이지에서만 검색창 다시 표시 */
+  .home-page .search-header {
+    display: flex;
+    order: 1;
+    width: 100%;
+    max-width: none;
+    padding: 0 0 16px;
+    margin: 0;
   }
 
   .mobile-header {
@@ -57,12 +96,6 @@ main {
   .mobile-header-actions {
     display: flex;
     align-items: flex-end;
-  }
-
-  .sidebar,
-  .main-header,
-  .search-header {
-    display: none;
   }
 
   .mobile-logo {
@@ -98,5 +131,82 @@ main {
     border-radius: 50px;
     cursor: pointer;
     background-color: #fce8e9;
+  }
+
+  /* 메인 페이지에서만 날짜와 인사말 표시 */
+  .home-page .main-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    gap: 0;
+  }
+
+  /* 메인 페이지에서만 검색 영역 표시 */
+  .home-page .search-header {
+    display: flex;
+    order: 1;
+    width: 100%;
+    max-width: none;
+    padding: 0 0 16px;
+    margin: 0;
+  }
+
+  /* 검색창 가로 전체 채우기 */
+  .search-box {
+    display: flex;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    height: 44px;
+  }
+
+  /* 모바일 서비스 정보 페이지에서 검색창과 중복 아이콘 숨김 */
+  .search-header {
+    display: none;
+  }
+
+  /* PC용 종·프로필 버튼 숨기기 */
+  /* 모바일 헤더의 종·프로필은 유지 */
+  .serch-header-button-moum {
+    display: none;
+  }
+
+  /* 내부 요소들을 개별적으로 순서 변경 */
+  .main-header-logo {
+    display: contents;
+  }
+
+  /* 오늘 날짜를 검색창 아래에 배치 */
+  .today-date {
+    order: 2;
+    margin: 0;
+    padding: 0 0 6px;
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--todo-btn);
+  }
+
+  /* 인사말을 날짜 아래에 배치 */
+  .main-header-title {
+    order: 3;
+    margin: 0;
+    padding: 0;
+    white-space: normal;
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* 인사말 설명 아래에만 여백 16px */
+  .main-header-subtitle {
+    order: 4;
+    margin: 0;
+    padding: 0 0 16px;
+    white-space: normal;
+    font-size: 14px;
+    font-weight: 500;
   }
 }
