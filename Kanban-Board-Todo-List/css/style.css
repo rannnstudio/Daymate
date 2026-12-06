@@ -752,6 +752,8 @@ main {
 }
 
 /**할 일 보드 시작**/
+/**모달창**/
+
 .todo-board {
   box-sizing: border-box;
   width: 100%;
@@ -1013,3 +1015,550 @@ main {
   }
 }
 /**할 일 보드 끝**/
+/**모달창**/
+.modal,
+.delete-modal,
+.profile-modal,
+.add-modal {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  z-index: 999;
+  inset: 0;
+}
+
+.modal.active,
+.delete-modal.active,
+.profile-modal.active,
+.add-modal.active {
+  display: flex;
+}
+.modal-box {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-add-box {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-header {
+  width: 424px;
+  height: 56px;
+  display: flex;
+}
+.modal-title-group {
+  display: flex;
+}
+.modal-logo {
+  width: 56px;
+  height: 56px;
+}
+.modal-title-text {
+  padding: 4.5px 10px;
+  width: 150px;
+}
+.modal-title-text h3 {
+  margin: 0px;
+  font-size: 20px;
+  padding-bottom: 1px;
+}
+.modal-subtitle {
+  margin: 0px;
+  font-size: 12px;
+}
+.required {
+  color: var(--delete-btn);
+}
+.modal-close {
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  padding: 0px;
+  margin-left: auto;
+  cursor: pointer;
+}
+
+/*할일 추가하기*/
+.modal-top-hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+  width: 100%;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+.modal-bottom-hr {
+  border: none;
+  border-top: 1px solid #dddddd;
+  width: 100%;
+  margin-top: 23px;
+  margin-bottom: 23px;
+}
+
+/*제목*/
+.modal-content-top {
+  display: flex;
+  flex-direction: column;
+}
+.modal-content strong {
+  display: flex;
+  font-size: 14px;
+  padding-bottom: 4px;
+  align-items: center;
+  gap: 2px;
+}
+.modal-content {
+  display: flex;
+  flex-direction: column;
+}
+#todo-title {
+  width: 424px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  padding-left: 10px;
+  font-size: 12px;
+}
+.todo-description-top-count {
+  font-size: 11px;
+  color: red;
+}
+label[for="todo-title"] {
+  display: flex;
+  justify-content: space-between;
+}
+
+/*상세내용*/
+label[for="todo-description"] {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.todo-description-count {
+  font-size: 11px;
+  color: red;
+}
+#todo-description {
+  width: 424px;
+  height: 76px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  padding: 10px;
+  font-size: 12px;
+}
+
+/*카테고리*/
+.modal-content-moum {
+  display: flex;
+  gap: 10px;
+  padding-top: 8px;
+}
+#todo-category {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*우선순위*/
+.modal-content-sub {
+  display: flex;
+  flex-direction: column;
+}
+#todo-category-sub {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*날짜 선택*/
+.modal-date-moum {
+  display: flex;
+  gap: 10px;
+
+  padding-top: 8px;
+}
+.modal-date {
+  display: flex;
+  flex-direction: column;
+}
+#todo-date {
+  display: flex;
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*시간 선택*/
+.modal-time {
+  display: flex;
+  flex-direction: column;
+}
+#todo-time {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  box-sizing: border-box;
+  background-image: url("../icons/down_icon.svg");
+  padding: 10px;
+  font-size: 12px;
+  appearance: none;
+  cursor: pointer;
+}
+/*취소버튼*/
+.modal-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: end;
+}
+.cancel-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: 1px solid var(--divider);
+  background-color: var(--card);
+  border-radius: 16px;
+  cursor: pointer;
+}
+/*추가버튼*/
+.add-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: none;
+  background-color: var(--button);
+  color: red;
+  border-radius: 16px;
+  cursor: pointer;
+}
+/*수정버튼*/
+.edit-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  font-size: 15px;
+  align-items: center;
+  border: none;
+  background-color: var(--button);
+  color: red;
+  border-radius: 16px;
+  cursor: pointer;
+}
+
+/*취소모달*/
+.modal-delete-box {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  width: 490px;
+  height: 315px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  padding: 26px 20px;
+  border-radius: 10px;
+  position: relative;
+}
+.modal-delete-box-moum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-delete-box-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--study);
+  border-radius: 50px;
+}
+.modal-delete-box-moum h3 {
+  margin: 0px;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+}
+.modal-delete-box-moum-p1 {
+  margin: 0px;
+  padding-bottom: 13px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-pe {
+  margin: 0px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-p2 {
+  margin: 0px;
+  padding-bottom: 23px;
+  font-size: 15px;
+}
+.modal-delete-box-button {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+}
+.modal-delete-box-button-cancel {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.modal-delete-box-button-delete {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  background-color: var(--delete-btn);
+  color: var(--cancellation-btn);
+  cursor: pointer;
+}
+
+.modal-delete-box-cancel button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0px;
+  border: none;
+}
+.modal-delete-box-cancel button svg {
+  width: 35px;
+  height: 35px;
+}
+/*취소모달*/
+.modal-delete-box {
+  display: flex;
+
+  justify-content: center;
+  align-items: center;
+  width: 490px;
+  height: 315px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  padding: 26px 20px;
+  border-radius: 10px;
+  position: relative;
+}
+.modal-delete-box-moum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-delete-box-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: var(--study);
+  border-radius: 50px;
+}
+.modal-delete-box-moum h3 {
+  margin: 0px;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+}
+.modal-delete-box-moum-p1 {
+  margin: 0px;
+  padding-bottom: 13px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-pe {
+  margin: 0px;
+  font-size: 15px;
+}
+.modal-delete-box-moum-p2 {
+  margin: 0px;
+  padding-bottom: 23px;
+  font-size: 15px;
+}
+.modal-delete-box-button {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+}
+.modal-delete-box-button-cancel {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+}
+.modal-delete-box-button-delete {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  background-color: var(--delete-btn);
+  color: var(--cancellation-btn);
+  cursor: pointer;
+}
+
+.modal-delete-box-cancel button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0px;
+  border: none;
+}
+.modal-delete-box-cancel button svg {
+  width: 35px;
+  height: 35px;
+}
+
+/*프로필 수정*/
+.modal-box-profile {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 28px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-profile-header {
+  display: flex;
+}
+#todo-modal-profile-title {
+  margin: 0px;
+}
+.modal-profile-content-top {
+  margin-top: 24px;
+}
+.madal-profile-profile {
+  position: relative;
+  background-color: var(--study);
+  width: 90px;
+  height: 90px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 34px;
+}
+.modal-profile-img {
+  display: flex;
+  justify-content: center;
+}
+.modal-profile-camera {
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  right: 9px;
+  bottom: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50px;
+  background-color: var(--background);
+  border: navajowhite;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.2);
+}
+label[for="todo-profile"] {
+  display: flex;
+  justify-content: space-between;
+}
+label[for="todo-profile"] strong {
+  font-size: 16px;
+}
+.todo-profile-top-count {
+  font-size: 12px;
+}
+#todo-profile {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+#todo-email {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+.modal-email-content {
+  margin-top: 24px;
+}
+.modal-profile-buttons {
+  display: flex;
+  margin-top: 52px;
+  justify-content: center;
+  gap: 10px;
+}
+.todo-profile-nickname-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  width: 35px;
+  height: 20px;
+  color: #5c7844;
+  background-color: var(--button);
+  font-size: 10px;
+}
