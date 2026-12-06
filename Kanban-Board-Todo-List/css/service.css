@@ -20,18 +20,20 @@
   / 진행 중 색상 */
   --ongoing: #67c2bb;
 }
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   background-color: var(--background);
   margin: 0;
   padding: 40px;
 }
-.main-all {
-  width: 1220px;
-  padding: 40px;
-}
+
+/* 모바일 헤더 */
 .body-all {
   display: flex;
-  max-width: 1440px;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -213,26 +215,36 @@ main {
 .service-herder {
   padding-bottom: 24px;
 }
+
+/*서비스 정보 헤더*/
+.service-herder {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.service-herder-icon {
+  width: 32px;
+  height: 32px;
+}
+
 .service-all-main {
   gap: 38px;
 }
-/*서비스 정보 헤더*/
-.service-herder-moum {
-  display: flex;
-  align-items: center;
-  width: auto;
-  height: 40px;
-  gap: 10px;
-  padding-bottom: 3px;
-}
+
 .service-herder-moum h2 {
   display: flex;
+  font-size: 24px;
+  color: var(--main-text);
   margin: 0px;
 }
 .service-herder-text {
-  padding-left: 50px;
-  margin: 0px;
+  font-size: 16px;
+  color: var(--sub-text);
+  white-space: nowrap;
+  margin: 4px 0 0;
 }
+
 .service-all-main {
   display: flex;
   flex-direction: column;
@@ -241,11 +253,79 @@ main {
 
 /*버전*/
 
+/* 공지사항 카드와 버전 카드 전체 배치 */
 .service-main-colum {
   display: flex;
   flex-direction: row;
+  width: 100%;
   gap: 35px;
+}
+
+/* 공지사항, 자주 묻는 질문, 문의하기 카드 */
+.service-main {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 320px;
+  padding: 38px 35px;
+  background-color: var(--card);
+  border-radius: 20px;
   box-sizing: border-box;
+}
+
+/* DAYMATE 버전 정보 카드 */
+.service-bergen {
+  display: flex;
+  flex: 1 1 0;
+  min-width: 0;
+  height: 320px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card);
+  border-radius: 20px;
+  padding: 30px;
+}
+
+/* 공지사항 버튼 공통 */
+.service-main button {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 60px;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* 각 버튼의 크기 */
+.service-main-1,
+.service-main-2,
+.service-main-3 {
+  width: 100%;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+}
+
+/* 버튼 제목 줄바꿈 방지 */
+.service-main h3 {
+  margin: 0;
+  font-size: 20px;
+  white-space: nowrap;
+}
+
+/* 오른쪽 화살표 */
+.service-main-icon {
+  margin-left: auto;
+  flex-shrink: 0;
 }
 
 .service-bergen {
@@ -260,6 +340,16 @@ main {
   padding: 30px;
   box-sizing: border-box;
 }
+
+/* 버전 카드 로고 */
+.service-bergen img {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .service-bergen h3 {
   display: flex;
   font-size: 26px;
@@ -269,11 +359,7 @@ main {
   justify-content: center;
   align-items: center;
 }
-.service-bergen img {
-  display: flex;
-  width: 140px;
-  height: 140px;
-}
+
 .service-bergen p {
   display: flex;
   margin: 0px;
@@ -292,7 +378,6 @@ main {
   width: 100%;
   height: 100%;
   max-width: 1155px;
-  min-height: 151px;
   background-color: var(--card);
   padding: 40px 30px;
   border-radius: 20px;
@@ -315,55 +400,8 @@ main {
   height: 3x;
 }
 
-/*버톤*/
-.service-main {
-  box-sizing: border-box;
-  background-color: var(--card);
-  border-radius: 20px;
-  width: 100%;
-  height: 320px;
-  max-width: 535px;
-  max-height: 320px;
-  padding: 38px 35px;
-}
-.service-main button {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  background: none;
-  border: none;
-  cursor: pointer;
-}
-.service-main-1 {
-  width: 100%;
-  height: 100%;
-  max-width: 476px;
-  max-height: 65px;
-  margin: 0px;
-  margin-bottom: 25px;
-}
-.service-main-2 {
-  width: 100%;
-  height: 100%;
-  max-width: 476px;
-  max-height: 65px;
-  margin: 0px;
-  margin-bottom: 25px;
-}
-.service-main-3 {
-  width: 100%;
-  height: 100%;
-  max-width: 476px;
-  max-height: 65px;
-  margin: 0px;
-}
-.service-main h3 {
-  margin: 0px;
-  font-size: 20px;
-}
-
-.service-main-icon {
-  margin-left: auto;
+br {
+  display: none;
 }
 
 /*검색창*/
@@ -373,6 +411,7 @@ main {
   width: 100%;
   max-width: 1172px;
   gap: 24px;
+  margin-top: 24px;
   padding-bottom: 26px;
   padding-top: 26px;
 }
@@ -447,6 +486,145 @@ main {
 }
 
 .search-header-button-profile svg {
-  width: 100%;
-  height: 100%;
+  display: block;
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .service-herder {
+    padding-bottom: 16px;
+  }
+
+  .service-main-colum {
+    flex-direction: column;
+  }
+
+  .service-herder-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .service-herder-moum h2 {
+    font-size: 20px;
+    font-weight: 600;
+  }
+
+  .service-herder-text {
+    font-size: 14px;
+  }
+
+  .service-main-neyong {
+    padding: 16px 0 16px 24px;
+  }
+
+  .service-main-neyong h3 {
+    font-size: 20px;
+  }
+
+  .service-main-neyong p {
+    font-size: 14px;
+  }
+
+  br {
+    display: block;
+  }
+
+  .service-main-1,
+  .service-main-2,
+  .service-main-3 {
+    width: 100%;
+    height: 100%;
+    margin: 0px;
+    margin-bottom: 10px;
+  }
+
+  /* 두 카드를 세로로 배치 */
+  .service-main-colum {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* 공지사항 카드 */
+  .service-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    flex: none;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding: 16px 24px;
+    gap: 12px;
+  }
+
+  /* 버튼 간격과 높이 */
+  .service-main-1,
+  .service-main-2,
+  .service-main-3 {
+    display: flex;
+    align-items: center;
+    flex: none;
+    width: 100%;
+    height: 44px;
+    min-height: 44px;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* 아이콘 크기 유지 */
+  .service-main button > svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  /* 오른쪽 화살표 정렬 */
+  .service-main-icon {
+    margin-left: auto;
+  }
+
+  /* 모바일 버튼 제목 */
+  .service-main h3 {
+    font-size: 16px;
+    white-space: nowrap;
+  }
+
+  /* DAYMATE 버전 카드 */
+  .service-bergen {
+    display: flex;
+    flex: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: auto;
+    max-width: none;
+    min-height: 190px;
+    max-height: none;
+    padding: 24px;
+  }
+
+  .mobile-logo {
+    width: 80px;
+    height: 80px;
+  }
+
+  /* 버전 카드 제목 */
+  .service-bergen h3 {
+    font-size: 22px;
+  }
+
+  /* 버전 텍스트 */
+  .service-bergen p {
+    font-size: 16px;
+  }
 }

@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>DAYMATE-Calendar</title>
     <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/common.css" />
     <link rel="stylesheet" href="./css/calendar.css" />
+    <link rel="stylesheet" href="./css/common.css" />
     <script src="./js/calendar.js" defer></script>
   </head>
   <body>
@@ -188,8 +188,8 @@
           <li>
             <a href="./service.html" class="nav-item">
               <svg
-                width="30"
-                height="30"
+                width="24"
+                height="24"
                 viewBox="0 0 30 30"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -205,8 +205,8 @@
           <li>
             <a href="./setting.html" class="nav-item">
               <svg
-                width="30"
-                height="30"
+                width="24"
+                height="24"
                 viewBox="0 0 30 30"
                 fill="none"
                 xmlns="http://www.w3.org/2000/svg"
@@ -281,7 +281,7 @@
       </svg>
     </aside>
 
-    <main>
+    <main class="main-all">
       <!-- 검색창 -->
       <section class="search-header">
         <form class="search-box">
@@ -312,9 +312,9 @@
         class="calendar-page"
         aria-labelledby="calendar-page-title"
       >
-        <!-- 캘린더 제목 -->
-        <div class="calendar-page-header">
-          <h2 id="calendar-page-title">
+        <section class="calendar-page-header">
+          <!-- 캘린더 제목 -->
+          <div class="calender-title">
             <svg
               width="32"
               height="32"
@@ -331,10 +331,12 @@
                 fill="#555555"
               />
             </svg>
-            캘린더
-          </h2>
-          <p>날짜별 할 일을 확인하고 관리해요.</p>
-        </div>
+            <div class="calendar-page-header">
+              <h2 id="calendar-page-title">캘린더</h2>
+              <p>날짜별 할 일을 확인하고 관리해요.</p>
+            </div>
+          </div>
+        </section>
 
         <section class="calendar-day-card">
           <!-- 캘린더 카드 -->
