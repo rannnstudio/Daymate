@@ -285,11 +285,7 @@ body {
   height: 100%;
   box-sizing: border-box;
 }
-.search-box img {
-  flex-shrink: 0;
-  width: 24;
-  height: 24;
-}
+
 .serch-header-button-moum {
   display: flex;
   align-items: center;

@@ -1,7 +1,5 @@
 document.addEventListener("DOMContentLoaded", () => {
-  /* =========================
-     DOM 요소 선택
-  ========================= */
+  /* == DOM 요소 선택 == */
 
   const alarmTimeBtn = document.querySelector("#alarm-time-btn");
   const alarmPopup = document.querySelector("#alarm-time-popup");
@@ -22,9 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  /* =========================
-     기본 설정
-  ========================= */
+  /* == 기본 설정 == */
 
   const STORAGE_KEY = "daymate-alarm-time";
   const DEFAULT_TIME = "08:00";
@@ -41,9 +37,7 @@ document.addEventListener("DOMContentLoaded", () => {
     return match !== null;
   }
 
-  /* =========================
-     저장된 시간 불러오기
-  ========================= */
+  /* == 저장된 시간 불러오기 == */
 
   function loadAlarmTime() {
     try {
@@ -59,9 +53,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // 현재 확정된 시간
   let currentTime = loadAlarmTime();
 
-  /* =========================
-     시간 표시 형식 변경
-  ========================= */
+  /* == 시간 표시 형식 변경 == */
 
   function formatAlarmTime(time) {
     const [hour, minute] = time.split(":").map(Number);
@@ -72,18 +64,14 @@ document.addEventListener("DOMContentLoaded", () => {
     return `${period} ${String(displayHour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
   }
 
-  /* =========================
-     화면에 시간 반영
-  ========================= */
+  /* == 화면에 시간 반영 == */
 
   function renderAlarmTime() {
     alarmTimeValue.textContent = formatAlarmTime(currentTime);
     alarmInput.value = currentTime;
   }
 
-  /* =========================
-     설정창 열기 / 닫기
-  ========================= */
+  /* == 설정창 열기 / 닫기 == */
 
   function setPopupOpen(isOpen, targetBtn = alarmTimeBtn) {
     alarmPopup.hidden = !isOpen;
@@ -96,9 +84,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-  /* =========================
-     알림 시간 버튼 이벤트
-  ========================= */
+  /* == 알림 시간 버튼 이벤트 == */
 
   alarmTimeBtn.addEventListener("click", (event) => {
     // 버튼 안의 span(오전 08:00)이나 svg(화살표)를 눌러도 버튼 자체를 찾음
@@ -117,9 +103,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPopupOpen(true, button);
   });
 
-  /* =========================
-     시간 입력창(박스 전체) 클릭 시 선택창 열기
-  ========================= */
+  /* == 시간 입력창(박스 전체) 클릭 시 선택창 열기 == */
   function openTimePicker(event) {
     event.preventDefault();
     try {
@@ -131,9 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   alarmInput.addEventListener("mousedown", openTimePicker);
 
-  /* =========================
-     취소 버튼 이벤트
-  ========================= */
+  /* == 취소 버튼 이벤트 == */
 
   alarmCancelBtn.addEventListener("click", () => {
     // 변경 전 시간으로 복원
@@ -142,9 +124,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPopupOpen(false);
   });
 
-  /* =========================
-     저장 버튼 이벤트
-  ========================= */
+  /* == 저장 버튼 이벤트 == */
 
   alarmSaveBtn.addEventListener("click", () => {
     const selectedTime = alarmInput.value;
@@ -171,9 +151,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setPopupOpen(false);
   });
 
-  /* =========================
-     ESC 키로 설정창 닫기
-  ========================= */
+  /* == ESC 키로 설정창 닫기 == */
 
   alarmPopup.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
@@ -182,12 +160,36 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  /* =========================
-     최초 화면 설정
-  ========================= */
+  /* == 최초 화면 설정 == */
 
   renderAlarmTime();
   setPopupOpen(false);
+});
+
+/* == 알림 토글 상태 저장 및 복원 == */
+document.addEventListener("DOMContentLoaded", () => {
+  // 두 개의 알림 토글 선택
+  const toggles = [
+    document.querySelector("#todo-alarm-toggle"),
+    document.querySelector("#due-date-alarm-toggle"),
+  ];
+
+  toggles.forEach((toggle) => {
+    if (!toggle) return;
+
+    // 저장된 토글 상태 불러오기
+    const savedState = localStorage.getItem(toggle.id);
+
+    // 저장된 값이 있으면 적용
+    if (savedState !== null) {
+      toggle.checked = savedState === "true";
+    }
+
+    // 토글 변경 시 상태 저장
+    toggle.addEventListener("change", () => {
+      localStorage.setItem(toggle.id, String(toggle.checked));
+    });
+  });
 });
 
 /* =========================
