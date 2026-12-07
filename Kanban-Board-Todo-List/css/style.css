@@ -1824,3 +1824,88 @@ label[for="todo-profile"] strong {
   background-size: 16px 16px;
   padding-right: 36px;
 }
+
+/* ======================================
+        할 일 목록
+========================================*/
+/* 제목 구분선 아래 15px, 카드 좌우 30px, 아래 16px */
+.today-todo-list {
+  margin: 15px 30px 16px;
+  padding: 0 18px 0 0; /* 목록 내용과 스크롤바 사이 */
+  gap: 15px;
+}
+
+/* 할 일 한 줄 */
+.today-todo-list .todo-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: auto;
+  height: 48px;
+  flex-shrink: 0;
+}
+
+.today-todo-list .todo-left,
+.today-todo-list .todo-right,
+.today-todo-list .todo-time-menu {
+  display: flex;
+  align-items: center;
+}
+
+.today-todo-list .todo-left {
+  min-width: 0;
+  gap: 10px;
+}
+
+.today-todo-list .todo-circle {
+  width: 25px;
+  height: 25px;
+  flex-shrink: 0;
+  border: 1px solid var(--sub-text);
+  border-radius: 50%;
+}
+
+.today-todo-list .todo-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 4px;
+}
+
+.today-todo-list .todo-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.today-todo-list .todo-category {
+  color: var(--sub-text);
+  font-size: 14px;
+}
+
+.today-todo-list .todo-right {
+  flex-shrink: 0;
+  gap: 25px; /* 우선순위와 시간 묶음 사이 */
+}
+
+.today-todo-list .todo-time-menu {
+  gap: 10px; /* 시간과 점 3개 사이 */
+  white-space: nowrap;
+}
+
+.today-todo-list .todo-priority {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  background-color: #fff0c7;
+}
+
+.today-todo-list .todo-priority:empty {
+  display: none;
+}
+
+.today-todo-list .todo-more {
+  font-size: 18px;
+  line-height: 1;
+}
