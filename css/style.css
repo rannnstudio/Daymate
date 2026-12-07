@@ -1104,7 +1104,7 @@ body {
 }
 .todo-board-header-start .todo-board-description {
   display: block;
-  font-size: 10px;
+  font-size: 16px;
   color: var(--sub-text);
 }
 
@@ -1530,6 +1530,224 @@ body {
 .add-modal.active {
   display: flex;
 }
+
+/* ==========================
+   할 일 상세 보기 모달
+========================== */
+
+/* 상세 보기 모달 배경 */
+.todo-detail-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* 모달 열기 */
+.todo-detail-modal.active:not([hidden]) {
+  display: flex;
+}
+
+/* 모달 닫기 */
+.todo-detail-modal[hidden] {
+  display: none;
+}
+
+/* 상세 보기 모달 박스 */
+.todo-detail-modal .todo-detail-box {
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 18px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  overflow-y: auto;
+}
+
+/* 모달 헤더 */
+.todo-detail-modal .todo-detail-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+  padding: 0;
+  margin: 0;
+}
+
+/* 모달 아이콘과 제목 */
+.todo-detail-modal .todo-detail-title-group {
+  display: flex;
+  align-items: center;
+}
+
+/* 모달 로고 */
+.todo-detail-modal .todo-detail-title-group > svg {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+/* 제목 및 설명 */
+.todo-detail-modal .todo-detail-title-text {
+  padding: 4.5px 10px;
+  width: auto;
+}
+
+/* 모달 제목 */
+.todo-detail-modal .todo-detail-title-text h3 {
+  margin: 0;
+  padding-bottom: 1px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--logo-text);
+}
+
+/* 모달 설명 */
+.todo-detail-modal .todo-detail-title-text p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub-text);
+}
+
+/* 상단 X 버튼 */
+.todo-detail-modal .todo-detail-close {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* 상세 내용 전체 */
+.todo-detail-modal .todo-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 0;
+  margin-top: 12px;
+  border-top: 1px solid var(--divider);
+}
+
+/* 각 정보 항목 */
+.todo-detail-modal .todo-detail-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 항목 제목 */
+.todo-detail-modal .todo-detail-field h4 {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding-bottom: 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--logo-text);
+}
+
+/* 항목 정보 표시 */
+.todo-detail-modal .todo-detail-field p {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  background-color: var(--card);
+  color: var(--main-text);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 상세 내용 표시 영역 */
+.todo-detail-modal #detail-description {
+  display: block;
+  height: 76px;
+  min-height: 76px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+/* 카테고리, 우선순위, 날짜, 시간 */
+.todo-detail-modal .todo-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 하단 버튼 영역 */
+.todo-detail-modal .todo-detail-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 12px;
+  margin: 0;
+  border-top: 1px solid var(--divider);
+}
+
+/* 닫기 버튼 */
+.todo-detail-modal .todo-detail-confirm {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 150px;
+  height: 44px;
+  border: none;
+  border-radius: 16px;
+  background-color: var(--button);
+  color: var(--lettering-btn);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 닫기 버튼 호버 */
+.todo-detail-modal .todo-detail-confirm:hover {
+  background-color: var(--main);
+}
+
+/* 모바일 */
+@media (max-width: 600px) {
+  .todo-detail-modal .todo-detail-box {
+    width: 100%;
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    padding: 18px 20px;
+  }
+
+  .todo-detail-modal .todo-detail-title-text h3 {
+    font-size: 18px;
+  }
+
+  .todo-detail-modal .todo-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 12px 0;
+    margin-top: 12px;
+  }
+}
+
 .modal-box {
   width: 480px;
   height: 550px;

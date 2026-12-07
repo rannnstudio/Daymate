@@ -409,6 +409,7 @@
                 <li class="todo-item">
                   <label class="todo-left todo-check-label">
                     <input type="checkbox" class="todo-circle todo-check" />
+                  </label>
                     <span class="todo-info">
                       <span class="todo-name"></span>
                       <span class="todo-category">
@@ -416,7 +417,6 @@
                         <span class="todo-category-name"></span>
                       </span>
                     </span>
-                  </label>
 
                   <div class="todo-right">
                     <span class="todo-priority"></span>
@@ -1246,6 +1246,151 @@
           </div>
         </div>
       </section>
+
+      <!-- 할 일 상세 보기 모달  -->
+      <section
+        class="todo-detail-modal"
+        aria-labelledby="todo-detail-title"
+        aria-describedby="todo-detail-subtitle"
+      >
+        <div class="todo-detail-box">
+
+          <!-- 모달 헤더 -->
+          <header class="todo-detail-header">
+            <div class="todo-detail-title-group">
+
+              <!-- 상세 보기 아이콘 -->
+              <svg
+                width="56"
+                height="56"
+                viewBox="0 0 56 56"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="3"
+                  y="3"
+                  width="50"
+                  height="50"
+                  rx="16"
+                  fill="#DAE5C7"
+                />
+                <rect
+                  x="17"
+                  y="14"
+                  width="22"
+                  height="28"
+                  rx="3"
+                  stroke="#5C7844"
+                  stroke-width="2"
+                />
+                <path
+                  d="M22 22H34M22 28H34M22 34H30"
+                  stroke="#5C7844"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+              <div class="todo-detail-title-text">
+                <h3 id="todo-detail-title">할 일 상세 보기</h3>
+                <p id="todo-detail-subtitle">
+                  등록된 할 일의 정보를 확인해 보세요.
+                </p>
+              </div>
+            </div>
+
+            <!-- X 닫기 버튼 -->
+            <button
+              type="button"
+              class="todo-detail-close"
+              aria-label="상세 보기 닫기"
+            >
+              <svg
+                width="32"
+                height="32"
+                viewBox="0 0 30 30"
+                fill="none"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="15"
+                  cy="15"
+                  r="10.5"
+                  stroke="#C0C0C0"
+                  stroke-width="0.8"
+                />
+                <path
+                  d="M20 10L10 20M10 10L20 20"
+                  stroke="#5C7844"
+                  stroke-width="1.2"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </button>
+          </header>
+
+          <!-- 상세 정보 -->
+          <div class="todo-detail-content">
+
+            <!-- 제목 -->
+            <div class="todo-detail-field">
+              <h4>제목</h4>
+              <p id="detail-title"></p>
+            </div>
+
+            <!-- 상세 내용 -->
+            <div class="todo-detail-field">
+              <h4>상세 내용</h4>
+              <p id="detail-description"></p>
+            </div>
+
+            <!-- 카테고리 / 우선순위 -->
+            <div class="todo-detail-grid">
+              <div class="todo-detail-field">
+                <h4>카테고리</h4>
+                <p id="detail-category"></p>
+              </div>
+
+              <div class="todo-detail-field">
+                <h4>우선순위</h4>
+                <p id="detail-priority"></p>
+              </div>
+            </div>
+
+            <!-- 날짜 / 시간 -->
+            <div class="todo-detail-grid">
+              <div class="todo-detail-field">
+                <h4>날짜</h4>
+                <p id="detail-date"></p>
+              </div>
+
+              <div class="todo-detail-field">
+                <h4>시간</h4>
+                <p id="detail-time"></p>
+              </div>
+            </div>
+
+            <!-- 진행 상태 -->
+            <div class="todo-detail-field">
+              <h4>진행 상태</h4>
+              <p id="detail-status"></p>
+            </div>
+          </div>
+
+          <!-- 하단 닫기 버튼 -->
+          <footer class="todo-detail-footer">
+            <button
+              type="button"
+              class="todo-detail-confirm"
+            >
+              닫기
+            </button>
+          </footer>
+
+        </div>
+      </section>
+
     <section
       class="profile-modal"
       role="dialog"
