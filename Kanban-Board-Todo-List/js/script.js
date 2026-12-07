@@ -48,7 +48,7 @@ if (
   });
 
   // 등록 버튼 클릭 이벤트
-  submitBtn.addEventListener("click", (event) => {
+  modal.querySelector("form").addEventListener("submit", (event) => {
     event.preventDefault();
 
     // 제목, 시간, 카테고리 가져오기
