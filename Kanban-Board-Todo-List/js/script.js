@@ -19,7 +19,8 @@ const todoCategory = document.querySelector("#todo-category");
 const submitBtn = document.querySelector(".add-modal .add-btn");
 
 // 취소 버튼 선택
-const cancelBtn = document.querySelector(".add-modal .add-btn");
+const cancelBtn = document.querySelector(".add-modal .cancel-btn");
+const addCloseBtn = document.querySelector(".add-modal .modal-close");
 
 // 할 일이 추가될 보드 영역 선택
 const todoList = document.querySelector(".today-todo-list");
@@ -120,8 +121,7 @@ if (
     modal.style.display = "none";
   });
 
-  // 모달창 닫기 (취소 버튼)
-  cancelBtn.addEventListener("click", () => {
+  function closeAddModal() {
     cancelBtn.blur();
     addbtn.focus();
 
@@ -129,7 +129,10 @@ if (
     modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
     modal.style.display = "none";
-  });
+  }
+
+  cancelBtn.addEventListener("click", closeAddModal);
+  addCloseBtn.addEventListener("click", closeAddModal);
 
   // 저장된 할 일 목록 불러오기
   todos.forEach((todo) => {
@@ -461,4 +464,46 @@ if (todayDate) {
     day: "numeric",
     weekday: "long",
   });
+}
+{
+  const profileModal = document.querySelector(".profile-modal");
+  const profileBtns = document.querySelectorAll(
+    ".mobile-profile, .search-header-button-profile",
+  );
+
+  if (profileModal) {
+    const profileCloseBtn = profileModal.querySelector(".modal-close");
+    const profileCancelBtn = profileModal.querySelector(".cancel-btn");
+    let lastProfileBtn = null;
+    profileBtns.forEach((button) => {
+      button.addEventListener("click", () => {
+        lastProfileBtn = button;
+
+        profileModal.classList.add("active");
+        profileModal.setAttribute("aria-hidden", "false");
+
+        profileCloseBtn.focus();
+      });
+    });
+    function closeProfileModal() {
+      profileModal.classList.remove("active");
+      profileModal.setAttribute("aria-hidden", "true");
+      lastProfileBtn?.focus();
+    }
+    profileCloseBtn.addEventListener("click", closeProfileModal);
+    profileCancelBtn.addEventListener("click", closeProfileModal);
+    profileModal.addEventListener("click", (event) => {
+      if (event.target === profileModal) {
+        closeProfileModal();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && profileModal.classList.contains("active")) {
+        closeProfileModal();
+      }
+    });
+    profileModal.querySelector("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+  }
 }
