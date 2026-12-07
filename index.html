@@ -645,10 +645,20 @@
 
             <template id="board-todo-template">
               <li class="board-todo-card">
-                <label class="todo-check-label">
-                  <input type="checkbox" class="todo-check" />
-                  <span class="board-todo-name"></span>
-                </label>
+                <div class="board-todo-heading">
+                  <label class="todo-check-label">
+                    <input type="checkbox" class="todo-check" />
+                    <span class="board-todo-name"></span>
+                  </label>
+
+                  <button type="button" class="todo-more" aria-label="할 일 옵션"><img
+                    class="board-todo-more"
+                    src="./icons/more_icon.svg"
+                    width="24"
+                    height="24"
+                    alt=""
+                  /></button>
+                </div>
 
                 <div class="board-todo-footer">
                   <span class="board-todo-date"></span>
@@ -667,7 +677,7 @@
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <circle cx="15" cy="15" r="12" fill="#A4CB83" />
+                    <circle cx="15" cy="15" r="12" fill="#95D060" />
                   </svg>
                   <h3>해야 할 일</h3>
                 </div>
@@ -713,7 +723,7 @@
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
                   >
-                    <circle cx="15" cy="15" r="12" fill="#9D9D9D" />
+                    <circle cx="15" cy="15" r="12" fill="#86A967" />
                   </svg>
                   <h3>완료함</h3>
                 </div>
