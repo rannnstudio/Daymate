@@ -244,7 +244,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // ESC 키를 누르면 닫기
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && categoryModal.classList.contains("is-open")) {
+    if (
+      event.key === "Escape" &&
+      categoryModal.classList.contains("is-open") &&
+      !document.querySelector(".delete-modal.active")
+    ) {
       closeCategoryModal();
     }
   });
@@ -447,7 +451,72 @@ document.addEventListener("DOMContentLoaded", () => {
     editingRow = null;
     renderCategories();
   }
+  const deleteModal = document.querySelector(".delete-modal");
 
+  const deleteConfirmBtn = deleteModal.querySelector(
+    ".modal-delete-box-button-delete",
+  );
+
+  const deleteCancelBtn = deleteModal.querySelector(
+    ".modal-delete-box-button-cancel",
+  );
+
+  const deleteCloseBtn = deleteModal.querySelector(
+    ".modal-delete-box-cancel button",
+  );
+
+  let deleteCategoryId = null;
+
+  function openDeleteModal(id) {
+    deleteCategoryId = id;
+    deleteModal.classList.add("active");
+    deleteModal.setAttribute("aria-hidden", "false");
+    deleteCancelBtn.focus();
+  }
+
+  function closeDeleteModal() {
+    if (deleteConfirmBtn.disabled) return;
+
+    deleteModal.classList.remove("active");
+    deleteModal.setAttribute("aria-hidden", "true");
+    deleteCategoryId = null;
+  }
+
+  deleteCancelBtn.addEventListener("click", closeDeleteModal);
+  deleteCloseBtn.addEventListener("click", closeDeleteModal);
+  deleteConfirmBtn.addEventListener("click", async () => {
+    if (deleteCategoryId === null) return;
+    if (deleteConfirmBtn.disabled) return;
+
+    const id = deleteCategoryId;
+    deleteConfirmBtn.disabled = true;
+
+    let saved = false;
+
+    try {
+      saved = await updateCategories((categories) =>
+        categories.filter((category) => category.id !== id),
+      );
+    } finally {
+      deleteConfirmBtn.disabled = false;
+    }
+
+    if (saved) {
+      closeDeleteModal();
+    }
+  });
+
+  deleteModal.addEventListener("click", (event) => {
+    if (event.target === deleteModal) {
+      closeDeleteModal();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && deleteModal.classList.contains("active")) {
+      closeDeleteModal();
+    }
+  });
   myCategoryList.addEventListener("click", (event) => {
     const row = event.target.closest(".my-category-item");
     if (!row) return;
@@ -460,9 +529,7 @@ document.addEventListener("DOMContentLoaded", () => {
     } else if (event.target.closest(".cancel-btn")) {
       cancelEditCategory();
     } else if (event.target.closest(".delete-btn")) {
-      updateCategories((categories) =>
-        categories.filter((category) => category.id !== id),
-      );
+      openDeleteModal(id);
     }
   });
 
