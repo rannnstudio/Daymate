@@ -1,3 +1,4 @@
+/* 공통 색상 */
 :root {
   --main: #dae5c7;
   --sub-main: #eff0e2;
@@ -139,14 +140,17 @@ body {
   font-weight: 500;
   color: var(--main-text);
 }
+
 .nav-icon {
   width: 24px;
   height: 24px;
   flex-shrink: 0;
 }
+
 .nav-item:hover {
   background-color: var(--sub-main);
 }
+
 .nav-item.active {
   background-color: var(--main);
   font-weight: 600;
@@ -172,6 +176,7 @@ body {
   padding: 0;
   margin: 0;
 }
+
 .category-item {
   display: flex;
   align-items: center;
@@ -193,12 +198,15 @@ body {
 .category-icon.work {
   background-color: var(--work);
 }
+
 .category-icon.study {
   background-color: var(--study);
 }
+
 .category-icon.personal {
   background-color: var(--personal);
 }
+
 .category-icon.health {
   background-color: var(--health);
 }
@@ -266,6 +274,7 @@ body {
   gap: 10px;
   box-sizing: border-box;
 }
+
 .search-box button {
   border: none;
   padding: 0;
@@ -276,6 +285,7 @@ body {
   background: transparent;
   cursor: pointer;
 }
+
 .search-box input {
   flex: 1;
   border: none;
@@ -286,12 +296,19 @@ body {
   box-sizing: border-box;
 }
 
+.search-box img {
+  flex-shrink: 0;
+  width: 24;
+  height: 24;
+}
+
 .serch-header-button-moum {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-shrink: 0;
 }
+
 .search-header-button-bell {
   display: flex;
   align-items: center;
@@ -303,10 +320,12 @@ body {
   height: 30px;
   padding: 0px;
 }
+
 .search-header-button-bell img {
   width: 30px;
   height: 30px;
 }
+
 .search-header-button-profile {
   display: flex;
   align-items: center;
@@ -320,6 +339,7 @@ body {
   background-color: #fce8e9;
   padding: 0;
 }
+
 .search-header-button-profile img {
   display: block;
   width: 25px;
@@ -395,7 +415,7 @@ body {
 /* 오늘의 할일 머리 전체 컨테이너 */
 .todo-title-container {
   display: flex;
-  justify-content: flex-start;
+  justify-content: space-between;
   align-items: center;
   flex-shrink: 0;
   padding: 16px 0;
@@ -435,6 +455,185 @@ body {
 .today-todo-header svg {
   stroke: var(--things-to-do);
   stroke-width: 0.5;
+}
+
+/* 정렬 카테고리 버튼 영역 */
+/* 정렬 카테고리 */
+.todo-sort-container{
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 140px;
+  height: 40px;
+  border: 1px solid var(--divider);
+  border-radius: 10px
+}
+
+/* 정렬 카테고리 버튼 */
+.todo-sort-button{
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  appearance: none;
+  border: none;
+  font-size: 16px;
+  font-weight: 400;
+  font-family: "Noto Sans KR", sans-serif;
+  border: 0;
+  cursor: pointer;
+}
+
+.todo-sort-button span{
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  line-height: 1;
+  text-align: left;
+}
+
+/* 아이콘 영역 */
+/* 정렬 카테고리 오른쪽 아이콘 */
+.todo-sort-button svg:last-child {
+  margin-left: auto;
+}
+
+.todo-sort-button svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 정렬 목록 영역 */
+/* 정렬 목록 컨테이너 */
+.todo-sort-list{
+  box-sizing: border-box;
+  position: absolute;
+  background-color: var(--card);
+  border: 1px solid var(--divider);
+  top: calc(100% + 10px);
+  left: 0;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.todo-sort-button:focus-visible{
+  border-radius: 9px;
+}
+
+/* 목록 버튼 */
+.todo-sort-list button {
+  position: relative;
+  width: 100%;
+  padding: 12px;
+  text-align: left;
+  color: var(--sub-text);
+  background: var(--card);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+/* 목록 호버 했은 떄 */
+.todo-sort-list button:hover,
+.todo-sort-list button.active {
+  background-color: var(--main);
+}
+
+/* 목록을 선택 했을 때 체크표시 */
+.todo-sort-list button.active::after {
+  content: "✓";
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #737d65;
+}
+
+/* 정렬 카테고리 반응형 */
+/* 소형 pc */
+@media (max-width: 1024px){
+  .todo-sort-container{
+    width: 120px;
+    height: 35px;
+  }
+
+.todo-sort-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* 목록 버튼 */
+.todo-sort-list button{
+  font-size: 14px;
+}
+
+.todo-sort-button span{
+  font-size: 14px;
+}
+}
+
+@media (min-width: 601px){
+.todo-sort-container{
+  width: 110px;
+  height: 35px;
+}
+
+.todo-sort-button svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* 목록 버튼 */
+.todo-sort-list button{
+  font-size: 14px;
+}
+
+.todo-sort-button span{
+  font-size: 14px;
+}
+}
+
+/* 모바일 */
+@media (max-width: 350px){
+/* 정렬 목록 컨테이너 */
+.todo-sort-container{
+  width: 65px;
+  height: 30px;
+  border-radius: 6px;
+}
+
+.todo-sort-button{
+  padding: 0 10px;
+}
+
+.todo-sort-button span{
+  display: none;
+}
+
+.todo-sort-button svg {
+  width: 15px;
+  height: 15px;
+}
+
+.todo-sort-list{
+  border-radius: 5px;
+}
+
+/* 목록 버튼 */
+.todo-sort-list button{
+  height: 35px;
+  font-size: 10px;
+  border-radius: 5px;
+  padding: 0;
+  padding-left: 4px;
+}
+
+.todo-sort-button span{
+  font-size: 30px;
+}
 }
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
