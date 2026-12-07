@@ -1,155 +1,165 @@
 // 오늘의 할 일 영역
 // DOM 요소 선택
 // 할 일 추가 버튼 선택
-const addbtn = document.querySelector('.todo-board-top-plus-button');
+const addbtn = document.querySelector(".todo-board-top-plus-button");
 
 // 모달창 전체 컨테이너 선택
-const modal = document.querySelector('#todo-modal')
+const modal = document.querySelector(".add-modal");
 
 // 할 일 입력창 선택
-const todoInput = document.querySelector('#todo-title');
+const todoInput = document.querySelector("#todo-title");
 
 // 시간 입력창 선택
-const todoTime = document.querySelector('#todo-due-date');
+const todoTime = document.querySelector("#todo-time");
 
 // 카테고리 선택
-const todoCategory = document.querySelector('#todo-category');
+const todoCategory = document.querySelector("#todo-category");
 
 // 등록 버튼 선택
-const submitBtn = document.querySelector('#todo-modal-submit');
+const submitBtn = document.querySelector(".add-modal .add-btn");
 
 // 취소 버튼 선택
-const cancelBtn = document.querySelector('#todo-modal-cancel');
+const cancelBtn = document.querySelector(".add-modal .add-btn");
 
 // 할 일이 추가될 보드 영역 선택
-const todoList = document.querySelector('.today-todo-list');
+const todoList = document.querySelector(".today-todo-list");
 
-// 저장된 할 일 데이터 가져오기 (추가)
-const todos = JSON.parse(localStorage.getItem('todos')) || [];
+// 캘린더 복구
+if (
+  addbtn &&
+  modal &&
+  todoInput &&
+  todoTime &&
+  todoCategory &&
+  submitBtn &&
+  cancelBtn &&
+  todoList
+) {
+  // 저장된 할 일 데이터 가져오기 (추가)
+  const todos = JSON.parse(localStorage.getItem("todos")) || [];
 
-// 모달창 열기
-addbtn.addEventListener('click', () => {
-  modal.hidden = false;
-  modal.style.display = 'flex';
-  modal.setAttribute('aria-hidden', 'false');
-  modal.classList.add('active');
-})
+  // 모달창 열기
+  addbtn.addEventListener("click", () => {
+    modal.hidden = false;
+    modal.style.display = "flex";
+    modal.setAttribute("aria-hidden", "false");
+    modal.classList.add("active");
+  });
 
-// 등록 버튼 클릭 이벤트
-submitBtn.addEventListener('click', (event) => {
-  event.preventDefault();
+  // 등록 버튼 클릭 이벤트
+  submitBtn.addEventListener("click", (event) => {
+    event.preventDefault();
 
-// 제목, 시간, 카테고리 가져오기
-const value = todoInput.value.trim();
-const time = todoTime.value;
-const category = todoCategory.value;
+    // 제목, 시간, 카테고리 가져오기
+    const value = todoInput.value.trim();
+    const time = todoTime.value;
+    const category = todoCategory.value;
 
-// 빈 내용이면 등록하지 않기
-if (value === '') {
-  return;
+    // 빈 내용이면 등록하지 않기
+    if (value === "") {
+      return;
+    }
+
+    // 새로운 할 일 요소 생성
+    const item = document.createElement("li");
+
+    // 제목 요소 생성
+    const title = document.createElement("span");
+    title.textContent = value;
+
+    // 시간 요소 생성
+    const timeText = document.createElement("span");
+    timeText.textContent = time;
+
+    // 제목과 카테고리를 묶을 div 생성
+    const info = document.createElement("div");
+
+    // 카테고리 요소 생성
+    const categoryText = document.createElement("span");
+    categoryText.textContent = category;
+
+    // 클래스 추가
+    item.classList.add("todo-item");
+    title.classList.add("todo-name");
+    timeText.classList.add("todo-time");
+    categoryText.classList.add("todo-category");
+    info.classList.add("todo-info");
+
+    // 제목과 카테고리 묶기
+    info.append(title, categoryText);
+
+    // 제목 영역과 시간 추가
+    item.append(info, timeText);
+
+    // 할 일 목록에 추가
+    todoList.append(item);
+
+    // 할 일 데이터를 배열에 추가 (새로 추가)
+    todos.push({
+      title: value,
+      time: time,
+      category: category,
+    });
+
+    // 브라우저에 데이터 저장
+    localStorage.setItem("todos", JSON.stringify(todos));
+
+    // 입력창 초기화
+    todoInput.value = "";
+    todoTime.value = "";
+    todoCategory.value = "";
+
+    // 포커스 해제 및 이동
+    cancelBtn.blur();
+    addbtn.focus();
+
+    // 모달창 닫기 (취소 버튼)
+    modal.hidden = true;
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.display = "none";
+  });
+
+  // 모달창 닫기 (취소 버튼)
+  cancelBtn.addEventListener("click", () => {
+    cancelBtn.blur();
+    addbtn.focus();
+
+    modal.hidden = true;
+    modal.classList.remove("active");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.display = "none";
+  });
+
+  // 저장된 할 일 목록 불러오기
+  todos.forEach((todo) => {
+    // 요소 생성
+    const item = document.createElement("li");
+    const title = document.createElement("span");
+    const timeText = document.createElement("span");
+    const categoryText = document.createElement("span");
+    const info = document.createElement("div");
+
+    // 저장된 데이터 넣기
+    title.textContent = todo.title;
+    timeText.textContent = todo.time;
+    categoryText.textContent = todo.category;
+
+    // 클래스 추가
+    item.classList.add("todo-item");
+    title.classList.add("todo-name");
+    timeText.classList.add("todo-time");
+    categoryText.classList.add("todo-category");
+    info.classList.add("todo-info");
+
+    // 요소 묶기
+    info.append(title, categoryText);
+    item.append(info, timeText);
+
+    // 할 일 목록에 추가
+    todoList.append(item);
+  });
 }
-
-// 새로운 할 일 요소 생성
-const item = document.createElement('li');
-
-// 제목 요소 생성
-const title = document.createElement('span');
-title.textContent = value;
-
-// 시간 요소 생성
-const timeText = document.createElement('span');
-timeText.textContent = time;
-
-// 제목과 카테고리를 묶을 div 생성
-const info = document.createElement('div');
-
-// 카테고리 요소 생성
-const categoryText = document.createElement('span');
-categoryText.textContent = category;
-
-// 클래스 추가
-item.classList.add('todo-item');
-title.classList.add('todo-name');
-timeText.classList.add('todo-time');
-categoryText.classList.add('todo-category');
-info.classList.add('todo-info');
-
-// 제목과 카테고리 묶기
-info.append(title, categoryText);
-
-// 제목 영역과 시간 추가
-item.append(info, timeText);
-
-// 할 일 목록에 추가
-todoList.append(item);
-
-// 할 일 데이터를 배열에 추가 (새로 추가)
-todos.push({
-  title: value,
-  time: time,
-  category: category
-});
-
-// 브라우저에 데이터 저장
-localStorage.setItem('todos', JSON.stringify(todos))
-
-// 입력창 초기화
-todoInput.value = '';
-todoTime.value = '';
-todoCategory.value = '';
-
-// 포커스 해제 및 이동
-cancelBtn.blur();
-addbtn.focus();
-
-// 모달창 닫기 (취소 버튼)
-modal.hidden = true;
-modal.classList.remove('active');
-modal.setAttribute('aria-hidden', 'true');
-modal.style.display = 'none';
-});
-
-// 모달창 닫기 (취소 버튼)
-cancelBtn.addEventListener('click', () => {
-cancelBtn.blur();
-addbtn.focus();
-
-modal.hidden = true;
-modal.classList.remove('active');
-modal.setAttribute('aria-hidden', 'true');
-modal.style.display = 'none';
-});
-
-// 저장된 할 일 목록 불러오기
-todos.forEach((todo) => {
-
-  // 요소 생성
-  const item = document.createElement('li');
-  const title = document.createElement('span');
-  const timeText = document.createElement('span');
-  const categoryText = document.createElement('span');
-  const info = document.createElement('div');
-
-  // 저장된 데이터 넣기
-  title.textContent = todo.title;
-  timeText.textContent = todo.time;
-  categoryText.textContent = todo.category;
-
-  // 클래스 추가
-  item.classList.add('todo-item');
-  title.classList.add('todo-name');
-  timeText.classList.add('todo-time');
-  categoryText.classList.add('todo-category');
-  info.classList.add('todo-info');
-
-  // 요소 묶기
-  info.append(title, categoryText);
-  item.append(info, timeText);
-
-  // 할 일 목록에 추가
-  todoList.append(item);
-
-});
 // 1. DOM 요소 선택
 
 const $ = (selector) => document.querySelector(selector);
