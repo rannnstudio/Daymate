@@ -181,3 +181,25 @@ document.addEventListener("visibilitychange", () => {
 // 12. 최초 실행
 loadTodos();
 renderCalendarPage();
+
+// 검색창 삭제 버튼
+{
+  const searchInput = document.querySelector("#todo-search");
+  const clearButton = document.querySelector(".search-clear");
+
+  if (searchInput && clearButton) {
+    function updateClearButton() {
+      clearButton.hidden = searchInput.value.length === 0;
+    }
+
+    searchInput.addEventListener("input", updateClearButton);
+
+    clearButton.addEventListener("click", () => {
+      searchInput.value = "";
+      searchInput.dispatchEvent(new Event("input", { bubbles: true }));
+      searchInput.focus();
+    });
+
+    updateClearButton();
+  }
+}

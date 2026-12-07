@@ -314,13 +314,23 @@
             </svg>
           </button>
 
-          <input
-            type="search"
-            id="todo-search"
-            name="todo-search"
-            placeholder="할 일을 검색해 보세요!"
-            aria-label="할 일 검색"
-          />
+          <div class="search-box-input">
+            <input
+              type="search"
+              id="todo-search"
+              name="todo-search"
+              placeholder="할 일을 검색해 보세요!"
+              aria-label="할 일 검색"
+            />
+            <button
+              type="button"
+              class="search-clear"
+              aria-label="검색어 지우기"
+              hidden
+            >
+              <img src="./icons/close_icon.svg" alt="닫기 버튼" />
+            </button>
+          </div>
         </form>
         <div class="search-header-button-moum">
           <button class="search-header-button-bell">
