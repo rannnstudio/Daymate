@@ -2594,3 +2594,15 @@ label[for="todo-profile"] strong {
   font-weight: 700;
   font-size: 22px;
 }
+
+.board-todo-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.board-todo-date {
+  font-size: 12px;
+  font-weight: 400;
+}
