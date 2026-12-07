@@ -1881,11 +1881,14 @@ label[for="todo-profile"] strong {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  font-size: 18px;
+  font-weight: 500px;
 }
 
 .today-todo-list .todo-category {
   color: var(--sub-text);
   font-size: 14px;
+  font-weight: 400;
 }
 
 /* 우선순위와 시간 묶음 사이 */
@@ -1898,6 +1901,10 @@ label[for="todo-profile"] strong {
 .today-todo-list .todo-time-menu {
   gap: 10px;
   white-space: nowrap;
+  font-size: 15px;
+  font-family: inherit;
+  font-weight: 400;
+  color: var(--sub-text);
 }
 
 .today-todo-list .todo-priority {
@@ -1905,6 +1912,9 @@ label[for="todo-profile"] strong {
   border-radius: 20px;
   font-size: 12px;
   background-color: #fff0c7;
+  font-size: 12px;
+  color: #222222;
+  font-weight: 400;
 }
 
 .today-todo-list .todo-priority:empty {
