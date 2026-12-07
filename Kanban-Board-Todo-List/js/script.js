@@ -47,79 +47,24 @@ if (
     modal.classList.add("active");
   });
 
-  // 등록 버튼 클릭 이벤트
-  modal.querySelector("form").addEventListener("submit", (event) => {
-    event.preventDefault();
+  function addTodoRow(todo) {
+    const template = document.querySelector("#today-todo-template");
 
-    // 제목, 시간, 카테고리 가져오기
-    const value = todoInput.value.trim();
-    const time = todoTime.value;
-    const category = todoCategory.value;
+    // 템플릿의 li와 그 안에 있는 요소를 전부 복사합니다.
+    const item = template.content.querySelector("li").cloneNode(true);
 
-    // 빈 내용이면 등록하지 않기
-    if (value === "") {
-      return;
-    }
+    const priorityLabels = { low: "낮음", medium: "보통", high: "높음" };
 
-    // 새로운 할 일 요소 생성
-    const item = document.createElement("li");
+    item.querySelector(".todo-name").textContent = todo.title;
+    item.querySelector(".todo-category").textContent = todo.category || "";
+    item.querySelector(".todo-priority").textContent =
+      priorityLabels[todo.priority] || "";
+    item.querySelector(".todo-time").textContent = [todo.dueDate, todo.time]
+      .filter(Boolean)
+      .join(" ");
 
-    // 제목 요소 생성
-    const title = document.createElement("span");
-    title.textContent = value;
-
-    // 시간 요소 생성
-    const timeText = document.createElement("span");
-    timeText.textContent = time;
-
-    // 제목과 카테고리를 묶을 div 생성
-    const info = document.createElement("div");
-
-    // 카테고리 요소 생성
-    const categoryText = document.createElement("span");
-    categoryText.textContent = category;
-
-    // 클래스 추가
-    item.classList.add("todo-item");
-    title.classList.add("todo-name");
-    timeText.classList.add("todo-time");
-    categoryText.classList.add("todo-category");
-    info.classList.add("todo-info");
-
-    // 제목과 카테고리 묶기
-    info.append(title, categoryText);
-
-    // 제목 영역과 시간 추가
-    item.append(info, timeText);
-
-    // 할 일 목록에 추가
     todoList.append(item);
-
-    // 할 일 데이터를 배열에 추가 (새로 추가)
-    todos.push({
-      title: value,
-      time: time,
-      category: category,
-    });
-
-    // 브라우저에 데이터 저장
-    localStorage.setItem("todos", JSON.stringify(todos));
-
-    // 입력창 초기화
-    todoInput.value = "";
-    todoTime.value = "";
-    todoCategory.value = "";
-
-    // 포커스 해제 및 이동
-    cancelBtn.blur();
-    addbtn.focus();
-
-    // 모달창 닫기 (취소 버튼)
-    modal.hidden = true;
-    modal.classList.remove("active");
-    modal.setAttribute("aria-hidden", "true");
-    modal.style.display = "none";
-  });
+  }
 
   function closeAddModal() {
     cancelBtn.blur();
@@ -134,34 +79,34 @@ if (
   cancelBtn.addEventListener("click", closeAddModal);
   addCloseBtn.addEventListener("click", closeAddModal);
 
-  // 저장된 할 일 목록 불러오기
-  todos.forEach((todo) => {
-    // 요소 생성
-    const item = document.createElement("li");
-    const title = document.createElement("span");
-    const timeText = document.createElement("span");
-    const categoryText = document.createElement("span");
-    const info = document.createElement("div");
+  const addForm = modal.querySelector("form");
 
-    // 저장된 데이터 넣기
-    title.textContent = todo.title;
-    timeText.textContent = todo.time;
-    categoryText.textContent = todo.category;
+  // 추가하기를 누르면 입력값을 읽고 목록에 한 줄을 붙입니다.
+  addForm.addEventListener("submit", (event) => {
+    event.preventDefault();
 
-    // 클래스 추가
-    item.classList.add("todo-item");
-    title.classList.add("todo-name");
-    timeText.classList.add("todo-time");
-    categoryText.classList.add("todo-category");
-    info.classList.add("todo-info");
+    const title = todoInput.value.trim();
+    if (!title) return;
 
-    // 요소 묶기
-    info.append(title, categoryText);
-    item.append(info, timeText);
+    const todo = {
+      title,
+      category: todoCategory.value,
+      time: todoTime.value,
+      description: addForm.querySelector("#todo-description").value.trim(),
+      priority: addForm.querySelector("#todo-category-sub").value,
+      dueDate: addForm.querySelector("#todo-date").value,
+    };
 
-    // 할 일 목록에 추가
-    todoList.append(item);
+    todos.push(todo);
+    localStorage.setItem("todos", JSON.stringify(todos));
+    addTodoRow(todo);
+
+    addForm.reset();
+    closeAddModal();
   });
+
+  // 저장된 할 일도 같은 템플릿으로 표시합니다.
+  todos.forEach(addTodoRow);
 }
 // 1. DOM 요소 선택
 

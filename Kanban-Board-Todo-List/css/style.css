@@ -1893,13 +1893,15 @@ label[for="todo-profile"] strong {
   font-size: 14px;
 }
 
+/* 우선순위와 시간 묶음 사이 */
 .today-todo-list .todo-right {
   flex-shrink: 0;
-  gap: 25px; /* 우선순위와 시간 묶음 사이 */
+  gap: 25px;
 }
 
+/* 시간과 점 3개 사이 */
 .today-todo-list .todo-time-menu {
-  gap: 10px; /* 시간과 점 3개 사이 */
+  gap: 10px;
   white-space: nowrap;
 }
 
@@ -1914,7 +1916,19 @@ label[for="todo-profile"] strong {
   display: none;
 }
 
+/*  버튼  */
 .today-todo-list .todo-more {
-  font-size: 18px;
-  line-height: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.today-todo-list .todo-more svg {
+  display: block;
 }
