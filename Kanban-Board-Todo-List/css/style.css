@@ -1517,24 +1517,33 @@ label[for="edit-todo-description"] {
   display: flex;
   flex-direction: column;
 }
-#todo-date,
-#edit-todo-date {
-  display: flex;
+#todo-date {
   width: 207px;
   height: 42px;
   border: 1px solid var(--divider);
   border-radius: 16px;
-  box-sizing: border-box;
-  background-image: url("../icons/down_icon.svg");
   padding: 10px;
   font-size: 12px;
-  appearance: none;
+  background-color: white;
+  box-sizing: border-box;
   cursor: pointer;
 }
 /*시간 선택*/
 .modal-time {
   display: flex;
   flex-direction: column;
+}
+#todo-date,
+#todo-time {
+  width: 207px;
+  height: 42px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  padding: 10px;
+  font-size: 12px;
+  background-color: white;
+  box-sizing: border-box;
+  cursor: pointer;
 }
 #todo-time,
 #edit-todo-time {
