@@ -303,7 +303,7 @@
 
           <!--검색창-->
           <div class="search-header">
-            <form class="search-box">
+            <form class="search-box" autocomplete="off">
               <button type="submit" aria-label="검색">
                 <img src="./icons/search_icon.svg" alt="" />
               </button>
@@ -315,12 +315,25 @@
                   name="todo-search"
                   placeholder="할 일을 검색해 보세요!"
                   aria-label="할 일 검색"
+                  autocomplete="off"
                 />
                 <button type="button" class="search-clear" aria-label="검색어 지우기" hidden>
                   <img src="./icons/close_icon.svg" alt="닫기 버튼" />
                 </button>
+              </div>        
+              <!-- 검색 결과 드롭다운 -->
+              <div class="todo-search-results" hidden>
+                <!-- 검색 결과 개수 -->
+                <div class="todo-search-results-header">
+                  <span
+                    class="todo-search-count"
+                    role="status"
+                    aria-live="polite"
+                  ></span>
+                </div>
+                <!-- 검색 결과 목록 -->
+                <ul class="todo-search-list"></ul>
               </div>
-              
             </form>
             <div class="serch-header-button-moum">
               <button class="search-header-button-bell">
