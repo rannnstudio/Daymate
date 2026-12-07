@@ -917,7 +917,8 @@ main {
 .category-box {
   background: var(--card);
   box-sizing: border-box;
-  width: 480px;
+  max-width: 480px;
+  width: 100%;
   height: auto;
   overflow-y: auto;
   border-radius: 16px;
@@ -926,6 +927,7 @@ main {
   flex-direction: column;
   gap: 16px;
   position: relative;
+  margin: 20px;
 }
 
 .category-header {
@@ -1210,4 +1212,117 @@ main {
 .edit-color-palette {
   width: 100%;
   margin: 0;
+}
+/* 삭제 모달 전체 배경 */
+.delete-modal {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+.delete-modal.active {
+  display: flex;
+}
+
+.modal-delete-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 490px;
+  max-width: calc(100% - 32px);
+  height: 315px;
+  background-color: #ffffff;
+  color: #111111;
+  box-sizing: border-box;
+  padding: 26px 20px;
+  border-radius: 10px;
+  position: relative;
+  margin: 20px;
+}
+
+.modal-delete-box-moum {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.modal-delete-box-delete {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  background-color: #f7dbd5;
+  border-radius: 50px;
+}
+
+.modal-delete-box-moum h3 {
+  margin: 0;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+}
+
+.modal-delete-box-moum-p1 {
+  margin: 0;
+  padding-bottom: 13px;
+  font-size: 15px;
+}
+
+.modal-delete-box-moum-pe {
+  margin: 0;
+  font-size: 15px;
+}
+
+.modal-delete-box-moum-p2 {
+  margin: 0;
+  padding-bottom: 23px;
+  font-size: 15px;
+}
+.modal-delete-box-button {
+  display: flex;
+  gap: 10px;
+  padding-top: 20px;
+}
+
+.modal-delete-box-button-cancel {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  cursor: pointer;
+  background-color: #eceaed;
+  color: #333333;
+}
+.modal-delete-box-button-delete {
+  width: 125px;
+  height: 44px;
+  border-radius: 16px;
+  border: none;
+  font-size: 15px;
+  background-color: #d34b4b;
+  color: #ffffff;
+  cursor: pointer;
+}
+.modal-delete-box-cancel button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: none;
+  border-radius: 50px;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  padding: 0;
+  border: none;
+}
+
+.modal-delete-box-cancel button svg {
+  display: block;
+  width: 35px;
+  height: 35px;
 }

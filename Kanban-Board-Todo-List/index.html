@@ -1146,7 +1146,7 @@
       </div>
     </section>
     <!--삭제 모달-->
-    <section class="delete-modal">
+    <section class="delete-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="카테고리 삭제 확인">
       <div class="modal-delete-box">
         <section>
           <main class="modal-delete-box-moum">
@@ -1179,46 +1179,33 @@
               </button>
             </div>
             <div class="modal-delete-box-cancel">
-              <button type="button">
+              <button type="button" aria-label="닫기">
                 <svg
                   width="35"
                   height="35"
                   viewBox="0 0 30 30"
                   fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
                 >
-                  <mask
-                    id="mask0_277_470"
-                    style="mask-type: luminance"
-                    maskUnits="userSpaceOnUse"
-                    x="4"
-                    y="4"
-                    width="22"
-                    height="22"
-                  >
-                    <path
-                      d="M25.5 15C25.5 20.799 20.799 25.5 15 25.5C9.20101 25.5 4.5 20.799 4.5 15C4.5 9.20101 9.20101 4.5 15 4.5C20.799 4.5 25.5 9.20101 25.5 15Z"
-                      stroke-width="0.8"
-                      stroke="#C0C0C0"
-                      stroke-opacity="0.25"
-                    />
-                    <path
-                      d="M20 10L10 20M10 10L20 20"
-                      stroke-width="0.8"
-                      stroke-linejoin="round"
-                      stroke="white"
-                    />
-                  </mask>
-                  <g mask="url(#mask0_277_470)">
-                    <path d="M0 0H30V30H0V0Z" fill="#5C7844" />
-                  </g>
+                  <circle
+                    cx="15"
+                    cy="15"
+                    r="10.5"
+                    stroke="#C0C0C0"
+                    stroke-width="0.8"
+                  />
+                  <path
+                    d="M10 10L20 20M20 10L10 20"
+                    stroke="#5C7844"
+                    stroke-width="1.2"
+                    stroke-linecap="round"
+                  />
                 </svg>
               </button>
             </div>
           </main>
         </section>
         <section></section>
-      </div>
+      </div>a
     </section>
     <!-- 프로필 수정 모달-->
     <section
