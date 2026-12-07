@@ -1,4 +1,4 @@
-:root {
+calender-titl:root {
   --main: #dae5c7;
   --sub-main: #eff0e2;
   --logo-text: #111111;
@@ -819,6 +819,7 @@ main {
   /* 설정 헤더 */
   .setting-title {
     padding-bottom: 16px;
+    margin-bottom: 0;
   }
 
   .setting-icon {

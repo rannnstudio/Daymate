@@ -65,6 +65,8 @@ function updateCategoryPreview() {
 function addTodoRow(todo, categories) {
   const item = todoTemplate.content.querySelector("li").cloneNode(true);
 
+  item.dataset.todoId = todo.id;
+
   const category = getCategory(todo, categories);
   const priority = item.querySelector(".todo-priority");
 
@@ -80,6 +82,99 @@ function addTodoRow(todo, categories) {
 
   todoList.append(item);
 }
+
+/* == 할 일 상세 보기 모달 == */
+
+//DOM 요소 선택
+const detailModal = document.querySelector(".todo-detail-modal");
+const detailCloseBtn = document.querySelector(".todo-detail-close");
+const detailConfirmBtn = document.querySelector(".todo-detail-confirm");
+
+//우선순위 및 상태 한글 표시
+const detailPriorityLabels = {
+  high: "높음",
+  medium: "보통",
+  low: "낮음",
+};
+
+const detailStatusLabels = {
+  todo: "할 일",
+  inProgress: "진행 중",
+  done: "완료",
+};
+
+//상세 정보 표시 함수
+function renderTodoDetail(todo) {
+  if (!detailModal || !todo) return;
+
+  detailModal.querySelector("#detail-title").textContent =
+    todo.title || "제목 없음";
+
+  detailModal.querySelector("#detail-description").textContent =
+    todo.description || "등록된 상세 내용이 없습니다.";
+
+  detailModal.querySelector("#detail-category").textContent =
+    todo.category || "미지정";
+
+  detailModal.querySelector("#detail-priority").textContent =
+    detailPriorityLabels[todo.priority] || "미지정";
+
+  detailModal.querySelector("#detail-date").textContent =
+    todo.dueDate || "날짜 미정";
+
+  // 할 일 시간 표시
+  detailModal.querySelector("#detail-time").textContent = todo.time
+    ? formatTime(todo.time)
+    : "시간 미설정";
+
+  detailModal.querySelector("#detail-status").textContent =
+    detailStatusLabels[todo.status] || "할 일";
+
+  // 모달 열기
+  detailModal.hidden = false;
+  detailModal.classList.add("active");
+  detailModal.setAttribute("aria-hidden", "false");
+}
+
+//상세 보기 모달 닫기
+function closeTodoDetail() {
+  if (!detailModal) return;
+
+  detailModal.classList.remove("active");
+  detailModal.hidden = true;
+  detailModal.setAttribute("aria-hidden", "true");
+}
+
+//오늘의 할 일 클릭 시 상세 보기
+todoList?.addEventListener("click", (event) => {
+  // 체크박스, 버튼 등 클릭은 제외
+  if (event.target.closest("button, input, a, label")) return;
+
+  const item = event.target.closest("li[data-todo-id]");
+  if (!item) return;
+
+  const todo = loadTodos().find((todo) => todo.id === item.dataset.todoId);
+
+  if (todo) renderTodoDetail(todo);
+});
+
+//닫기 버튼
+detailCloseBtn?.addEventListener("click", closeTodoDetail);
+detailConfirmBtn?.addEventListener("click", closeTodoDetail);
+
+//모달 바깥 클릭 시 닫기
+detailModal?.addEventListener("click", (event) => {
+  if (event.target === detailModal) {
+    closeTodoDetail();
+  }
+});
+
+//ESC 키로 닫기
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && detailModal?.classList.contains("active")) {
+    closeTodoDetail();
+  }
+});
 
 function renderCategoryOptions() {
   if (!todoCategory) return;

@@ -652,10 +652,16 @@ main {
   gap: inherit;
 }
 
-.day-info { min-width: 0; }
+.day-info {
+  min-width: 0;
+}
 
-.done .day-info { color: #888; }
-.done .day-name { text-decoration: line-through; }
+.done .day-info {
+  color: #888;
+}
+.done .day-name {
+  text-decoration: line-through;
+}
 
 .day-category {
   display: flex;
@@ -673,7 +679,8 @@ main {
   background: var(--dot-color);
 }
 
-.day-priority, .day-time {
+.day-priority,
+.day-time {
   font-size: 12px;
   white-space: nowrap;
 }
@@ -684,8 +691,12 @@ main {
   background: #fff0c7;
 }
 
-.day-priority[data-priority="high"] { background: #f8e1de; }
-.day-priority[data-priority="medium"] { background: var(--main); }
+.day-priority[data-priority="high"] {
+  background: #f8e1de;
+}
+.day-priority[data-priority="medium"] {
+  background: var(--main);
+}
 .day-more {
   padding: 0;
   border: none;
@@ -693,7 +704,10 @@ main {
   cursor: pointer;
 }
 
-.day-more img { display: block; width: 18px; }
+.day-more img {
+  display: block;
+  width: 18px;
+}
 .day-description {
   grid-column: 2 / -1;
   white-space: pre-wrap;
@@ -707,8 +721,11 @@ main {
 }
 
 @media (max-width: 980px) {
-  .calendar-day-card { flex-direction: column; }
-  .calendar-day-card > .calendar, .todo-container {
+  .calendar-day-card {
+    flex-direction: column;
+  }
+  .calendar-day-card > .calendar,
+  .todo-container {
     width: 100%;
     flex: none;
   }
@@ -748,6 +765,9 @@ main {
     padding: 16px 20px 20px 20px;
   }
 
+  .calender-title {
+    margin-bottom: 0;
+  }
   /* 캘린더 페이지 전체 간격 */
   .calendar-page {
     gap: 16px;
@@ -878,6 +898,239 @@ main {
     font-weight: 500;
   }
 
-  .today-todo-list { padding: 16px 12px; }
-  .day-todo { gap: 5px; }
+  .today-todo-list {
+    padding: 16px 12px;
+  }
+  .day-todo {
+    gap: 5px;
+  }
+}
+
+/* == 할 일 상세 보기 모달 == */
+/* 할 일 목록 클릭 가능 표시 */
+.calendar-page .today-todo-list > li[data-todo-id] {
+  cursor: pointer;
+}
+
+/* 모달 전체 배경 */
+.todo-detail-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 9999;
+  padding: 16px;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* 모달 열기 */
+.todo-detail-modal.active:not([hidden]) {
+  display: flex;
+}
+
+/* 모달 닫기 */
+.todo-detail-modal[hidden] {
+  display: none;
+}
+
+/* 모달 박스 */
+.todo-detail-modal .todo-detail-box {
+  box-sizing: border-box;
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 18px 28px;
+  border-radius: 16px;
+  background-color: var(--card, #ffffff);
+  color: var(--logo-text, #111111);
+  overflow-y: auto;
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/* 모달 헤더 */
+.todo-detail-modal .todo-detail-header {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 56px;
+}
+
+/* 아이콘과 제목 */
+.todo-detail-modal .todo-detail-title-group {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* 모달 아이콘 */
+.todo-detail-modal .todo-detail-title-group > svg {
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+/* 제목과 설명 */
+.todo-detail-modal .todo-detail-title-text {
+  padding: 4.5px 10px;
+}
+
+/* 모달 제목 */
+.todo-detail-modal .todo-detail-title-text h3 {
+  margin: 0;
+  padding-bottom: 1px;
+  color: var(--logo-text, #111111);
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* 모달 설명 */
+.todo-detail-modal .todo-detail-title-text p {
+  margin: 0;
+  color: var(--sub-text, #555555);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 상단 X 닫기 버튼 */
+.todo-detail-modal .todo-detail-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* 상세 정보 전체 */
+.todo-detail-modal .todo-detail-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--divider, #d9d9d9);
+}
+
+/* 개별 정보 항목 */
+.todo-detail-modal .todo-detail-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* 정보 항목 제목 */
+.todo-detail-modal .todo-detail-field h4 {
+  margin: 0;
+  padding-bottom: 4px;
+  color: var(--logo-text, #111111);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* 정보 표시 영역 */
+.todo-detail-modal .todo-detail-field p {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 42px;
+  margin: 0;
+  padding: 10px;
+  border: 1px solid var(--divider, #d9d9d9);
+  border-radius: 16px;
+  background-color: var(--card, #ffffff);
+  color: var(--main-text, #333333);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* 상세 내용 */
+.todo-detail-modal #detail-description {
+  display: block;
+  height: 76px;
+  min-height: 76px;
+  padding: 10px;
+  overflow-y: auto;
+}
+
+/* 카테고리 / 우선순위 / 날짜 / 시간 */
+.todo-detail-modal .todo-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+/* 하단 버튼 영역 */
+.todo-detail-modal .todo-detail-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--divider, #d9d9d9);
+}
+
+/* 하단 닫기 버튼 */
+.todo-detail-modal .todo-detail-confirm {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 150px;
+  height: 44px;
+  border: none;
+  border-radius: 16px;
+  background-color: var(--button, #e8e9d7);
+  color: var(--lettering-btn, #5c7844);
+  font-family: "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 닫기 버튼 호버 */
+.todo-detail-modal .todo-detail-confirm:hover {
+  background-color: var(--main, #dae5c7);
+}
+
+/* 모바일 반응형 */
+@media (max-width: 600px) {
+  .todo-detail-modal .todo-detail-box {
+    width: 100%;
+    max-height: calc(100dvh - 32px);
+    padding: 18px 20px;
+  }
+
+  .todo-detail-modal .todo-detail-title-text h3 {
+    font-size: 18px;
+  }
+
+  .todo-detail-modal .todo-detail-content {
+    gap: 8px;
+    margin-top: 12px;
+    padding: 12px 0;
+  }
+}
+
+/* 체크박스 전용 라벨 */
+.calendar-page .day-checkbox-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+/* 할 일 상세 보기 클릭 영역 */
+.calendar-page .day-info {
+  cursor: pointer;
 }
