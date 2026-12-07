@@ -551,10 +551,17 @@ function render() {
         ? "오늘의 할 일"
         : prettyDate(selectedDate) + " 할 일";
 
+    const dayTodos = getDateTodos(state.todos, selectedDate);
     todoList.replaceChildren();
-    getDateTodos(state.todos, selectedDate).forEach((todo) => {
-      addTodoRow(todo, categories);
-    });
+
+    if (dayTodos.length === 0) {
+      const message = element("li", "할 일을 추가하세요!", "today-todo-empty");
+      todoList.append(message);
+    } else {
+      dayTodos.forEach((todo) => {
+        addTodoRow(todo, categories);
+      });
+    }
   }
 
   renderBoard(state.todos, refresh);

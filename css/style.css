@@ -549,18 +549,18 @@ body {
 
 /* 정렬 카테고리 버튼 영역 */
 /* 정렬 카테고리 */
-.todo-sort-container{
+.todo-sort-container {
   position: relative;
   display: flex;
   align-items: center;
   width: 140px;
   height: 40px;
   border: 1px solid var(--divider);
-  border-radius: 10px
+  border-radius: 10px;
 }
 
 /* 정렬 카테고리 버튼 */
-.todo-sort-button{
+.todo-sort-button {
   box-sizing: border-box;
   display: flex;
   align-items: center;
@@ -577,7 +577,7 @@ body {
   cursor: pointer;
 }
 
-.todo-sort-button span{
+.todo-sort-button span {
   flex: 1;
   margin: 0;
   padding: 0;
@@ -598,7 +598,7 @@ body {
 
 /* 정렬 목록 영역 */
 /* 정렬 목록 컨테이너 */
-.todo-sort-list{
+.todo-sort-list {
   box-sizing: border-box;
   position: absolute;
   background-color: var(--card);
@@ -609,7 +609,7 @@ body {
   border-radius: 10px;
 }
 
-.todo-sort-button:focus-visible{
+.todo-sort-button:focus-visible {
   border-radius: 9px;
 }
 
@@ -644,86 +644,86 @@ body {
 
 /* 정렬 카테고리 반응형 */
 /* 소형 pc */
-@media (max-width: 1024px){
-  .todo-sort-container{
+@media (max-width: 1024px) {
+  .todo-sort-container {
     width: 120px;
     height: 35px;
   }
 
-.todo-sort-button svg {
-  width: 17px;
-  height: 17px;
+  .todo-sort-button svg {
+    width: 17px;
+    height: 17px;
+  }
+
+  /* 목록 버튼 */
+  .todo-sort-list button {
+    font-size: 14px;
+  }
+
+  .todo-sort-button span {
+    font-size: 14px;
+  }
 }
 
-/* 목록 버튼 */
-.todo-sort-list button{
-  font-size: 14px;
-}
+@media (min-width: 601px) {
+  .todo-sort-container {
+    width: 110px;
+    height: 35px;
+  }
 
-.todo-sort-button span{
-  font-size: 14px;
-}
-}
+  .todo-sort-button svg {
+    width: 17px;
+    height: 17px;
+  }
 
-@media (min-width: 601px){
-.todo-sort-container{
-  width: 110px;
-  height: 35px;
-}
+  /* 목록 버튼 */
+  .todo-sort-list button {
+    font-size: 14px;
+  }
 
-.todo-sort-button svg {
-  width: 17px;
-  height: 17px;
-}
-
-/* 목록 버튼 */
-.todo-sort-list button{
-  font-size: 14px;
-}
-
-.todo-sort-button span{
-  font-size: 14px;
-}
+  .todo-sort-button span {
+    font-size: 14px;
+  }
 }
 
 /* 모바일 */
-@media (max-width: 350px){
-/* 정렬 목록 컨테이너 */
-.todo-sort-container{
-  width: 65px;
-  height: 30px;
-  border-radius: 6px;
-}
+@media (max-width: 350px) {
+  /* 정렬 목록 컨테이너 */
+  .todo-sort-container {
+    width: 65px;
+    height: 30px;
+    border-radius: 6px;
+  }
 
-.todo-sort-button{
-  padding: 0 10px;
-}
+  .todo-sort-button {
+    padding: 0 10px;
+  }
 
-.todo-sort-button span{
-  display: none;
-}
+  .todo-sort-button span {
+    display: none;
+  }
 
-.todo-sort-button svg {
-  width: 15px;
-  height: 15px;
-}
+  .todo-sort-button svg {
+    width: 15px;
+    height: 15px;
+  }
 
-.todo-sort-list{
-  border-radius: 5px;
-}
+  .todo-sort-list {
+    border-radius: 5px;
+  }
 
-/* 목록 버튼 */
-.todo-sort-list button{
-  height: 35px;
-  font-size: 10px;
-  border-radius: 5px;
-  padding: 0;
-  padding-left: 4px;
-}
+  /* 목록 버튼 */
+  .todo-sort-list button {
+    height: 35px;
+    font-size: 10px;
+    border-radius: 5px;
+    padding: 0;
+    padding-left: 4px;
+  }
 
-.todo-sort-button span{
-  font-size: 30px;
-}
+  .todo-sort-button span {
+    font-size: 30px;
+  }
 }
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
@@ -2378,6 +2378,7 @@ label[for="todo-profile"] strong {
 }
 
 .today-todo-list .todo-info {
+  flex: 1;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -2568,4 +2569,28 @@ label[for="todo-profile"] strong {
 .board-todo-move {
   color: var(--todo-btn);
   text-decoration: underline;
+}
+
+.board-todo-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.board-todo-heading .todo-check-label {
+  min-width: 0;
+}
+
+.board-todo-more {
+  display: block;
+  flex-shrink: 0;
+}
+
+.today-todo-list .today-todo-empty {
+  padding: 16px 0;
+  color: var(--sub-text);
+  text-align: center;
+  font-weight: 700;
+  font-size: 22px;
 }
