@@ -849,24 +849,4 @@ main {
   .today-todo-list {
     padding: 16px 20px;
   }
-
-  /* 하단 '+ 할 일 추가하기' 가로형 버튼 */
-  .todo-board-plus-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 1px 0;
-    width: 100%;
-    height: 44px;
-    margin-top: 10px;
-    border: none;
-    border-radius: 16px;
-    background-color: var(--sub-main);
-    color: #5c7844;
-    font-family: "Noto Sans KR", sans-serif;
-    font-size: 16px;
-    font-weight: 500;
-    cursor: pointer;
-  }
 }

@@ -54,6 +54,7 @@ main {
 
 /* PC에서는 모바일 요소 숨기기 */
 .mobile-header,
+.mobile-board-menu,
 .sidebar-overlay,
 .sidebar-close-btn {
   display: none;
@@ -68,12 +69,301 @@ main {
   body {
     display: flex;
     flex-direction: column;
+    overflow-x: hidden;
+    overflow-y: auto;
+    background-image: url("../images/나뭇잎\ 이미지.svg");
+    background-repeat: no-repeat;
+    background-position: left 12px bottom 20px;
+    background-size: 140px 140px;
+    background-attachment: fixed;
   }
 
+  /* 모바일 하단 버튼 뒤 그라데이션 */
+  body:has(.mobile-add-button)::after {
+    content: "";
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 125px;
+
+    background: linear-gradient(
+      to top,
+      var(--background) 15%,
+      rgba(250, 247, 240, 0.85) 40%,
+      rgba(250, 247, 240, 0) 90%
+    );
+    pointer-events: none;
+    z-index: 50;
+  }
   /* 모바일에서 PC 사이드바와 헤더 숨기기 */
   .sidebar,
   .main-header {
     display: none;
+  }
+
+  /* 모바일 사이드바 */
+  .sidebar {
+    display: flex;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: min(300px, 85vw);
+    height: 100dvh;
+    min-height: 0;
+    padding-bottom: 0;
+    overflow-y: auto;
+    background-color: var(--background);
+    border-right: none;
+    z-index: 1002;
+
+    /* 기본 상태는 화면 왼쪽에 숨김 */
+    transform: translateX(-100%);
+    visibility: hidden;
+    transition:
+      transform 0.3s ease,
+      visibility 0.3s;
+  }
+
+  /* 사이드바 열림 */
+  .sidebar.is-open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* 사이드바 로고 영역 */
+  .sidebar-header {
+    height: 120px;
+    padding: 20px;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  /* 모바일에서는 로고 아래 설명 숨김 */
+  .sidebar .logo-subtitle {
+    display: none;
+  }
+
+  /* 로고 크기 조정 */
+  .sidebar .logo-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .sidebar .header-title {
+    font-size: 18px;
+  }
+
+  /* 닫기 버튼 */
+  .sidebar-close-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    color: var(--todo-btn);
+    font-size: 24px;
+    cursor: pointer;
+  }
+
+  /* 모바일 메뉴 목록 */
+  .sidebar-nav {
+    padding: 20px;
+    border-bottom: none;
+  }
+
+  .nav-list {
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .nav-list li {
+    width: 100%;
+    height: 48px;
+  }
+
+  .nav-item {
+    padding: 0 20px;
+    font-size: 16px;
+    border-radius: 24px;
+  }
+
+  /* 할 일 보드 메뉴 표시 */
+  .mobile-board-menu {
+    display: block;
+  }
+
+  /* 설정을 서비스 정보보다 먼저 배치 */
+  .nav-list li:nth-child(4) {
+    order: 5;
+  }
+
+  .nav-list li:nth-child(5) {
+    order: 4;
+  }
+
+  /* 설정 및 기타 구분선과 제목 */
+  .nav-list li:nth-child(5) {
+    position: relative;
+    height: 110px;
+    padding-top: 62px;
+  }
+
+  .nav-list li:nth-child(5)::before {
+    content: "설정 및 기타";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 38px 20px 0;
+    border-top: 1px solid var(--divider);
+    font-size: 14px;
+    color: var(--sub-text);
+  }
+
+  /* 모바일에서는 기존 카테고리 목록 숨김 */
+  .sidebar .category-section {
+    display: none;
+  }
+
+  /* 피그마의 하단 나뭇잎 */
+  .sidebar .nav-img {
+    width: 145px;
+    height: 145px;
+    bottom: 16px;
+    left: 10px;
+  }
+
+  /* 화면 뒤쪽 어두운 배경 */
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 0.3s ease,
+      visibility 0.3s;
+  }
+
+  .sidebar-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* 메뉴가 열렸을 때 배경 스크롤 방지 */
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  /*== 모바일 할 일 보드 전용 화면 ==*/
+  /* 할 일 보드 화면에서 메인 헤더 숨김 */
+  .home-page.board-view .main-header {
+    display: none;
+  }
+
+  /* 배너, 오늘의 할 일, 진행률 숨김 */
+  .board-view .today-todo {
+    display: none;
+  }
+
+  /* 기존 할 일 보드 표시 */
+  .board-view .todo-board {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    gap: 24px;
+  }
+
+  /* 보드 제목 영역 복원 */
+  .board-view .todo-board-top {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    max-height: none;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* 보드 제목과 설명 표시 */
+  .board-view .todo-board-header-start {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* 모바일 제목 크기 */
+  .board-view .todo-board-header-start h2 {
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  /* PC 설명 숨김 */
+  .board-view .todo-board-header-start .todo-board-description {
+    display: none;
+  }
+
+  /* 모바일 설명 표시 */
+  .board-view .todo-board-header-start .todo-board-description-mob {
+    display: block;
+    font-size: 14px;
+    color: var(--sub-text);
+  }
+
+  /* 해야 할 일 / 진행 중 / 완료함 세로 배치 */
+  .board-view .todo-board-columns {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    width: 100%;
+    gap: 48px;
+  }
+
+  /* 각각의 보드 카드 */
+  .board-view .todo-board-column {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    flex: none;
+    overflow: hidden;
+    border-radius: 16px;
+    box-shadow: 0 2px 6px #00000026;
+  }
+
+  /* 보드 카드 제목 배경 */
+  .board-view .todo-board-column-header {
+    height: 46px;
+    padding: 0 12px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  /* 보드 카드 제목 */
+  .board-view .todo-board-column h3 {
+    font-size: 16px;
+  }
+
+  /* 할 일 목록 높이 자동 조절 */
+  .board-view .todo-board-column ul {
+    height: auto;
+    min-height: 70px;
+    padding: 12px;
   }
 
   /* 메인 페이지에서만 헤더 다시 표시 */
@@ -215,7 +505,7 @@ main {
     margin: 0;
     padding: 0;
     white-space: normal;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
   }
 
@@ -227,5 +517,69 @@ main {
     white-space: normal;
     font-size: 14px;
     font-weight: 500;
+  }
+
+  /* 모바일 공통 할 일 추가하기 버튼 */
+
+  /* 모바일 공통 하단 고정 버튼 */
+  .mobile-add-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    right: 20px;
+
+    width: auto;
+    height: 44px;
+    margin: 0;
+    padding: 1px 0;
+    transform: none;
+
+    border: none;
+    border-radius: 16px;
+    background-color: var(--sub-main);
+    color: #5c7844;
+
+    font-family: "Noto Sans KR", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 100;
+  }
+
+  /* 고정 버튼에 마지막 콘텐츠가 가리지 않도록 */
+  .home-page main,
+  .calendar-page,
+  .board-page {
+    padding-bottom: 88px;
+  }
+
+  /* 오늘의 할 일 카드 높이 자동 조절 */
+  .home-page .today-todo-header {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    padding-bottom: 16px;
+  }
+
+  /* 오늘의 할 일 목록 */
+  .home-page .today-todo-list {
+    flex: 0 0 auto;
+    min-height: 0;
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  /* 할 일 한 개 높이 */
+  .home-page .today-todo-list > li {
+    min-height: 44px;
+    flex-shrink: 0;
   }
 }

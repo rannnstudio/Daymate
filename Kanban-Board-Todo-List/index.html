@@ -9,6 +9,7 @@
     <link rel="stylesheet" href="./css/common.css" />
     <script src="./js/category.js" defer></script>
     <script src="./js/script.js" defer></script>
+    <script src="./js/mobile-menu.js" defer></script>
   </head>
   <body class="home-page">
     <!-- 모바일 전용 헤더 -->
@@ -106,7 +107,7 @@
 
     <!-- 사이드바 영역 -->
     <!-- 헤더 로고 및 검색 -->
-    <aside class="sidebar">
+    <aside class="sidebar" id="sidebar">
       <header class="sidebar-header">
         <!-- 로고: 220 x 120 -->
         <a href="./index.html" class="home-logo">
@@ -146,6 +147,13 @@
             <p class="logo-subtitle">나만의 할 일 플래너</p>
           </div>
         </a>
+        <button
+          type="button"
+          class="sidebar-close-btn"
+          aria-label="메뉴 닫기"
+        >
+        <img src="./icons/close_icon.svg" alt="닫기버튼">
+      </button>
       </header>
 
       <nav class="sidebar-nav">
@@ -166,6 +174,12 @@
                 />
               </svg>
               오늘 할 일
+            </a>
+          </li>
+          <li class="mobile-board-menu">
+            <a href="./index.html#todo-board" class="nav-item">
+              <img src="./icons/panel_icon.svg" alt="할일보드 아이콘" class="nav-icon">
+              할 일 보드
             </a>
           </li>
           <li>
@@ -271,6 +285,8 @@
         </defs>
       </svg>
     </aside>
+    <!-- 모바일 사이드바 바깥 어두운 배경 -->
+    <div class="sidebar-overlay"></div>
 
     <!-- 헤더 영역 -->
     <main class="main-all">
@@ -469,7 +485,7 @@
         <!-- 할일 보드 영역 -->
         <article>
           <!-- 할일 보드 전체: 1173 × 448px -->
-          <section class="todo-board">
+          <section class="todo-board" id="todo-board">
             <!-- 할 일 보드 제목: 1173 × 64px -->
             <div class="todo-board-top">
               <div class="todo-board-header">
@@ -504,7 +520,7 @@
 
               <div class="todo-list-button-moum">
                 <div>
-                  <button class="todo-board-top-plus-button">
+                  <button class="todo-board-top-plus-button mobile-add-button">
                     <svg
                       width="25"
                       height="25"
