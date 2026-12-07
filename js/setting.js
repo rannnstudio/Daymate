@@ -1,3 +1,10 @@
+import { createId } from "./id.js";
+import {
+  ALARM_STORAGE_KEY, DEFAULT_ALARM_TIME, TIME_PATTERN, CATEGORY_CHANGE_EVENT, CATEGORY_COLORS,
+} from "./constants.js";
+import { readCategories, updateCategories } from "./category.js";
+import { formatTime } from "./date.js";
+
 document.addEventListener("DOMContentLoaded", () => {
   /* == DOM 요소 선택 == */
 
@@ -8,7 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const alarmCancelBtn = document.querySelector("#alarm-cancel-btn");
   const alarmTimeValue = document.querySelector(".alarm-time-value");
 
-  // 필요한 요소가 없으면 실행하지 않음
+  // 필수 요소 누락 시 종료
   if (
     !alarmTimeBtn ||
     !alarmPopup ||
@@ -20,54 +27,36 @@ document.addEventListener("DOMContentLoaded", () => {
     return;
   }
 
-  /* == 기본 설정 == */
-
-  const STORAGE_KEY = "daymate-alarm-time";
-  const DEFAULT_TIME = "08:00";
-
-  // HTML을 수정하지 않고 입력창 접근성 이름 지정
+  // 입력창 접근성 이름 지정
   alarmInput.setAttribute("aria-label", "알림 받을 시간");
 
-  // 올바른 시간 형식인지 확인
+  // 시간 형식 검증
   function isValidTime(time) {
     if (typeof time !== "string") return false;
 
-    const match = /^([01]\d|2[0-3]):([0-5]\d)$/.exec(time);
-
-    return match !== null;
+    return TIME_PATTERN.test(time);
   }
 
   /* == 저장된 시간 불러오기 == */
 
   function loadAlarmTime() {
     try {
-      const savedTime = localStorage.getItem(STORAGE_KEY);
+      const savedTime = localStorage.getItem(ALARM_STORAGE_KEY);
 
-      return isValidTime(savedTime) ? savedTime : DEFAULT_TIME;
+      return isValidTime(savedTime) ? savedTime : DEFAULT_ALARM_TIME;
     } catch (error) {
       console.warn("알림 시간 불러오기 실패:", error);
-      return DEFAULT_TIME;
+      return DEFAULT_ALARM_TIME;
     }
   }
 
   // 현재 확정된 시간
   let currentTime = loadAlarmTime();
 
-  /* == 시간 표시 형식 변경 == */
-
-  function formatAlarmTime(time) {
-    const [hour, minute] = time.split(":").map(Number);
-
-    const period = hour < 12 ? "오전" : "오후";
-    const displayHour = hour % 12 || 12;
-
-    return `${period} ${String(displayHour).padStart(2, "0")}:${String(minute).padStart(2, "0")}`;
-  }
-
   /* == 화면에 시간 반영 == */
 
   function renderAlarmTime() {
-    alarmTimeValue.textContent = formatAlarmTime(currentTime);
+    alarmTimeValue.textContent = formatTime(currentTime);
     alarmInput.value = currentTime;
   }
 
@@ -87,7 +76,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* == 알림 시간 버튼 이벤트 == */
 
   alarmTimeBtn.addEventListener("click", (event) => {
-    // 버튼 안의 span(오전 08:00)이나 svg(화살표)를 눌러도 버튼 자체를 찾음
+    // 버튼 내부 요소 클릭 시 상위 버튼 탐색
     const button = event.target.closest("#alarm-time-btn");
     if (!button) return;
     const isOpen = !alarmPopup.hidden;
@@ -109,7 +98,7 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       alarmInput.showPicker();
     } catch (error) {
-      // 이미 팝업이 열려 있을 때 발생하는 오류를 무시
+      // 팝업 중복 열기 오류 무시
     }
   }
 
@@ -129,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
   alarmSaveBtn.addEventListener("click", () => {
     const selectedTime = alarmInput.value;
 
-    // 유효하지 않은 시간은 저장하지 않음
+    // 잘못된 시간 저장 방지
     if (!isValidTime(selectedTime)) {
       alarmInput.focus();
       return;
@@ -143,7 +132,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // 브라우저에 저장
     try {
-      localStorage.setItem(STORAGE_KEY, currentTime);
+      localStorage.setItem(ALARM_STORAGE_KEY, currentTime);
     } catch (error) {
       console.warn("알림 시간 저장 실패:", error);
     }
@@ -201,7 +190,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const categoryModal = document.querySelector("#category-modal");
   const closeCategoryModalBtn = document.querySelector("#todo-category-close");
 
-  // 필요한 요소가 존재하는지 확인
+  // 필수 요소 확인
   if (!openCategoryModalBtn || !categoryModal || !closeCategoryModalBtn) {
     console.error("카테고리 모달 요소를 찾을 수 없습니다.");
     return;
@@ -225,26 +214,26 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /*  이벤트 등록 */
 
-  // 오른쪽 > 버튼을 클릭했을 때만 열기
+  // 화살표 버튼 클릭 시 열기
   openCategoryModalBtn.addEventListener("click", (event) => {
     event.stopPropagation();
 
     openCategoryModal();
   });
 
-  // X 버튼을 클릭하면 닫기
+  // X 버튼 클릭 시 닫기
   closeCategoryModalBtn.addEventListener("click", () => {
     closeCategoryModal();
   });
 
-  // 모달 바깥 배경을 클릭하면 닫기
+  // 배경 클릭 시 닫기
   categoryModal.addEventListener("click", (event) => {
     if (event.target === categoryModal) {
       closeCategoryModal();
     }
   });
 
-  // ESC 키를 누르면 닫기
+  // Escape 키로 닫기
   document.addEventListener("keydown", (event) => {
     if (
       event.key === "Escape" &&
@@ -257,22 +246,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* 기존 카테고리 관리 기능 */
 
-  const { readCategories, updateCategories, changeEvent, colors } =
-    window.DaymateCategories;
-
   const myCategoryList = categoryModal.querySelector(".my-category-list");
   const categoryForm = categoryModal.querySelector("#category-add-form");
   const categoryInput = categoryForm.querySelector("#category-name");
   const addPalette = categoryForm.querySelector(".color-palette-list");
   const addButton = categoryForm.querySelector("#addCategoryBtn");
 
-  // 기존 HTML에서 수정·삭제 버튼의 SVG를 가져옵니다.
+  // 기존 수정 및 삭제 버튼의 SVG 재사용
   const editIcon =
     myCategoryList.querySelector(".edit-btn")?.innerHTML || "수정";
   const deleteIcon =
     myCategoryList.querySelector(".delete-btn")?.innerHTML || "삭제";
 
-  let selectedColor = "pink";
+  let selectedColor = CATEGORY_COLORS[0];
   let editingRow = null;
 
   function connectPalette(palette, initialColor, onSelect) {
@@ -288,7 +274,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     buttons.forEach((button) => {
-      const color = colors.find((name) => button.classList.contains(name));
+      const color = CATEGORY_COLORS.find((name) => button.classList.contains(name));
       button.addEventListener("click", () => selectColor(color));
     });
 
@@ -302,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function renderCategories() {
     const categories = readCategories();
 
-    // 다른 탭에서 편집 중인 항목이 삭제됐다면 수정 화면도 닫습니다.
+    // 다른 탭에서 항목 삭제 시 편집 종료
     if (
       editingRow &&
       !categories.some(({ id }) => id === editingRow.dataset.id)
@@ -327,7 +313,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
       `;
 
-      // 사용자가 입력한 이름은 HTML에 끼워 넣지 않고 텍스트로 표시합니다.
+      // 사용자 입력값의 일반 텍스트 처리
       row.querySelector(".category-name").textContent = name;
       row.querySelector(".category-dot").classList.add(color);
       return row;
@@ -338,7 +324,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // 이미 편집 중인 행을 떼지 않아 다른 탭에서 저장해도 입력과 포커스가 유지됩니다.
+    // 목록 갱신 시 편집 중인 행과 포커스 유지
     const editIndex = items.indexOf(editingRow);
     for (const row of [...myCategoryList.children]) {
       if (row !== editingRow) row.remove();
@@ -361,10 +347,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     const color = selectedColor;
-    // 이름이 같아도 각 항목을 구분할 수 있도록 고유 ID를 만듭니다.
-    const id = Array.from(crypto.getRandomValues(new Uint32Array(4)), (part) =>
-      part.toString(16).padStart(8, "0"),
-    ).join("");
+    // 같은 이름의 카테고리 구분용 ID 생성
+    const id = createId();
 
     addButton.disabled = true;
     const saved = await updateCategories((categories) => [
@@ -398,7 +382,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const input = editingRow.querySelector(".edit-category-input");
     input.defaultValue = category.name;
 
-    // 추가 화면의 팔레트를 복제해 편집 화면에서도 같은 버튼을 사용합니다.
+    // 편집용 색상 팔레트 복제
     const palette = addPalette.cloneNode(true);
     palette.classList.add("edit-color-palette");
     palette.setAttribute("aria-label", "카테고리 수정 색상");
@@ -433,7 +417,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const { color, originalColor } = row.querySelector(".category-dot").dataset;
     const nameChanged = name !== input.defaultValue;
 
-    // 변경한 항목만 반영해 다른 탭에서 먼저 저장한 이름이나 색상을 보존합니다.
+    // 변경한 필드만 저장해 다른 탭의 수정값 보존
     const saved = await updateCategories((categories) =>
       categories.map((category) => {
         if (category.id !== id) return category;
@@ -538,7 +522,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  window.addEventListener(changeEvent, renderCategories);
+  window.addEventListener(CATEGORY_CHANGE_EVENT, renderCategories);
   renderCategories();
 });
 {

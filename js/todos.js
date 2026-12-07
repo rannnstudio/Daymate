@@ -1,0 +1,104 @@
+import { createId } from "./id.js";
+import { TODO_STATUS, DEFAULT_PRIORITY, TODO_STORAGE_KEY, LEGACY_TODO_STORAGE_KEY } from "./constants.js";
+import { localDate } from "./date.js";
+
+// 날짜 미지정 시 현지 작성일 적용
+// 작성일 누락 시 빈 날짜 유지
+function withDefaults(todo) {
+  const createdAt = new Date(todo.createdAt);
+  const createdDate = todo.createdAt && !Number.isNaN(createdAt.getTime())
+    ? localDate(createdAt)
+    : "";
+  return {
+    ...todo,
+    dueDate: todo.dueDate || createdDate,
+    priority: todo.priority || DEFAULT_PRIORITY,
+  };
+}
+
+function readList(key) {
+  const value = JSON.parse(localStorage.getItem(key) ?? "[]");
+  if (!Array.isArray(value)) throw new Error("저장된 할 일 목록을 확인해주세요.");
+  return value;
+}
+
+// 저장소별 독립 조회 및 오류 처리
+function readForDisplay(key) {
+  try {
+    return readList(key)
+      .map((todo, index) => ({ todo, index }))
+      .filter(({ todo }) => typeof todo?.title === "string")
+      .map(({ todo, index }) => ({
+        ...withDefaults(todo),
+        storageKey: key,
+        storageIndex: index,
+      }));
+  } catch (error) {
+    console.error("할 일을 불러오지 못했습니다.", error);
+    return [];
+  }
+}
+
+// 기존 데이터 원본 유지 및 통합 조회
+export function loadTodos() {
+  const current = readForDisplay(TODO_STORAGE_KEY);
+  const legacy = readForDisplay(LEGACY_TODO_STORAGE_KEY);
+  const ids = new Set(current.map((todo) => todo.id).filter(Boolean));
+  return [...legacy.filter((todo) => !ids.has(todo.id)), ...current];
+}
+
+// 추가 및 완료 처리 직전 최신 목록 조회
+async function updateTodos(key, update) {
+  function save() {
+    const todos = readList(key);
+    const result = update(todos);
+    localStorage.setItem(key, JSON.stringify(todos));
+    return result;
+  }
+
+  if (navigator.locks) return navigator.locks.request(key, save);
+  return save();
+}
+
+export function addTodo(todo) {
+  return updateTodos(TODO_STORAGE_KEY, (todos) => todos.push(todo));
+}
+
+export async function setTodoCompleted(todo, checked) {
+  const saved = await updateTodos(todo.storageKey, (todos) => {
+    // 기존 항목의 첫 수정 시 누락된 ID 부여
+    const item = todo.id
+      ? todos.find((entry) => entry?.id === todo.id)
+      : todos[todo.storageIndex];
+    if (!item || (!todo.id && (item.id || item.title !== todo.title))) {
+      throw new Error("할 일 목록이 변경되었습니다. 새로고침 후 다시 시도해주세요.");
+    }
+
+    const now = new Date().toISOString();
+    if (!item.id) item.id = createId();
+    item.status = checked ? TODO_STATUS.DONE : TODO_STATUS.TODO;
+    item.completedAt = checked ? now : null;
+    item.updatedAt = now;
+    return item;
+  });
+
+  Object.assign(todo, withDefaults(saved));
+}
+
+export function getDateTodos(todos, date) {
+  return todos.filter((todo) => todo.dueDate === date);
+}
+
+export function onTodosChange(refresh) {
+  window.addEventListener("storage", (event) => {
+    if ([TODO_STORAGE_KEY, LEGACY_TODO_STORAGE_KEY, null].includes(event.key)) {
+      refresh();
+    }
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (event.persisted) refresh();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refresh();
+  });
+}

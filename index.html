@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/style.css" />
     <link rel="stylesheet" href="./css/common.css" />
-    <script src="./js/category.js" defer></script>
-    <script src="./js/script.js" defer></script>
-    <script src="./js/mobile-menu.js" defer></script>
+    <script type="module" src="./js/script.js"></script>
+    <script type="module" src="./js/mobile-menu.js"></script>
   </head>
   <body class="home-page">
     <!-- 모바일 전용 헤더 -->
@@ -384,14 +383,13 @@
               <!-- 적용 li 템플릿 -->
               <template id="today-todo-template">
                 <li class="todo-item">
-                  <div class="todo-left">
-                    <span class="todo-circle" aria-hidden="true"></span>
-
-                    <div class="todo-info">
+                  <label class="todo-left todo-check-label">
+                    <input type="checkbox" class="todo-circle todo-check" />
+                    <span class="todo-info">
                       <span class="todo-name"></span>
                       <span class="todo-category"></span>
-                    </div>
-                  </div>
+                    </span>
+                  </label>
 
                   <div class="todo-right">
                     <span class="todo-priority"></span>
@@ -818,10 +816,6 @@
                 >
                 <select id="todo-category" name="todo-category">
                   <option value="">카테고리 선택</option>
-                  <option value="Work">Work</option>
-                  <option value="Study">Study</option>
-                  <option value="Personal">Personal</option>
-                  <option value="Health">Health</option>
                 </select>
               </div>
               <div class="modal-content-sub">

@@ -1851,7 +1851,6 @@ label[for="todo-profile"] strong {
   flex-shrink: 0;
 }
 
-.today-todo-list .todo-left,
 .today-todo-list .todo-right,
 .today-todo-list .todo-time-menu {
   display: flex;
@@ -1859,16 +1858,16 @@ label[for="todo-profile"] strong {
 }
 
 .today-todo-list .todo-left {
-  min-width: 0;
   gap: 10px;
 }
 
 .today-todo-list .todo-circle {
-  width: 25px;
-  height: 25px;
-  flex-shrink: 0;
-  border: 1px solid var(--sub-text);
-  border-radius: 50%;
+  --check-size: 25px;
+}
+
+.today-todo-list .done .todo-name {
+  color: #888;
+  text-decoration: line-through;
 }
 
 .today-todo-list .todo-info {
