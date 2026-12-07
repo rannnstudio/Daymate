@@ -1319,7 +1319,6 @@ body {
 /**할 일 보드 끝**/
 /**모달창**/
 .modal,
-.delete-modal,
 .profile-modal,
 .add-modal {
   display: none;
@@ -1328,10 +1327,10 @@ body {
   position: fixed;
   z-index: 999;
   inset: 0;
+  background-color: rgba(0, 0, 0, 0.3);
 }
 
 .modal.active,
-.delete-modal.active,
 .profile-modal.active,
 .add-modal.active {
   display: flex;
@@ -1586,187 +1585,6 @@ label[for="todo-description"] {
   color: red;
   border-radius: 16px;
   cursor: pointer;
-}
-
-/*취소모달*/
-.modal-delete-box {
-  display: flex;
-
-  justify-content: center;
-  align-items: center;
-  width: 490px;
-  height: 315px;
-  background-color: var(--card);
-  color: var(--logo-text);
-  padding: 18px 28px;
-  box-sizing: border-box;
-  padding: 26px 20px;
-  border-radius: 10px;
-  position: relative;
-}
-.modal-delete-box-moum {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.modal-delete-box-delete {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background-color: var(--study);
-  border-radius: 50px;
-}
-.modal-delete-box-moum h3 {
-  margin: 0px;
-  padding-top: 15px;
-  padding-bottom: 7px;
-  font-size: 25px;
-}
-.modal-delete-box-moum-p1 {
-  margin: 0px;
-  padding-bottom: 13px;
-  font-size: 15px;
-}
-.modal-delete-box-moum-pe {
-  margin: 0px;
-  font-size: 15px;
-}
-.modal-delete-box-moum-p2 {
-  margin: 0px;
-  padding-bottom: 23px;
-  font-size: 15px;
-}
-.modal-delete-box-button {
-  display: flex;
-  gap: 10px;
-  padding-top: 20px;
-}
-.modal-delete-box-button-cancel {
-  width: 125px;
-  height: 44px;
-  border-radius: 16px;
-  border: none;
-  font-size: 15px;
-  cursor: pointer;
-}
-.modal-delete-box-button-delete {
-  width: 125px;
-  height: 44px;
-  border-radius: 16px;
-  border: none;
-  font-size: 15px;
-  background-color: var(--delete-btn);
-  color: var(--cancellation-btn);
-  cursor: pointer;
-}
-
-.modal-delete-box-cancel button {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: none;
-  border-radius: 50px;
-  width: 35px;
-  height: 35px;
-  cursor: pointer;
-  padding: 0px;
-  border: none;
-}
-.modal-delete-box-cancel button svg {
-  width: 35px;
-  height: 35px;
-}
-/*취소모달*/
-.modal-delete-box {
-  display: flex;
-
-  justify-content: center;
-  align-items: center;
-  width: 490px;
-  height: 315px;
-  background-color: var(--card);
-  color: var(--logo-text);
-  padding: 18px 28px;
-  box-sizing: border-box;
-  padding: 26px 20px;
-  border-radius: 10px;
-  position: relative;
-}
-.modal-delete-box-moum {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.modal-delete-box-delete {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 60px;
-  height: 60px;
-  background-color: var(--study);
-  border-radius: 50px;
-}
-.modal-delete-box-moum h3 {
-  margin: 0px;
-  padding-top: 15px;
-  padding-bottom: 7px;
-  font-size: 25px;
-}
-.modal-delete-box-moum-p1 {
-  margin: 0px;
-  padding-bottom: 13px;
-  font-size: 15px;
-}
-.modal-delete-box-moum-pe {
-  margin: 0px;
-  font-size: 15px;
-}
-.modal-delete-box-moum-p2 {
-  margin: 0px;
-  padding-bottom: 23px;
-  font-size: 15px;
-}
-.modal-delete-box-button {
-  display: flex;
-  gap: 10px;
-  padding-top: 20px;
-}
-.modal-delete-box-button-cancel {
-  width: 125px;
-  height: 44px;
-  border-radius: 16px;
-  border: none;
-  font-size: 15px;
-  cursor: pointer;
-}
-.modal-delete-box-button-delete {
-  width: 125px;
-  height: 44px;
-  border-radius: 16px;
-  border: none;
-  font-size: 15px;
-  background-color: var(--delete-btn);
-  color: var(--cancellation-btn);
-  cursor: pointer;
-}
-
-.modal-delete-box-cancel button {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  background: none;
-  border-radius: 50px;
-  width: 35px;
-  height: 35px;
-  cursor: pointer;
-  padding: 0px;
-  border: none;
-}
-.modal-delete-box-cancel button svg {
-  width: 35px;
-  height: 35px;
 }
 
 /*프로필 수정*/
