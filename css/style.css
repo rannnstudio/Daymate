@@ -422,7 +422,7 @@ body {
 }
 /* 보통 우선순위 */
 .todo-search-priority.medium {
-  background-color: #fff0c7;
+  background-color: #e9efdc;
 }
 
 /* 낮은 우선순위 */

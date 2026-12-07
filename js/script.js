@@ -666,7 +666,6 @@ if (todayDate) {
     });
   }
 }
-
 // 메인 검색 결과 드롭다운
 const searchForm = document.querySelector(".search-box");
 const searchInput = document.querySelector("#todo-search");
@@ -683,6 +682,7 @@ function closeSearchResults() {
 // 검색 결과 표시
 function renderSearchResults() {
   const keyword = searchInput.value.trim().toLowerCase();
+
   // 검색어가 없으면 드롭다운 닫기
   if (!keyword) {
     searchCount.textContent = "";
