@@ -138,3 +138,61 @@ export function onTodosChange(refresh) {
     if (document.visibilityState === "visible") refresh();
   });
 }
+
+// 정렬 카테고리
+// 정렬 버튼 선택
+const sortbtn = document.querySelector('.todo-sort-button');
+
+// 정렬 목록 선택
+const sortlist = document.querySelector('.todo-sort-list');
+
+// 정렬 목록 안의 모든 버튼 선택
+const sortitems = document.querySelectorAll('.todo-sort-list button');
+
+// 정렬 전체 컨테이너 선택
+const sortcontainer = document.querySelector('.todo-sort-container');
+
+// 정렬 요소가 존재할 때만 실행
+if (sortbtn && sortlist && sortcontainer) {
+
+  const sorttext = sortbtn.querySelector('span');
+
+  // 정렬 버튼 클릭 이벤트
+  sortbtn.addEventListener('click', () => {
+    sortlist.hidden = !sortlist.hidden;
+
+    sortbtn.setAttribute('aria-expanded', String(!sortlist.hidden));
+  });
+
+  // 정렬 목록 클릭 이벤트
+  sortitems.forEach((item) => {
+    item.addEventListener('click', () => {
+
+      // 기존 선택 상태 제거
+      sortitems.forEach((el) => {
+        el.classList.remove('active');
+      });
+
+      // 클릭한 항목 선택
+      item.classList.add('active');
+
+      // 정렬 버튼의 텍스트 변경
+      if (sorttext) {
+        sorttext.textContent = item.textContent;
+      }
+
+      // 정렬 목록 닫기
+      sortlist.hidden = true;
+      sortbtn.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  // 정렬 목록 바깥 클릭 시 닫기
+  document.addEventListener('click', (e) => {
+    if (!sortcontainer.contains(e.target)) {
+      sortlist.hidden = true;
+      sortbtn.setAttribute('aria-expanded', 'false');
+    }
+  });
+}
+
