@@ -1326,3 +1326,177 @@ main {
   width: 35px;
   height: 35px;
 }
+.profile-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.profile-modal.active {
+  display: flex;
+}
+.modal-box-profile {
+  width: 480px;
+  height: 550px;
+  background-color: var(--card);
+  color: var(--logo-text);
+  padding: 28px 28px;
+  box-sizing: border-box;
+  border-radius: 16px;
+}
+.modal-profile-header {
+  display: flex;
+}
+#todo-modal-profile-title {
+  margin: 0px;
+}
+.modal-profile-content-top {
+  margin-top: 24px;
+}
+.madal-profile-profile {
+  position: relative;
+  background-color: var(--study);
+  width: 90px;
+  height: 90px;
+  border-radius: 50px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 34px;
+}
+.modal-profile-img {
+  display: flex;
+  justify-content: center;
+}
+.modal-profile-camera {
+  width: 25px;
+  height: 25px;
+  position: absolute;
+  right: 9px;
+  bottom: 0px;
+  padding: 0px;
+  box-sizing: border-box;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 50px;
+  background-color: var(--background);
+  border: navajowhite;
+  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.2);
+}
+label[for="todo-profile"] {
+  display: flex;
+  justify-content: space-between;
+}
+label[for="todo-profile"] strong {
+  font-size: 16px;
+}
+.todo-profile-top-count {
+  font-size: 12px;
+}
+#todo-profile {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+#todo-email {
+  width: 424px;
+  height: 42px;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--divider);
+}
+.modal-email-content {
+  margin-top: 24px;
+}
+.modal-profile-buttons {
+  display: flex;
+  margin-top: 52px;
+  justify-content: center;
+  gap: 10px;
+}
+.todo-profile-nickname-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 16px;
+  width: 35px;
+  height: 20px;
+  color: #5c7844;
+  background-color: var(--button);
+  font-size: 10px;
+}
+.modal-box-profile,
+.modal-box,
+.modal-add-box {
+  max-width: calc(100% - 32px);
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+}
+.profile-modal #todo-profile,
+.profile-modal #todo-email {
+  width: 100%;
+}
+.modal-box input,
+.modal-add-box input,
+.modal-box textarea,
+.modal-add-box textarea {
+  max-width: 100%;
+}
+.modal-content-moum > div,
+.modal-date-moum > div {
+  min-width: 0;
+  flex: 1;
+}
+.modal-content-moum select,
+.modal-date-moum select {
+  max-width: 100%;
+}
+.profile-modal .modal-content {
+  display: flex;
+  flex-direction: column;
+}
+.profile-modal .modal-content strong {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 4px;
+}
+.profile-modal .modal-close {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  margin-left: auto;
+  cursor: pointer;
+}
+.profile-modal .cancel-btn,
+.profile-modal .edit-btn {
+  flex: 1;
+  max-width: 150px;
+  height: 44px;
+  border-radius: 16px;
+  cursor: pointer;
+  font-size: 15px;
+}
+.profile-modal .cancel-btn {
+  background-color: var(--card);
+  border: 1px solid var(--divider);
+  color: var(--main-text);
+}
+.profile-modal .edit-btn {
+  background-color: var(--button);
+  border: none;
+  color: #5c7844;
+}

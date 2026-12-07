@@ -539,3 +539,45 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener(changeEvent, renderCategories);
   renderCategories();
 });
+{
+  const profileModal = document.querySelector(".profile-modal");
+  const profileBtns = document.querySelectorAll(
+    ".mobile-profile, .search-header-button-profile",
+  );
+
+  if (profileModal) {
+    const profileCloseBtn = profileModal.querySelector(".modal-close");
+    const profileCancelBtn = profileModal.querySelector(".cancel-btn");
+    let lastProfileBtn = null;
+    profileBtns.forEach((button) => {
+      button.addEventListener("click", () => {
+        lastProfileBtn = button;
+
+        profileModal.classList.add("active");
+        profileModal.setAttribute("aria-hidden", "false");
+
+        profileCloseBtn.focus();
+      });
+    });
+    function closeProfileModal() {
+      profileModal.classList.remove("active");
+      profileModal.setAttribute("aria-hidden", "true");
+      lastProfileBtn?.focus();
+    }
+    profileCloseBtn.addEventListener("click", closeProfileModal);
+    profileCancelBtn.addEventListener("click", closeProfileModal);
+    profileModal.addEventListener("click", (event) => {
+      if (event.target === profileModal) {
+        closeProfileModal();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && profileModal.classList.contains("active")) {
+        closeProfileModal();
+      }
+    });
+    profileModal.querySelector("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+  }
+}
