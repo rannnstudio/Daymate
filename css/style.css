@@ -260,6 +260,8 @@ body {
 }
 
 .search-box {
+  position: relative;
+  z-index: 50;
   display: flex;
   width: 320px;
   max-width: 100%;
@@ -342,6 +344,96 @@ body {
   display: block;
   width: 25px;
   height: 25px;
+}
+
+/* 검색 결과 드롭다운 전체 */
+.todo-search-results {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+
+  width: 100%;
+  padding: 10px;
+
+  background-color: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 검색 결과 숨김 */
+.todo-search-results[hidden] {
+  display: none;
+}
+
+/* 검색 결과 제목 영역 */
+.todo-search-results-header {
+  padding: 4px 4px 10px;
+  border-bottom: 1px solid var(--divider);
+}
+
+/* 검색 결과 개수 */
+.todo-search-count {
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+/* 검색 결과 목록 */
+.todo-search-list {
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+/* 검색 결과 한 줄 */
+.search-box .todo-search-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  min-height: 36px;
+  padding: 4px 8px;
+
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 할 일 제목 */
+.todo-search-title {
+  font-size: 14px;
+  color: var(--main-text);
+}
+
+/* 우선순위 공통 디자인 */
+.todo-search-priority {
+  flex-shrink: 0;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--main-text);
+}
+
+/* 높은 우선순위 */
+.todo-search-priority.high {
+  background-color: var(--study);
+}
+/* 보통 우선순위 */
+.todo-search-priority.medium {
+  background-color: #fff0c7;
+}
+
+/* 낮은 우선순위 */
+.todo-search-priority.low {
+  background-color: #fff0c6;
+}
+
+/* 검색 결과에 마우스를 올렸을 때 */
+.search-box .todo-search-item:hover {
+  background-color: var(--sub-main);
+  border-radius: 8px;
 }
 
 /*하단 장식 나뭇잎*/

@@ -666,3 +666,106 @@ if (todayDate) {
     });
   }
 }
+
+// 메인 검색 결과 드롭다운
+const searchForm = document.querySelector(".search-box");
+const searchInput = document.querySelector("#todo-search");
+const searchResults = document.querySelector(".todo-search-results");
+const searchCount = document.querySelector(".todo-search-count");
+const searchList = document.querySelector(".todo-search-list");
+
+// 검색 결과 닫기
+function closeSearchResults() {
+  searchResults.hidden = true;
+  searchInput.setAttribute("aria-expanded", "false");
+}
+
+// 검색 결과 표시
+function renderSearchResults() {
+  const keyword = searchInput.value.trim().toLowerCase();
+  // 검색어가 없으면 드롭다운 닫기
+  if (!keyword) {
+    searchCount.textContent = "";
+    searchList.replaceChildren();
+    closeSearchResults();
+    return;
+  }
+  // 저장된 할 일 검색
+  const results = loadTodos().filter((todo) => {
+    const text = `${todo.title} ${todo.description ?? ""}`.toLowerCase();
+    return text.includes(keyword);
+  });
+
+  // 결과 개수 표시
+  searchCount.textContent = `검색 결과 ${results.length}개`;
+
+  // 이전 결과 지우기
+  searchList.replaceChildren();
+
+  // 결과가 없을 때
+  if (results.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "검색 결과가 없습니다.";
+    empty.className = "todo-search-empty";
+    searchList.append(empty);
+  }
+
+  // 검색 결과 한 줄씩 만들기
+  results.forEach((todo) => {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    const title = document.createElement("span");
+    const priority = document.createElement("span");
+    button.type = "button";
+    button.className = "todo-search-item";
+    title.className = "todo-search-title";
+    title.textContent = todo.title;
+    priority.className = `todo-search-priority ${todo.priority}`;
+    priority.textContent = PRIORITY_LABELS[todo.priority] || "보통";
+    button.append(title, priority);
+    li.append(button);
+    searchList.append(li);
+
+    // 결과 선택
+    button.addEventListener("click", () => {
+      searchInput.value = todo.title;
+      closeSearchResults();
+    });
+  });
+
+  // 결과창 열기
+  searchResults.hidden = false;
+  searchInput.setAttribute("aria-expanded", "true");
+}
+
+// 검색창 클릭과 입력
+searchInput.addEventListener("focus", renderSearchResults);
+searchInput.addEventListener("input", renderSearchResults);
+
+// 검색 버튼 또는 Enter
+searchForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  renderSearchResults();
+});
+
+// 검색창 밖을 클릭하면 닫기
+document.addEventListener("click", (event) => {
+  if (!searchForm.contains(event.target)) {
+    closeSearchResults();
+  }
+});
+
+// ESC 키로 닫기
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    closeSearchResults();
+    searchInput.blur();
+  }
+});
+
+// 할 일 변경 시 결과 갱신
+onTodosChange(() => {
+  if (!searchResults.hidden) {
+    renderSearchResults();
+  }
+});
