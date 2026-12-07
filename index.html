@@ -374,7 +374,7 @@
                       fill="#555555"
                     />
                   </svg>
-                  <h3>오늘의 할 일</h3>
+                  <h3 class="today-todo-heading" aria-live="polite">오늘의 할 일</h3>
 
                 </div>
 
@@ -411,7 +411,10 @@
                     <input type="checkbox" class="todo-circle todo-check" />
                     <span class="todo-info">
                       <span class="todo-name"></span>
-                      <span class="todo-category"></span>
+                      <span class="todo-category">
+                        <span class="todo-category-dot" aria-hidden="true" hidden></span>
+                        <span class="todo-category-name"></span>
+                      </span>
                     </span>
                   </label>
 
@@ -627,6 +630,19 @@
               </div>
             </div>
 
+            <template id="board-todo-template">
+              <li class="board-todo-card">
+                <label class="todo-check-label">
+                  <input type="checkbox" class="todo-check" />
+                  <span class="board-todo-name"></span>
+                </label>
+
+                <div class="board-todo-footer">
+                  <span class="board-todo-date"></span>
+                  <button type="button" class="board-todo-move"></button>
+                </div>
+              </li>
+            </template>
             <div class="todo-board-columns">
               <div class="todo-board-column">
                 <!-- 해야할 일: 375 × 329px -->
@@ -643,7 +659,7 @@
                   <h3>해야 할 일</h3>
                 </div>
 
-                <ul class="todo-list"></ul>
+                <ul class="todo-list" aria-label="해야 할 일 목록"></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -666,7 +682,7 @@
                   <h3>진행 중</h3>
                 </div>
 
-                <ul class="progress-list"></ul>
+                <ul class="progress-list" aria-label="진행 중 목록"></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -689,7 +705,7 @@
                   <h3>완료함</h3>
                 </div>
 
-                <ul class="done-list"></ul>
+                <ul class="done-list" aria-label="완료함 목록"></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -838,9 +854,13 @@
                     카테고리</strong
                   ></label
                 >
-                <select id="todo-category" name="todo-category">
-                  <option value="">카테고리 선택</option>
-                </select>
+                <div class="todo-category-field">
+                  <span class="todo-category-dot" aria-hidden="true" hidden></span>
+
+                  <select id="todo-category" name="todo-category">
+                    <option value="">카테고리 선택</option>
+                  </select>
+                </div>
               </div>
               <div class="modal-content-sub">
                 <label for="todo-category-sub"

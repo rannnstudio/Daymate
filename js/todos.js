@@ -1,14 +1,20 @@
 import { createId } from "./id.js";
-import { TODO_STATUS, DEFAULT_PRIORITY, TODO_STORAGE_KEY, LEGACY_TODO_STORAGE_KEY } from "./constants.js";
+import {
+  TODO_STATUS,
+  DEFAULT_PRIORITY,
+  TODO_STORAGE_KEY,
+  LEGACY_TODO_STORAGE_KEY,
+} from "./constants.js";
 import { localDate } from "./date.js";
 
 // 날짜 미지정 시 현지 작성일 적용
 // 작성일 누락 시 빈 날짜 유지
 function withDefaults(todo) {
   const createdAt = new Date(todo.createdAt);
-  const createdDate = todo.createdAt && !Number.isNaN(createdAt.getTime())
-    ? localDate(createdAt)
-    : "";
+  const createdDate =
+    todo.createdAt && !Number.isNaN(createdAt.getTime())
+      ? localDate(createdAt)
+      : "";
   return {
     ...todo,
     dueDate: todo.dueDate || createdDate,
@@ -18,7 +24,8 @@ function withDefaults(todo) {
 
 function readList(key) {
   const value = JSON.parse(localStorage.getItem(key) ?? "[]");
-  if (!Array.isArray(value)) throw new Error("저장된 할 일 목록을 확인해주세요.");
+  if (!Array.isArray(value))
+    throw new Error("저장된 할 일 목록을 확인해주세요.");
   return value;
 }
 
@@ -64,25 +71,54 @@ export function addTodo(todo) {
   return updateTodos(TODO_STORAGE_KEY, (todos) => todos.push(todo));
 }
 
-export async function setTodoCompleted(todo, checked) {
+async function updateTodoStatus(todo, changeStatus) {
   const saved = await updateTodos(todo.storageKey, (todos) => {
-    // 기존 항목의 첫 수정 시 누락된 ID 부여
     const item = todo.id
       ? todos.find((entry) => entry?.id === todo.id)
       : todos[todo.storageIndex];
+
     if (!item || (!todo.id && (item.id || item.title !== todo.title))) {
-      throw new Error("할 일 목록이 변경되었습니다. 새로고침 후 다시 시도해주세요.");
+      throw new Error(
+        "할 일 목록이 변경되었습니다. 새로고침 후 다시 시도해주세요.",
+      );
     }
 
     const now = new Date().toISOString();
     if (!item.id) item.id = createId();
-    item.status = checked ? TODO_STATUS.DONE : TODO_STATUS.TODO;
-    item.completedAt = checked ? now : null;
+
+    changeStatus(item, now);
     item.updatedAt = now;
     return item;
   });
 
   Object.assign(todo, withDefaults(saved));
+}
+
+export function setTodoCompleted(todo, checked) {
+  return updateTodoStatus(todo, (item, now) => {
+    if (checked && item.status !== TODO_STATUS.DONE) {
+      item.previousStatus =
+        item.status === TODO_STATUS.IN_PROGRESS
+          ? TODO_STATUS.IN_PROGRESS
+          : TODO_STATUS.TODO;
+      item.completedAt = now;
+    } else if (!checked) {
+      item.completedAt = null;
+    }
+
+    item.status = checked
+      ? TODO_STATUS.DONE
+      : (item.previousStatus ?? TODO_STATUS.TODO);
+
+    if (!checked) delete item.previousStatus;
+  });
+}
+
+export function moveTodo(todo, status) {
+  return updateTodoStatus(todo, (item) => {
+    if (item.status === TODO_STATUS.DONE) return;
+    item.status = status;
+  });
 }
 
 export function getDateTodos(todos, date) {

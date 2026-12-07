@@ -2,13 +2,22 @@ import { bindTodoCheckbox } from "./todo-checkbox.js";
 import "./search.js";
 import { createId } from "./id.js";
 import {
-  CATEGORY_CHANGE_EVENT, DATE_PATTERN, DEFAULT_PRIORITY, HOME_CALENDAR_CELLS,
-  PRIORITY_LABELS, TODO_STATUS,
+  CATEGORY_CHANGE_EVENT,
+  DATE_PATTERN,
+  DEFAULT_PRIORITY,
+  HOME_CALENDAR_CELLS,
+  PRIORITY_LABELS,
+  TODO_STATUS,
 } from "./constants.js";
 import { getCategory, readCategories } from "./category.js";
-import { localDate, weekday } from "./date.js";
-import { addTodo, getDateTodos, loadTodos, onTodosChange } from "./todos.js";
-
+import { formatTime, localDate, weekday } from "./date.js";
+import {
+  addTodo,
+  getDateTodos,
+  loadTodos,
+  moveTodo,
+  onTodosChange,
+} from "./todos.js";
 // 오늘의 할 일 영역
 // DOM 요소 선택
 // 할 일 추가 버튼 선택
@@ -35,41 +44,75 @@ const addCloseBtn = document.querySelector(".add-modal .modal-close");
 
 // 할 일 목록 영역
 const todoList = document.querySelector(".today-todo-list");
+const todoTemplate = document.querySelector("#today-todo-template");
+const todoHeading = document.querySelector(".today-todo-heading");
+const categoryPreview = document.querySelector(
+  ".todo-category-field .todo-category-dot",
+);
+
+function paintCategoryDot(dot, color) {
+  if (!dot) return;
+
+  dot.hidden = !color;
+  dot.style.backgroundColor = color ? `var(--category-${color})` : "";
+}
+
+function updateCategoryPreview() {
+  const selectedOption = todoCategory?.selectedOptions[0];
+  paintCategoryDot(categoryPreview, selectedOption?.dataset.color);
+}
 
 function addTodoRow(todo, categories) {
-  const template = document.querySelector("#today-todo-template");
+  const item = todoTemplate.content.querySelector("li").cloneNode(true);
 
-  // 할 일 템플릿 전체 복제
-  const item = template.content.querySelector("li").cloneNode(true);
+  const category = getCategory(todo, categories);
+  const priority = item.querySelector(".todo-priority");
 
-  bindTodoCheckbox(item, todo, renderProgress);
+  bindTodoCheckbox(item, todo, refresh);
+
   item.querySelector(".todo-name").textContent = todo.title;
-  item.querySelector(".todo-category").textContent = getCategory(todo, categories).name;
-  item.querySelector(".todo-priority").textContent =
-    PRIORITY_LABELS[todo.priority] || "";
-  item.querySelector(".todo-time").textContent = [todo.dueDate, todo.time]
-    .filter(Boolean)
-    .join(" ");
+  item.querySelector(".todo-category-name").textContent = category.name;
+  paintCategoryDot(item.querySelector(".todo-category-dot"), category.color);
+
+  priority.textContent = PRIORITY_LABELS[todo.priority] || "";
+  priority.dataset.priority = todo.priority;
+  item.querySelector(".todo-time").textContent = formatTime(todo.time);
 
   todoList.append(item);
 }
 
-// 추가 폼의 카테고리 목록 갱신
 function renderCategoryOptions() {
   if (!todoCategory) return;
+
   const selectedId = todoCategory.selectedOptions[0]?.dataset.id;
-  const options = readCategories().map(({ id, name }) => {
+  const colorOptions = CSS.supports("appearance", "base-select");
+
+  const options = readCategories().map(({ id, name, color }) => {
     const option = new Option(name, name);
     option.dataset.id = id;
+    option.dataset.color = color;
     option.selected = id === selectedId;
+
+    // 지원 브라우저에서는 펼친 선택지에도 색 원을 표시합니다.
+    if (colorOptions) {
+      const dot = document.createElement("span");
+      dot.className = "todo-category-dot";
+      dot.setAttribute("aria-hidden", "true");
+      paintCategoryDot(dot, color);
+      option.prepend(dot);
+    }
+
     return option;
   });
+
   todoCategory.replaceChildren(new Option("카테고리 선택", ""), ...options);
+  updateCategoryPreview();
 }
 
 renderCategoryOptions();
 window.addEventListener(CATEGORY_CHANGE_EVENT, () => {
   renderCategoryOptions();
+  todoCategory?.addEventListener("change", updateCategoryPreview);
   render();
 });
 
@@ -146,6 +189,7 @@ if (
     }
     refresh();
     addForm.reset();
+    updateCategoryPreview();
     closeAddModal();
   });
 }
@@ -319,13 +363,106 @@ function renderProgress() {
   progressCount.textContent = completed + " / " + total + "개 완료";
 }
 
+// 할 일 보드 요소
+const boardTemplate = document.querySelector("#board-todo-template");
+
+const boardLists = {
+  [TODO_STATUS.TODO]: document.querySelector(".todo-board-column .todo-list"),
+  [TODO_STATUS.IN_PROGRESS]: document.querySelector(
+    ".todo-board-column .progress-list",
+  ),
+  [TODO_STATUS.DONE]: document.querySelector(".todo-board-column .done-list"),
+};
+
+// 보드 카드 하나 만들기
+function createBoardCard(todo, status, refresh) {
+  const card = boardTemplate.content.querySelector("li").cloneNode(true);
+  const moveButton = card.querySelector(".board-todo-move");
+
+  const nextStatus =
+    status === TODO_STATUS.TODO ? TODO_STATUS.IN_PROGRESS : TODO_STATUS.TODO;
+
+  const date =
+    typeof todo.dueDate === "string" ? todo.dueDate.replaceAll("-", ".") : "";
+
+  card.querySelector(".board-todo-name").textContent = todo.title;
+  card.querySelector(".board-todo-date").textContent = [
+    date,
+    formatTime(todo.time),
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  bindTodoCheckbox(card, todo, refresh);
+
+  moveButton.hidden = status === TODO_STATUS.DONE;
+  moveButton.textContent =
+    nextStatus === TODO_STATUS.IN_PROGRESS ? "진행 중으로" : "해야 할 일로";
+
+  moveButton.addEventListener("click", async () => {
+    moveButton.disabled = true;
+
+    try {
+      await moveTodo(todo, nextStatus);
+    } catch (error) {
+      console.error(error);
+      alert("할 일 상태를 저장하지 못했습니다.");
+    } finally {
+      moveButton.disabled = false;
+    }
+
+    refresh();
+  });
+
+  return card;
+}
+
+// 전체 할 일을 상태별 열에 표시하기
+function renderBoard(todos, refresh) {
+  if (!boardTemplate) return;
+
+  // 다시 그릴 때 각 열에서 보던 스크롤 위치를 기억합니다.
+  const scrollPositions = new Map();
+
+  for (const list of Object.values(boardLists)) {
+    scrollPositions.set(list, list.scrollTop);
+    list.replaceChildren();
+  }
+
+  for (const todo of todos) {
+    const status =
+      todo.status === TODO_STATUS.DONE ||
+      todo.status === TODO_STATUS.IN_PROGRESS
+        ? todo.status
+        : TODO_STATUS.TODO;
+
+    boardLists[status].append(createBoardCard(todo, status, refresh));
+  }
+
+  for (const [list, scrollTop] of scrollPositions) {
+    list.scrollTop = scrollTop;
+  }
+}
+
 // 7. 전체 화면 렌더링
 function render() {
-  if (todoList) {
+  if (todoList && todoTemplate) {
     const categories = readCategories();
+    const currentDate = localDate();
+    const selectedDate = state.date || currentDate;
+
+    todoHeading.textContent =
+      selectedDate === currentDate
+        ? "오늘의 할 일"
+        : prettyDate(selectedDate) + " 할 일";
+
     todoList.replaceChildren();
-    state.todos.forEach((todo) => addTodoRow(todo, categories));
+    getDateTodos(state.todos, selectedDate).forEach((todo) => {
+      addTodoRow(todo, categories);
+    });
   }
+
+  renderBoard(state.todos, refresh);
   renderCalendar();
   renderProgress();
 }
