@@ -7,9 +7,8 @@
     <link rel="stylesheet" href="./css/reset.css" />
     <link rel="stylesheet" href="./css/calendar.css" />
     <link rel="stylesheet" href="./css/common.css" />
-    <script src="./js/category.js" defer></script>
-    <script src="./js/calendar.js" defer></script>
-    <script src="./js/mobile-menu.js" defer></script>
+    <script type="module" src="./js/calendar.js"></script>
+    <script type="module" src="./js/mobile-menu.js"></script>
   </head>
   <body>
     <!-- 모바일 전용 헤더 -->
@@ -445,35 +444,29 @@
                         fill="#555555"
                       />
                     </svg>
-                    <h3 class="day-list-title">dd</h3>
-                  </div>
-                  <div class="todo-card-buttons">
-                    <a
-                      href="#"
-                      class="setting-link-button"
-                      aria-label="전체보기"
-                    >
-                      <p>전체보기</p>
-                      <svg
-                        class="setting-right"
-                        width="30"
-                        height="30"
-                        viewBox="0 0 30 30"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M11.25 7.5L18.75 15L11.25 22.5"
-                          stroke-width="0.666667"
-                          stroke="#555555"
-                        />
-                      </svg>
-                    </a>
+                    <h3 id="selected-day" class="day-list-title" aria-live="polite"></h3>
                   </div>
                 </div>
               </div>
             </div>
-            <ul class="today-todo-list"></ul>
+            <ul class="today-todo-list" aria-labelledby="selected-day"></ul>
+            <template id="day-todo-template">
+              <li class="day-todo">
+                <label class="day-label todo-check-label">
+                  <input type="checkbox" class="day-status todo-check" />
+                  <span class="day-info">
+                    <span class="day-name"></span>
+                    <span class="day-category"></span>
+                  </span>
+                </label>
+                <span class="day-priority"></span>
+                <time class="day-time"></time>
+                <button type="button" class="day-more" aria-expanded="false">
+                  <img src="./icons/more_icon.svg" alt="상세 내용" />
+                </button>
+                <p class="day-description" hidden></p>
+              </li>
+            </template>
           </article>
         </section>
         <button class="todo-board-plus-button mobile-add-button">

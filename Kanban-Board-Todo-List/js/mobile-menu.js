@@ -1,3 +1,5 @@
+import { MOBILE_QUERY } from "./constants.js";
+
 // 모바일 햄버거 메뉴
 const menuButton = document.querySelector(".mobile-menu-btn");
 const sidebar = document.querySelector(".sidebar");
@@ -22,9 +24,9 @@ function closeMenu(restoreFocus = true) {
   menuButton.setAttribute("aria-expanded", "false");
 
   // 모바일에서 닫힌 메뉴 비활성화
-  sidebar.inert = window.matchMedia("(max-width: 768px)").matches;
+  sidebar.inert = window.matchMedia(MOBILE_QUERY).matches;
 
-  // X 버튼이나 배경을 눌렀을 때만 햄버거 버튼에 포커스 이동
+  // 닫기 버튼 또는 배경 클릭 시 햄버거 버튼으로 포커스 이동
   if (restoreFocus) {
     menuButton.focus();
   }
@@ -32,7 +34,7 @@ function closeMenu(restoreFocus = true) {
 
 // 이벤트 연결
 if (menuButton && sidebar && closeButton && overlay) {
-  const mobileMedia = window.matchMedia("(max-width: 768px)");
+  const mobileMedia = window.matchMedia(MOBILE_QUERY);
 
   function syncMenu() {
     sidebar.classList.remove("is-open");
@@ -64,14 +66,14 @@ if (menuButton && sidebar && closeButton && overlay) {
   });
 }
 
-// 할 일 보드 화면인지 확인
+// 할 일 보드 화면 확인
 function updateBoardView() {
-  // 메인 페이지가 아니면 실행하지 않음
+  // 메인 페이지 외 실행 방지
   if (!document.body.classList.contains("home-page")) {
     return;
   }
 
-  // 현재 주소에 #todo-board가 있는지 확인
+  // 주소의 #todo-board 확인
   const isBoardView = window.location.hash === "#todo-board";
 
   // 주소에 따라 화면 변경
@@ -86,12 +88,12 @@ function updateBoardView() {
     '.sidebar-nav a[href="./index.html#todo-board"]',
   );
 
-  // 기존 활성화 상태를 정리한 뒤 현재 화면만 활성화
+  // 현재 화면의 메뉴만 활성화
   homeMenu?.classList.toggle("active", !isBoardView);
   boardMenu?.classList.toggle("active", isBoardView);
 
   // 모바일에서 화면 전환 시 맨 위로 이동
-  if (window.matchMedia("(max-width: 768px)").matches) {
+  if (window.matchMedia(MOBILE_QUERY).matches) {
     requestAnimationFrame(() => {
       window.scrollTo(0, 0);
     });
@@ -101,5 +103,5 @@ function updateBoardView() {
 // 페이지 최초 실행
 updateBoardView();
 
-// 주소가 변경되면 화면 갱신
+// 주소 변경 시 화면 갱신
 window.addEventListener("hashchange", updateBoardView);

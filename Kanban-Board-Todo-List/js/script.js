@@ -1,3 +1,14 @@
+import { bindTodoCheckbox } from "./todo-checkbox.js";
+import "./search.js";
+import { createId } from "./id.js";
+import {
+  CATEGORY_CHANGE_EVENT, DATE_PATTERN, DEFAULT_PRIORITY, HOME_CALENDAR_CELLS,
+  PRIORITY_LABELS, TODO_STATUS,
+} from "./constants.js";
+import { getCategory, readCategories } from "./category.js";
+import { localDate, weekday } from "./date.js";
+import { addTodo, getDateTodos, loadTodos, onTodosChange } from "./todos.js";
+
 // 오늘의 할 일 영역
 // DOM 요소 선택
 // 할 일 추가 버튼 선택
@@ -22,10 +33,46 @@ const submitBtn = document.querySelector(".add-modal .add-btn");
 const cancelBtn = document.querySelector(".add-modal .cancel-btn");
 const addCloseBtn = document.querySelector(".add-modal .modal-close");
 
-// 할 일이 추가될 보드 영역 선택
+// 할 일 목록 영역
 const todoList = document.querySelector(".today-todo-list");
 
-// 캘린더 복구
+function addTodoRow(todo, categories) {
+  const template = document.querySelector("#today-todo-template");
+
+  // 할 일 템플릿 전체 복제
+  const item = template.content.querySelector("li").cloneNode(true);
+
+  bindTodoCheckbox(item, todo, renderProgress);
+  item.querySelector(".todo-name").textContent = todo.title;
+  item.querySelector(".todo-category").textContent = getCategory(todo, categories).name;
+  item.querySelector(".todo-priority").textContent =
+    PRIORITY_LABELS[todo.priority] || "";
+  item.querySelector(".todo-time").textContent = [todo.dueDate, todo.time]
+    .filter(Boolean)
+    .join(" ");
+
+  todoList.append(item);
+}
+
+// 추가 폼의 카테고리 목록 갱신
+function renderCategoryOptions() {
+  if (!todoCategory) return;
+  const selectedId = todoCategory.selectedOptions[0]?.dataset.id;
+  const options = readCategories().map(({ id, name }) => {
+    const option = new Option(name, name);
+    option.dataset.id = id;
+    option.selected = id === selectedId;
+    return option;
+  });
+  todoCategory.replaceChildren(new Option("카테고리 선택", ""), ...options);
+}
+
+renderCategoryOptions();
+window.addEventListener(CATEGORY_CHANGE_EVENT, () => {
+  renderCategoryOptions();
+  render();
+});
+
 if (
   addbtn &&
   modal &&
@@ -36,35 +83,20 @@ if (
   cancelBtn &&
   todoList
 ) {
-  // 저장된 할 일 데이터 가져오기 (추가)
-  const todos = JSON.parse(localStorage.getItem("todos")) || [];
+  const addForm = modal.querySelector("form");
+  const priorityInput = addForm.querySelector("#todo-category-sub");
+  const dateInput = addForm.querySelector("#todo-date");
 
-  // 모달창 열기
+  // 추가 폼 기본값 설정
   addbtn.addEventListener("click", () => {
+    renderCategoryOptions();
+    dateInput.value = localDate();
+    priorityInput.value = DEFAULT_PRIORITY;
     modal.hidden = false;
     modal.style.display = "flex";
     modal.setAttribute("aria-hidden", "false");
     modal.classList.add("active");
   });
-
-  function addTodoRow(todo) {
-    const template = document.querySelector("#today-todo-template");
-
-    // 템플릿의 li와 그 안에 있는 요소를 전부 복사합니다.
-    const item = template.content.querySelector("li").cloneNode(true);
-
-    const priorityLabels = { low: "낮음", medium: "보통", high: "높음" };
-
-    item.querySelector(".todo-name").textContent = todo.title;
-    item.querySelector(".todo-category").textContent = todo.category || "";
-    item.querySelector(".todo-priority").textContent =
-      priorityLabels[todo.priority] || "";
-    item.querySelector(".todo-time").textContent = [todo.dueDate, todo.time]
-      .filter(Boolean)
-      .join(" ");
-
-    todoList.append(item);
-  }
 
   function closeAddModal() {
     cancelBtn.blur();
@@ -79,35 +111,45 @@ if (
   cancelBtn.addEventListener("click", closeAddModal);
   addCloseBtn.addEventListener("click", closeAddModal);
 
-  const addForm = modal.querySelector("form");
-
-  // 추가하기를 누르면 입력값을 읽고 목록에 한 줄을 붙입니다.
-  addForm.addEventListener("submit", (event) => {
+  // 입력값 검증 및 할 일 저장
+  addForm.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const title = todoInput.value.trim();
-    if (!title) return;
+    if (!title || submitBtn.disabled) return;
 
+    const now = new Date().toISOString();
     const todo = {
+      id: createId(),
       title,
+      status: TODO_STATUS.TODO,
+      createdAt: now,
+      updatedAt: now,
+      completedAt: null,
+      categoryId: todoCategory.selectedOptions[0]?.dataset.id ?? "",
       category: todoCategory.value,
       time: todoTime.value,
       description: addForm.querySelector("#todo-description").value.trim(),
-      priority: addForm.querySelector("#todo-category-sub").value,
-      dueDate: addForm.querySelector("#todo-date").value,
+      priority: priorityInput.value || DEFAULT_PRIORITY,
+      dueDate: dateInput.value || localDate(),
     };
 
-    todos.push(todo);
-    localStorage.setItem("todos", JSON.stringify(todos));
-    addTodoRow(todo);
-
+    submitBtn.disabled = true;
+    try {
+      await addTodo(todo);
+    } catch (error) {
+      console.error(error);
+      alert("할 일을 저장하지 못했습니다.");
+      return;
+    } finally {
+      submitBtn.disabled = false;
+    }
+    refresh();
     addForm.reset();
     closeAddModal();
   });
-
-  // 저장된 할 일도 같은 템플릿으로 표시합니다.
-  todos.forEach(addTodoRow);
 }
+
 // 1. DOM 요소 선택
 
 const $ = (selector) => document.querySelector(selector);
@@ -124,7 +166,6 @@ const progressBar = $(".progress-bar");
 const progressCount = $(".progress-count");
 
 // 2.기본 설정
-const storageKey = "daymate-todos-v1";
 
 // 오늘 날짜
 let today = localDate();
@@ -138,27 +179,12 @@ let calendarMonth = new Date(
 
 const state = {
   todos: [],
-  keyword: "",
-  category: "all",
-  priority: "all",
-  sortBy: "dueDate",
-  sortDirection: "asc",
   date: "",
-  nav: "all",
-  layout: "board",
 };
-// 3. 날짜 및 유틸리티 함수
-// 날짜를 YYYY-MM-DD 형식으로 변환
-function localDate(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, "0");
-  const day = String(date.getDate()).padStart(2, "0");
-  return year + "-" + month + "-" + day;
-}
 
 // 날짜 유효성 검사
 function validDate(text) {
-  if (typeof text !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(text)) {
+  if (typeof text !== "string" || !DATE_PATTERN.test(text)) {
     return false;
   }
 
@@ -178,11 +204,9 @@ function prettyDate(dateText) {
 
   const [year, month, day] = dateText.split("-").map(Number);
 
-  const weekday = ["일", "월", "화", "수", "목", "금", "토"][
-    new Date(year, month - 1, day).getDay()
-  ];
+  const dayName = weekday(new Date(year, month - 1, day));
 
-  return `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")} (${weekday})`;
+  return `${year}.${String(month).padStart(2, "0")}.${String(day).padStart(2, "0")} (${dayName})`;
 }
 
 // 요소 생성
@@ -195,27 +219,10 @@ function element(tag, text, className) {
   return node;
 }
 
-// 4. 할 일 데이터 관리
-// 할 일 데이터 저장하기
-function saveTodos() {
-  try {
-    localStorage.setItem(storageKey, JSON.stringify(state.todos));
-  } catch (error) {
-    console.error("할 일을 저장하지 못했습니다.", error);
-  }
-}
-
-// 저장된 할 일 불러오기
-function loadTodos() {
-  try {
-    const saved = localStorage.getItem(storageKey);
-    const todos = saved ? JSON.parse(saved) : [];
-
-    state.todos = Array.isArray(todos) ? todos : [];
-  } catch (error) {
-    console.error("할 일을 불러오지 못했습니다.", error);
-    state.todos = [];
-  }
+// 저장 데이터 기반 목록, 달력, 진행률 갱신
+function refresh() {
+  state.todos = loadTodos();
+  render();
 }
 
 // 5. 캘린더 화면 렌더링
@@ -253,7 +260,7 @@ function renderCalendar() {
     cell.type = "button";
     cell.dataset.date = date;
 
-    // 해당 날짜에 할 일이 있는지 확인
+    // 해당 날짜의 할 일 유무 확인
     const hasTodo = state.todos.some((todo) => {
       return todo?.dueDate === date;
     });
@@ -286,7 +293,7 @@ function renderCalendar() {
   }
 
   // 날짜 영역을 7열 6행으로 유지
-  while (cells.length < 42) {
+  while (cells.length < HOME_CALENDAR_CELLS) {
     cells.push(element("span", "", "date other"));
   }
 
@@ -299,13 +306,10 @@ function renderProgress() {
   if (!progressPercent || !progressBar || !progressCount) {
     return;
   }
-  const currentDate = localDate();
-  const todayTodos = state.todos.filter((todo) => {
-    return todo?.dueDate === currentDate;
-  });
+  const todayTodos = getDateTodos(state.todos, localDate());
   const total = todayTodos.length;
   const completed = todayTodos.filter((todo) => {
-    return todo.status === "done";
+    return todo.status === TODO_STATUS.DONE;
   }).length;
   // 진행률 계산
   const percent = total === 0 ? 0 : Math.round((completed / total) * 100);
@@ -317,8 +321,11 @@ function renderProgress() {
 
 // 7. 전체 화면 렌더링
 function render() {
-  // 팀원 코드 통합 후 연결
-  // renderBoard();
+  if (todoList) {
+    const categories = readCategories();
+    todoList.replaceChildren();
+    state.todos.forEach((todo) => addTodoRow(todo, categories));
+  }
   renderCalendar();
   renderProgress();
 }
@@ -350,7 +357,6 @@ todayBtn?.addEventListener("click", () => {
   const now = new Date();
   calendarMonth = new Date(now.getFullYear(), now.getMonth(), 1);
   state.date = "";
-  state.nav = "all";
   render();
 });
 
@@ -360,9 +366,8 @@ dates?.addEventListener("click", (event) => {
   if (!clicked) return;
   const selectedDate = clicked.dataset.date;
 
-  // 같은 날짜를 다시 클릭하면 선택 해제
+  // 같은 날짜 재선택 시 선택 해제
   state.date = state.date === selectedDate ? "" : selectedDate;
-  state.nav = state.date ? "calendar" : "all";
 
   // 캘린더 화면 갱신
   render();
@@ -371,31 +376,8 @@ dates?.addEventListener("click", (event) => {
   dates.querySelector(`[data-date="` + selectedDate + `"]`)?.focus();
 });
 
-// 9. 다른 탭 데이터 변경 감지
-window.addEventListener("storage", (event) => {
-  if (
-    event.storageArea === localStorage &&
-    (event.key === storageKey || event.key === null)
-  ) {
-    loadTodos();
-    render();
-  }
-});
-// 페이지 복귀 시 최신 데이터 갱신
-window.addEventListener("pageshow", () => {
-  loadTodos();
-  render();
-});
-// 다른 탭을 이용하다가 돌아왔을 때 갱신
-document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") {
-    loadTodos();
-    render();
-  }
-});
-// 10. 최초 화면 설정
-loadTodos();
-render();
+onTodosChange(refresh);
+refresh();
 
 // 오늘 날짜 표시
 const todayDate = document.querySelector(".today-date");
@@ -450,32 +432,5 @@ if (todayDate) {
     profileModal.querySelector("form")?.addEventListener("submit", (event) => {
       event.preventDefault();
     });
-    profileModal.querySelector("form")?.addEventListener("submit", (event) => {
-      event.preventDefault();
-    });
   }
-}
-
-// 검색창 삭제 버튼 설정
-const searchInput = document.querySelector("#todo-search");
-const clearButton = document.querySelector(".search-clear");
-
-if (searchInput && clearButton) {
-  // 검색어가 있을 때만 삭제 버튼 표시
-  function updateClearButton() {
-    clearButton.hidden = searchInput.value.length === 0;
-  }
-
-  // 검색어 입력 시 버튼 표시 여부 갱신
-  searchInput.addEventListener("input", updateClearButton);
-
-  // 삭제 아이콘 클릭 시 검색어 초기화
-  clearButton.addEventListener("click", () => {
-    searchInput.value = "";
-    searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-    searchInput.focus();
-  });
-
-  // 최초 실행
-  updateClearButton();
 }
