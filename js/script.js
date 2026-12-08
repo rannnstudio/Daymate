@@ -515,6 +515,24 @@ const boardLists = {
 
 const editModal = document.querySelector(".modal");
 const deleteModal = document.querySelector(".delete-modal");
+
+// 수정 모달 글자 수 표시 요소 선택
+const editTitleInput = editModal.querySelector("#edit-todo-title");
+const editTitleCount = editModal.querySelector(".todo-description-top-count");
+const editDescriptionInput = editModal.querySelector("#edit-todo-description");
+const editDescriptionCount = editModal.querySelector(".todo-description-count");
+
+// 제목 글자 수 계산
+editTitleInput.addEventListener("input", (event) => {
+  editTitleCount.textContent = event.currentTarget.value.length + "/50자";
+});
+
+// 상세 내용 글자 수 계산
+editDescriptionInput.addEventListener("input", (event) => {
+  editDescriptionCount.textContent =
+    event.currentTarget.value.length + "/100자";
+});
+
 let selectedTodo = null;
 function openEditTodo(todo) {
   selectedTodo = todo;
@@ -630,6 +648,12 @@ function createBoardCard(todo, status, refresh) {
   deleteBtn.addEventListener("click", () => {
     closeBoardMenus();
     openDeleteTodo(todo);
+  });
+  // 할 일 카드 클릭 시 상세 보기
+  card.addEventListener("click", (event) => {
+    // 버튼과 체크박스 클릭은 제외
+    if (event.target.closest("button, input, a")) return;
+    renderTodoDetail(todo);
   });
   return card;
 }
@@ -773,6 +797,15 @@ if (todayDate) {
   if (profileModal) {
     const profileCloseBtn = profileModal.querySelector(".modal-close");
     const profileCancelBtn = profileModal.querySelector(".cancel-btn");
+    // 프로필 글자 수 표시 요소 선택
+    const profileInput = profileModal.querySelector("#todo-profile");
+    const profileCount = profileModal.querySelector(".todo-profile-top-count");
+
+    // 닉네임 글자 수 계산
+    profileInput.addEventListener("input", (event) => {
+      profileCount.textContent = event.currentTarget.value.length + " / 20";
+    });
+
     let lastProfileBtn = null;
     profileBtns.forEach((button) => {
       button.addEventListener("click", () => {
@@ -870,6 +903,7 @@ function renderSearchResults() {
     button.addEventListener("click", () => {
       searchInput.value = todo.title;
       closeSearchResults();
+      renderTodoDetail(todo);
     });
   });
 
