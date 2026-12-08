@@ -1501,3 +1501,22 @@ label[for="todo-profile"] strong {
   border: none;
   color: #5c7844;
 }
+
+/* 구분선 → 새 카테고리 추가 */
+#category-add-form {
+  margin-top: 16px;
+}
+
+/* 색상 목록의 기본 여백 제거 */
+#category-add-form .color-palette-list {
+  margin: 0;
+}
+
+/* 색상 목록 → 카테고리 추가 버튼 */
+#category-add-form .category-add-btn {
+  margin-top: 16px;
+}
+
+.category-color-group {
+  margin-top: 16px;
+}

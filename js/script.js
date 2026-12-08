@@ -684,7 +684,11 @@ function render() {
     todoList.replaceChildren();
 
     if (dayTodos.length === 0) {
-      const message = element("li", "할 일을 추가하세요!", "today-todo-empty");
+      const message = element(
+        "li",
+        "등록된 할 일이 없어요.",
+        "today-todo-empty",
+      );
       todoList.append(message);
     } else {
       dayTodos.forEach((todo) => {
