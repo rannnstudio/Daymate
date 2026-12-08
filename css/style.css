@@ -2635,15 +2635,15 @@ label[for="todo-profile"] strong {
   padding: 16px 0;
   color: var(--sub-text);
   text-align: center;
-  font-weight: 700;
-  font-size: 22px;
+  font-weight: 500;
+  font-size: 20px;
 }
 
 .board-todo-name {
   min-width: 0;
   overflow-wrap: anywhere;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .board-todo-date {
