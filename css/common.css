@@ -1005,12 +1005,12 @@ label[for="todo-profile"] strong {
   position: relative;
 }
 
-.profile-container[hidden] {
+.profile-dropdown[hidden] {
   display: none;
 }
 
 /* 프로필 수정 전체 컨테이너 1번*/
-.profile-container {
+.profile-dropdown {
   box-sizing: border-box;
   position: absolute;
   display: flex;
@@ -1035,7 +1035,7 @@ label[for="todo-profile"] strong {
 }
 
 /* 프로필 전체 컨테이너 2번 */
-.profile-main-container {
+.profile-dropdown-card {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -1050,7 +1050,7 @@ label[for="todo-profile"] strong {
 }
 
 /* 프로필, 닉네임, 수정버튼 컨테이너 */
-.profile-serve-container {
+.profile-dropdown-info {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1079,7 +1079,7 @@ label[for="todo-profile"] strong {
 }
 
 /* 프로필 닉네임 */
-.profile-serve-container h3 {
+.profile-dropdown-info h3 {
   padding: 0;
   margin: 0;
   font-size: 16px;
@@ -1087,7 +1087,7 @@ label[for="todo-profile"] strong {
 }
 
 /* 프로필 수정 버튼 */
-.profile-serve-container button {
+.profile-dropdown-info button {
   background-color: var(--card);
   width: 226px;
   height: 36px;
