@@ -453,7 +453,7 @@ body {
 }
 
 /* 프로필 수정 전체 컨테이너 1번*/
-.rofile-container{
+.rofile-container {
   box-sizing: border-box;
   position: absolute;
   display: flex;
@@ -467,14 +467,14 @@ body {
 }
 
 /* 위 svg */
-.rofile-main-container > svg{
+.rofile-main-container > svg {
   align-self: flex-end;
   margin-right: 16px;
   cursor: pointer;
 }
 
 /* 프로필 전체 컨테이너 2번 */
-.rofile-main-container{
+.rofile-main-container {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -489,7 +489,7 @@ body {
 }
 
 /* 프로필, 닉네임, 수정버튼 컨테이너 */
-.rofile-serve-container{
+.rofile-serve-container {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -504,21 +504,21 @@ body {
 }
 
 /* 고양이 감싸는 컨테이너 */
-.profile-icon{
+.profile-icon {
   box-sizing: border-box;
   display: flex;
   justify-content: center;
   align-items: center;
   width: 62px;
   height: 62px;
-  background-color: #FCE8E9;
-  border: 1px solid #FFCACC;
+  background-color: #fce8e9;
+  border: 1px solid #ffcacc;
   border-radius: 50px;
   flex-shrink: 0;
 }
 
 /* 프로필 닉네임 */
-.rofile-serve-container h3{
+.rofile-serve-container h3 {
   padding: 0;
   margin: 0;
   font-size: 16px;
@@ -526,7 +526,7 @@ body {
 }
 
 /* 프로필 수정 버튼 */
-.rofile-serve-container button{
+.rofile-serve-container button {
   background-color: var(--card);
   width: 226px;
   height: 36px;
@@ -537,7 +537,7 @@ body {
 }
 
 /* 로그아웃 컨테이너 */
-.rofile-signout{
+.rofile-signout {
   background-color: var(--card);
   color: var(--main-text);
   display: flex;
@@ -551,10 +551,10 @@ body {
 }
 
 @media (max-width: 768px) {
-/* 모바일 수정 프로필 드롭 */
-.mobile-header-actions {
-  position: relative;
-}
+  /* 모바일 수정 프로필 드롭 */
+  .mobile-header-actions {
+    position: relative;
+  }
 
   .rofile-container {
     width: 240px;
@@ -574,18 +574,18 @@ body {
   }
 
   /* 프로필 닉네임 */
-.rofile-serve-container h3{
-  font-size: 12px;
-}
+  .rofile-serve-container h3 {
+    font-size: 12px;
+  }
 
-.rofile-serve-container button{
-  width: 208px;
-  height: 30px;
-  font-size: 11px;
-}
+  .rofile-serve-container button {
+    width: 208px;
+    height: 30px;
+    font-size: 11px;
+  }
 
   /* 로그아웃 컨테이너 */
-  .rofile-signout{
+  .rofile-signout {
     font-size: 12px;
   }
 }
@@ -812,7 +812,7 @@ body {
 
 @media (min-width: 601px) {
   .todo-sort-container {
-    width: 125px;
+    width: 120px;
     height: 35px;
   }
 
@@ -828,6 +828,7 @@ body {
 
   .todo-sort-button span {
     font-size: 14px;
+    white-space: nowrap;
   }
 }
 
@@ -870,10 +871,10 @@ body {
     font-size: 30px;
   }
 
-/* 목록을 선택 했을 때 체크표시 */
-.todo-sort-list button.active::after {
-  right: 5px;
-}
+  /* 목록을 선택 했을 때 체크표시 */
+  .todo-sort-list button.active::after {
+    right: 5px;
+  }
 }
 
 /* 캘린더와 오늘의 진행률을 감싸는 영역 */
@@ -2486,50 +2487,6 @@ label[for="todo-profile"] strong {
   background-size: 16px 16px;
   padding-right: 36px;
 }
-/* 수정, 삭제 드롭다운 컨테이너 */
-.board-menu-container {
-  position: relative;
-}
-
-/* 수정, 삭제 드롭다운 */
-.board-menu {
-  position: fixed;
-  z-index: 999;
-  width: 90px;
-  background-color: var(--card);
-  border-radius: 10px;
-  box-shadow: 0 2px 8px #00000026;
-  overflow: hidden;
-}
-
-.board-menu[hidden] {
-  display: none;
-}
-.board-menu button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  width: 100%;
-  padding: 8px;
-  border: none;
-  background-color: transparent;
-  color: var(--sub-text);
-  cursor: pointer;
-  font-size: 14px;
-}
-.board-menu svg {
-  width: 18px;
-  height: 18px;
-  flex-shrink: 0;
-}
-.board-menu .board-edit:hover {
-  background-color: var(--sub-main);
-}
-.board-menu .board-delete:hover {
-  background-color: #fce8e9;
-  color: var(--delete-btn);
-}
 
 /* ======================================
         할 일 목록
@@ -2785,8 +2742,8 @@ label[for="todo-profile"] strong {
   padding: 16px 0;
   color: var(--sub-text);
   text-align: center;
-  font-weight: 500;
-  font-size: 20px;
+  font-weight: 700;
+  font-size: 22px;
 }
 
 .board-todo-name {
