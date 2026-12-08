@@ -10,6 +10,7 @@
     <script type="module" src="./js/calendar.js"></script>
     <script type="module" src="./js/mobile-menu.js"></script>
     <script type="module" src="./js/notification-bell.js"></script>
+    <script type="module" src="./js/profile.js"></script>
   </head>
   <body>
     <!-- 모바일 전용 헤더 -->
@@ -61,7 +62,7 @@
           <img src="./icons/bell-on_icon.svg" width="28" height="28" alt="" />
         </button>
 
-        <button type="button" class="mobile-profile" aria-label="프로필">
+        <button type="button" class="mobile-profile" aria-label="프로필" aria-expanded="false" aria-controls="profile-dropdown">
           <!-- 기존 프로필 SVG  -->
           <svg
             width="20"
@@ -96,6 +97,39 @@
             />
           </svg>
         </button>
+        <div id="profile-dropdown" class="profile-dropdown" hidden>
+  <div class="profile-dropdown-card">
+
+    <!-- 드롭다운 닫기 -->
+    <button
+      type="button"
+      class="profile-dropdown-close"
+      aria-label="프로필 메뉴 닫기"
+    >
+      <img src="./icons/up_icon.svg" width="30" height="30" alt="" />
+    </button>
+
+    <!-- 프로필 정보 -->
+    <div class="profile-dropdown-info">
+      <div class="profile-icon">
+        <img src="./icons/profile_icon.svg" width="35" height="35" alt="" />
+      </div>
+
+      <h3>보람 3조님</h3>
+
+      <button type="button" class="profile-dropdown-edit">
+        프로필 수정
+      </button>
+    </div>
+
+    <!-- 로그아웃 -->
+    <button type="button" class="profile-signout">
+      <img src="./icons/logout-out_icon.svg" width="20" height="20" alt="" />
+      로그아웃
+    </button>
+
+  </div>
+</div>
       </div>
     </header>
 
@@ -316,7 +350,7 @@
           >
             <img src="./icons/bell-on_icon.svg" width="30" height="30" alt="" />
           </button>
-          <button class="search-header-button-profile">
+          <button class="search-header-button-profile" type="button" aria-label="프로필" aria-expanded="false" aria-controls="profile-dropdown" >
             <img src="./icons/profile_icon.svg" />
           </button>
         </div>
