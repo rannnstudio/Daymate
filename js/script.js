@@ -1,4 +1,5 @@
 import { bindTodoCheckbox } from "./todo-checkbox.js";
+import { bindTodoActions, initTodoActions } from "./todo-action.js";
 import "./search.js";
 import { createId } from "./id.js";
 import {
@@ -17,8 +18,6 @@ import {
   loadTodos,
   moveTodo,
   onTodosChange,
-  editTodo,
-  deleteTodo,
 } from "./todos.js";
 // 오늘의 할 일 영역
 // DOM 요소 선택
@@ -27,7 +26,6 @@ const addbtn = document.querySelector(".todo-board-top-plus-button");
 
 // 모달창 전체 컨테이너 선택
 const modal = document.querySelector(".add-modal");
-
 // 할 일 입력창 선택
 const todoInput = document.querySelector("#todo-title");
 
@@ -81,31 +79,8 @@ function addTodoRow(todo, categories) {
   priority.textContent = PRIORITY_LABELS[todo.priority] || "";
   priority.dataset.priority = todo.priority;
   item.querySelector(".todo-time").textContent = formatTime(todo.time);
-  const moreBtn = item.querySelector(".todo-more");
-  const menu = boardTemplate.content
-    .querySelector(".board-menu")
-    .cloneNode(true);
-
-  moreBtn.parentElement.append(menu);
-  moreBtn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const isHidden = menu.hidden;
-    closeBoardMenus();
-    if (isHidden) {
-      menu.hidden = false;
-      const rect = moreBtn.getBoundingClientRect();
-      menu.style.top = `${rect.top - menu.offsetHeight - 5}px`;
-      menu.style.left = `${rect.right - menu.offsetWidth}px`;
-    }
-  });
-  menu.querySelector(".board-edit").addEventListener("click", () => {
-    closeBoardMenus();
-    openEditTodo(todo);
-  });
-  menu.querySelector(".board-delete").addEventListener("click", () => {
-    closeBoardMenus();
-    openDeleteTodo(todo);
-  });
+  // 오늘의 할 일 수정·삭제 공통 기능
+  bindTodoActions(item, todo, "home");
   todoList.append(item);
 }
 
@@ -124,14 +99,18 @@ const detailPriorityLabels = {
 };
 
 const detailStatusLabels = {
-  todo: "할 일",
+  todo: "해야 할 일",
   inProgress: "진행 중",
-  done: "완료",
+  done: "완료함",
 };
 
 //상세 정보 표시 함수
 function renderTodoDetail(todo) {
   if (!detailModal || !todo) return;
+  // 저장된 최신 할 일 정보 확인
+  const currentTodo = loadTodos().find((item) => item.id === todo.id) || todo;
+
+  todo = currentTodo;
 
   detailModal.querySelector("#detail-title").textContent =
     todo.title || "제목 없음";
@@ -281,9 +260,21 @@ if (
   });
 
   function closeAddModal() {
+    // 1. 입력한 제목, 상세 내용, 시간, 카테고리 초기화
+    addForm.reset();
+
+    // 2. 카테고리 선택 표시 초기화
+    updateCategoryPreview();
+
+    // 3. 날짜와 우선순위 기본값 설정
+    dateInput.value = localDate();
+    priorityInput.value = DEFAULT_PRIORITY;
+
+    // 4. 포커스 이동
     cancelBtn.blur();
     addbtn.focus();
 
+    // 5. 모달 닫기
     modal.hidden = true;
     modal.classList.remove("active");
     modal.setAttribute("aria-hidden", "true");
@@ -513,83 +504,20 @@ const boardLists = {
   [TODO_STATUS.DONE]: document.querySelector(".todo-board-column .done-list"),
 };
 
-const editModal = document.querySelector(".modal");
-const deleteModal = document.querySelector(".delete-modal");
+// 메인 페이지 수정·삭제 모달 연결
+initTodoActions("home");
 
-// 수정 모달 글자 수 표시 요소 선택
-const editTitleInput = editModal.querySelector("#edit-todo-title");
-const editTitleCount = editModal.querySelector(".todo-description-top-count");
-const editDescriptionInput = editModal.querySelector("#edit-todo-description");
-const editDescriptionCount = editModal.querySelector(".todo-description-count");
-
-// 제목 글자 수 계산
-editTitleInput.addEventListener("input", (event) => {
-  editTitleCount.textContent = event.currentTarget.value.length + "/50자";
-});
-
-// 상세 내용 글자 수 계산
-editDescriptionInput.addEventListener("input", (event) => {
-  editDescriptionCount.textContent =
-    event.currentTarget.value.length + "/100자";
-});
-
-let selectedTodo = null;
-function openEditTodo(todo) {
-  selectedTodo = todo;
-  editModal.querySelector("#edit-todo-title").value = todo.title;
-  editModal.querySelector("#edit-todo-description").value =
-    todo.description || "";
-  openBoardModal(editModal);
-}
-function openDeleteTodo(todo) {
-  selectedTodo = todo;
-
-  openBoardModal(deleteModal);
-}
-function openBoardModal(modal) {
-  modal.hidden = false;
-  modal.classList.add("active");
-  modal.setAttribute("aria-hidden", "false");
-}
-function closeBoardModal(modal) {
-  modal.hidden = true;
-  modal.classList.remove("active");
-  modal.setAttribute("aria-hidden", "true");
-}
-editModal.querySelector(".cancel-btn")?.addEventListener("click", () => {
-  closeBoardModal(editModal);
-});
-editModal.querySelector(".modal-close")?.addEventListener("click", () => {
-  closeBoardModal(editModal);
-});
-deleteModal
-  .querySelector(".modal-delete-box-button-cancel")
-  ?.addEventListener("click", () => {
-    closeBoardModal(deleteModal);
-  });
-deleteModal
-  .querySelector(".modal-delete-box-cancel button")
-  ?.addEventListener("click", () => {
-    closeBoardModal(deleteModal);
-  });
-function closeBoardMenus() {
-  document.querySelectorAll(".board-menu").forEach((menu) => {
-    menu.hidden = true;
-  });
-  document
-    .querySelectorAll(".board-menu-container .todo-more")
-    .forEach((button) => {
-      button.setAttribute("aria-expanded", "false");
-    });
-}
 // 보드 카드 하나 만들기
 function createBoardCard(todo, status, refresh) {
   const card = boardTemplate.content.querySelector("li").cloneNode(true);
   const moveButton = card.querySelector(".board-todo-move");
 
   const nextStatus =
-    status === TODO_STATUS.TODO ? TODO_STATUS.IN_PROGRESS : TODO_STATUS.TODO;
-
+    status === TODO_STATUS.TODO
+      ? TODO_STATUS.IN_PROGRESS
+      : status === TODO_STATUS.DONE
+        ? TODO_STATUS.IN_PROGRESS
+        : TODO_STATUS.TODO;
   const date =
     typeof todo.dueDate === "string" ? todo.dueDate.replaceAll("-", ".") : "";
 
@@ -602,9 +530,14 @@ function createBoardCard(todo, status, refresh) {
     .filter(Boolean)
     .join(" ");
 
-  bindTodoCheckbox(card, todo, refresh);
+  bindTodoCheckbox(card, todo, refresh, TODO_STATUS.IN_PROGRESS);
+  // 완료함에 있는 체크박스 비활성화
+  if (status === TODO_STATUS.DONE) {
+    const checkbox = card.querySelector(".todo-check");
+    checkbox.disabled = true;
+  }
 
-  moveButton.hidden = status === TODO_STATUS.DONE;
+  moveButton.hidden = false;
 
   moveButton.textContent =
     nextStatus === TODO_STATUS.IN_PROGRESS ? "진행 중으로" : "해야 할 일로";
@@ -624,30 +557,37 @@ function createBoardCard(todo, status, refresh) {
     refresh();
   });
 
-  //수정삭제드롭다운
-  const moreBtn = card.querySelector(".todo-more");
-  const menu = card.querySelector(".board-menu");
-  const editBtn = card.querySelector(".board-edit");
-  const deleteBtn = card.querySelector(".board-delete");
-  moreBtn.addEventListener("click", (event) => {
-    event.stopPropagation();
-    const isHidden = menu.hidden;
-    closeBoardMenus();
-    if (isHidden) {
-      menu.hidden = false;
-      const rect = moreBtn.getBoundingClientRect();
-      menu.style.top = `${rect.top - menu.offsetHeight - 5}px`;
-      menu.style.left = `${rect.right - menu.offsetWidth}px`;
-      moreBtn.setAttribute("aria-expanded", "true");
+  // 칸반보드 수정·삭제 공통 기능
+  bindTodoActions(card, todo, "home");
+
+  /* == 칸반보드 카드 상세 보기 == */
+
+  card.addEventListener("click", (event) => {
+    // 체크박스, 이동 버튼, 수정/삭제 메뉴는 기존 기능 유지
+    if (event.target.closest("button, input, a, select, .board-menu")) {
+      return;
     }
-  });
-  editBtn.addEventListener("click", () => {
-    closeBoardMenus();
-    openEditTodo(todo);
-  });
-  deleteBtn.addEventListener("click", () => {
-    closeBoardMenus();
-    openDeleteTodo(todo);
+
+    // 카드 제목 선택
+    const title = event.target.closest(".board-todo-name");
+
+    // 체크박스 라벨의 빈 영역은 기존 기능 유지
+    if (event.target.closest("label") && !title) {
+      return;
+    }
+
+    // 제목 클릭 시 체크박스가 같이 선택되지 않도록 방지
+    if (title) {
+      event.preventDefault();
+    }
+
+    // 최신 할 일 정보 가져오기
+    const currentTodo = loadTodos().find((item) => item.id === todo.id);
+
+    // 상세 보기 모달 열기
+    if (currentTodo) {
+      renderTodoDetail(currentTodo);
+    }
   });
   // 할 일 카드 클릭 시 상세 보기
   card.addEventListener("click", (event) => {
@@ -657,13 +597,6 @@ function createBoardCard(todo, status, refresh) {
   });
   return card;
 }
-document.addEventListener("click", (event) => {
-  if (!event.target.closest(".board-menu-container")) {
-    closeBoardMenus();
-  }
-});
-window.addEventListener("scroll", closeBoardMenus, true);
-window.addEventListener("resize", closeBoardMenus);
 
 // 전체 할 일을 상태별 열에 표시하기
 function renderBoard(todos, refresh) {
@@ -941,50 +874,5 @@ searchInput.addEventListener("keydown", (event) => {
 onTodosChange(() => {
   if (!searchResults.hidden) {
     renderSearchResults();
-  }
-});
-const editSubmitBtn = editModal.querySelector(".edit-btn");
-const deleteSubmitBtn = deleteModal.querySelector(
-  ".modal-delete-box-button-delete",
-);
-editSubmitBtn.addEventListener("click", async () => {
-  if (!selectedTodo || editSubmitBtn.disabled) return;
-  const title = editModal.querySelector("#edit-todo-title").value.trim();
-  const description = editModal
-    .querySelector("#edit-todo-description")
-    .value.trim();
-  if (!title) {
-    alert("할 일을 입력해주세요.");
-    return;
-  }
-  editSubmitBtn.disabled = true;
-  try {
-    await editTodo(selectedTodo, {
-      title,
-      description,
-    });
-    closeBoardModal(editModal);
-    selectedTodo = null;
-    refresh();
-  } catch (error) {
-    console.error(error);
-    alert("수정하지 못했습니다.");
-  } finally {
-    editSubmitBtn.disabled = false;
-  }
-});
-deleteSubmitBtn.addEventListener("click", async () => {
-  if (!selectedTodo || deleteSubmitBtn.disabled) return;
-  deleteSubmitBtn.disabled = true;
-  try {
-    await deleteTodo(selectedTodo);
-    closeBoardModal(deleteModal);
-    selectedTodo = null;
-    refresh();
-  } catch (error) {
-    console.error(error);
-    alert("삭제하지 못했습니다.");
-  } finally {
-    deleteSubmitBtn.disabled = false;
   }
 });
