@@ -1,6 +1,9 @@
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap");
+
+/* 공통 색상 */
 :root {
-  --main: #e5eedd;
-  --sub-main: #eff0e2;
+  --main: #dae5c7;
+  --sub-main: #e5eedd;
   --work: #fbd59d;
   --study: #f7dbd5;
   --logo-text: #111111;
@@ -24,6 +27,16 @@
   --category-mint: #93cbc0;
   --category-brown: #d1b59c;
   --category-coral: #c88081;
+  --Personal: #b2c7ef;
+  --Health: #a4cb83;
+  --delete-btn: #d34b4b;
+  --cancellation-btn: #eceaed;
+  --input-field: #a8c49a;
+  --things-to-do: #86a967;
+  --ongoing: #67c2bb;
+  --limit: #919191;
+  --lettering-btn: #5c7844;
+  --completion: #9d9d9d;
 }
 
 body {
@@ -31,6 +44,7 @@ body {
   background-color: var(--background);
   margin: 0 auto;
   padding: 0;
+  font-family: "Noto Sans KR", sans-serif;
 }
 
 /* 긴 이름은 기존 사이드바 너비 안에서 줄바꿈 */
@@ -52,6 +66,211 @@ main {
   margin: 0 auto;
   padding: 0 40px;
   box-sizing: border-box;
+}
+
+/* 공통 사이드바 및 검색 */
+.sidebar {
+  position: relative;
+  width: 220px;
+  min-height: 100vh;
+  flex: 0 0 220px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--divider);
+  padding-bottom: 145px;
+}
+
+.home-logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.logo-icon {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+}
+
+.logo-title {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.header-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--logo-text);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.logo-subtitle {
+  font-size: 14px;
+  color: var(--logo-text);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.sidebar-nav {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-list li {
+  width: 180px;
+  height: 48px;
+}
+
+.nav-item {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  text-decoration: none;
+  padding: 0 15px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--main-text);
+}
+
+.nav-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.nav-item:hover {
+  background-color: var(--sub-main);
+}
+
+.nav-item.active {
+  background-color: var(--main);
+  font-weight: 600;
+}
+
+.nav-item.active .nav-icon {
+  color: #5c7844;
+}
+
+.category-section {
+  padding: 24px 20px;
+}
+
+.category-section h2 {
+  display: none;
+}
+
+.category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+}
+
+.category-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 15px;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: normal;
+  color: var(--main-text);
+}
+
+.category-icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.category-icon.work {
+  background-color: var(--work);
+}
+
+.category-icon.study {
+  background-color: var(--study);
+}
+
+.category-icon.personal {
+  background-color: var(--personal);
+}
+
+.category-icon.health {
+  background-color: var(--health);
+}
+
+.search-box button {
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  cursor: pointer;
+}
+
+.search-box input {
+  flex: 1;
+  border: none;
+  border-radius: 20px;
+  outline: none;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+.search-box img {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.search-header-button-bell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  padding: 0px;
+}
+
+.nav-img {
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  bottom: 0;
+  left: 0;
+  pointer-events: none;
 }
 
 /* PC에서는 모바일 요소 숨기기 */
@@ -112,7 +331,7 @@ main {
   display: none;
 }
 
-/* == 공통 할 일 글씨 색상 == */
+/* 공통 할 일 글씨 색상 */
 
 /* 할 일 제목 */
 .todo-name,
@@ -332,7 +551,7 @@ main {
     overflow: hidden;
   }
 
-  /*== 모바일 할 일 보드 전용 화면 ==*/
+  /* 모바일 할 일 보드 전용 화면 */
   /* 할 일 보드 화면에서 메인 헤더 숨김 */
   .home-page.board-view .main-header {
     display: none;
@@ -713,7 +932,7 @@ main {
   outline-offset: 3px;
 }
 
-/* == 공통 스크롤바 == */
+/* 공통 스크롤바 */
 
 /* Firefox */
 @supports not selector(::-webkit-scrollbar) {
@@ -746,7 +965,7 @@ main {
   height: 0;
 }
 
-/* == 할 일 보드 스크롤바 화살표 제거 == */
+/* 할 일 보드 스크롤바 화살표 제거 */
 
 .todo-list::-webkit-scrollbar-button,
 .progress-list::-webkit-scrollbar-button,
@@ -775,7 +994,7 @@ main {
   box-sizing: border-box;
 }
 
-/* == 공통 수정·삭제 드롭다운 == */
+/* 공통 수정·삭제 드롭다운 */
 .board-menu {
   position: fixed;
   z-index: 1000;
@@ -879,126 +1098,6 @@ main {
   }
 }
 
-/*프로필 수정*/
-.modal-box-profile {
-  width: 480px;
-  height: 550px;
-  background-color: var(--card);
-  color: var(--logo-text);
-  padding: 28px 28px;
-  box-sizing: border-box;
-  border-radius: 16px;
-}
-.modal-profile-header {
-  display: flex;
-}
-#todo-modal-profile-title {
-  margin: 0px;
-}
-.modal-profile-content-top {
-  margin-top: 24px;
-}
-.madal-profile-profile {
-  position: relative;
-  background-color: var(--study);
-  width: 90px;
-  height: 90px;
-  border-radius: 50px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  margin-bottom: 34px;
-}
-.modal-profile-img {
-  display: flex;
-  justify-content: center;
-}
-.modal-profile-camera {
-  width: 25px;
-  height: 25px;
-  position: absolute;
-  right: 9px;
-  bottom: 0px;
-  padding: 0px;
-  box-sizing: border-box;
-  background: transparent;
-  cursor: pointer;
-  border-radius: 50px;
-  background-color: var(--background);
-  border: navajowhite;
-  box-shadow: 0 0px 10px rgba(0, 0, 0, 0.2);
-}
-label[for="todo-profile"] {
-  display: flex;
-  justify-content: space-between;
-}
-label[for="todo-profile"] strong {
-  font-size: 16px;
-}
-.todo-profile-top-count {
-  font-size: 12px;
-}
-#todo-profile {
-  width: 424px;
-  height: 42px;
-  border-radius: 16px;
-  padding: 12px 14px;
-  box-sizing: border-box;
-  border: 1px solid var(--divider);
-}
-#todo-email {
-  width: 424px;
-  height: 42px;
-  border-radius: 16px;
-  padding: 12px 14px;
-  box-sizing: border-box;
-  border: 1px solid var(--divider);
-}
-.modal-email-content {
-  margin-top: 24px;
-}
-.modal-profile-buttons {
-  display: flex;
-  margin-top: 52px;
-  justify-content: center;
-  gap: 10px;
-}
-.todo-profile-nickname-box {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 16px;
-  width: 35px;
-  height: 20px;
-  color: #5c7844;
-  background-color: var(--button);
-  font-size: 10px;
-}
-.modal-box-profile {
-  max-width: calc(100% - 32px);
-  height: auto;
-  max-height: calc(100dvh - 32px);
-  overflow: auto;
-}
-.profile-modal #todo-profile,
-.profile-modal #todo-email {
-  width: 100%;
-}
-
-.profile-modal {
-  display: none;
-  justify-content: center;
-  align-items: center;
-  position: fixed;
-  z-index: 999;
-  inset: 0;
-  background-color: rgba(0, 0, 0, 0.3);
-}
-
-.profile-modal.active {
-  display: flex;
-}
-
 .search-header-button-moum,
 .serch-header-button-moum,
 .mobile-header-actions {
@@ -1009,7 +1108,7 @@ label[for="todo-profile"] strong {
   display: none;
 }
 
-/* 프로필 수정 전체 컨테이너 1번*/
+/* 프로필 수정 전체 컨테이너 1번 */
 .profile-dropdown {
   box-sizing: border-box;
   position: absolute;
@@ -1148,5 +1247,226 @@ label[for="todo-profile"] strong {
   /* 로그아웃 컨테이너 */
   .profile-signout {
     font-size: 12px;
+  }
+}
+
+/* 프로필 수정 모달 */
+.profile-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+}
+.profile-modal.active {
+  display: flex;
+}
+.profile-modal .modal-box-profile {
+  width: 480px;
+  max-width: 100%;
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: 28px;
+  border-radius: 16px;
+  background: var(--card);
+  box-sizing: border-box;
+  color: var(--main-text);
+}
+.profile-modal .modal-profile-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.profile-modal #todo-modal-profile-title {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--main-text);
+}
+.profile-modal .modal-close {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.profile-modal .modal-content,
+.profile-modal .modal-profile-content-top {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.profile-modal .modal-profile-content-top {
+  margin-top: 24px;
+}
+.profile-modal .modal-profile-img {
+  display: flex;
+  justify-content: center;
+}
+.profile-modal .madal-profile-profile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px;
+  height: 90px;
+  margin-bottom: 34px;
+  border-radius: 50%;
+  background: var(--study);
+}
+.profile-modal .modal-profile-camera {
+  position: absolute;
+  right: 9px;
+  bottom: 0;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--background);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+}
+.profile-modal label[for="todo-profile"],
+.profile-modal label[for="todo-email"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.profile-modal label[for="todo-profile"] strong,
+.profile-modal label[for="todo-email"] strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  line-height: 20px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--main-text);
+}
+.profile-modal .todo-profile-nickname-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 20px;
+  border-radius: 16px;
+  background: var(--button);
+  color: var(--todo-btn);
+  font-size: 10px;
+}
+.profile-modal .todo-profile-top-count {
+  font-size: 12px;
+  color: #777;
+}
+.profile-modal #todo-profile,
+.profile-modal #todo-email {
+  display: block;
+  width: 100%;
+  height: 42px;
+  padding: 12px 14px;
+  border: 1px solid var(--divider);
+  border-radius: 16px;
+  background: var(--card);
+  font: inherit;
+  color: var(--main-text);
+  box-sizing: border-box;
+}
+.profile-modal .modal-email-content {
+  margin-top: 24px;
+}
+.profile-modal .modal-profile-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 52px;
+}
+.profile-modal .modal-profile-buttons .cancel-btn,
+.profile-modal .modal-profile-buttons .edit-btn {
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  max-width: 150px;
+  height: 44px;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.profile-modal .modal-profile-buttons .cancel-btn {
+  border: 1px solid var(--divider);
+  background: var(--card);
+  color: var(--main-text);
+}
+.profile-modal .modal-profile-buttons .edit-btn {
+  border: 0;
+  background: var(--button);
+  color: var(--todo-btn);
+}
+@media (max-width: 480px) {
+  .profile-modal .modal-box-profile {
+    padding: 24px 20px;
+  }
+  .profile-modal .modal-profile-buttons .cancel-btn,
+  .profile-modal .modal-profile-buttons .edit-btn {
+    max-width: none;
+  }
+}
+
+/* 완료한 일 제목 */
+.done-list .board-todo-name,
+.calendar-page .day-todo.done .day-name {
+  color: #888888;
+  text-decoration: line-through;
+}
+
+/* 프로필 사진 미리보기 */
+.profile-modal .modal-profile-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.profile-modal
+  .madal-profile-profile:has(.modal-profile-photo:not([hidden]))
+  > svg {
+  display: none;
+}
+.profile-modal .modal-profile-photo[hidden] {
+  display: none;
+}
+.profile-modal .modal-profile-camera {
+  z-index: 1;
+}
+
+/* 프로필 수정 모달 모바일 반응형 */
+@media screen and (max-width: 600px) {
+  .profile-modal .modal-box-profile {
+    width: calc(100% - 32px);
+    max-width: 400px;
+    min-width: 0;
+    height: auto;
+    max-height: calc(100dvh - 32px);
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-y: auto;
+  }
+
+  .profile-modal .modal-box-profile input {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
   }
 }

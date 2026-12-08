@@ -11,11 +11,12 @@
     <script type="module" src="./js/mobile-menu.js"></script>
     <script type="module" src="./js/notification-bell.js"></script>
     <script type="module" src="./js/profile.js"></script>
+
   </head>
   <body class="home-page">
-    <!-- 모바일 전용 헤더 영역 -->
+    <!-- 모바일 헤더 -->
     <header class="mobile-header">
-      <!-- 햄버거 메뉴 -->
+      <!-- 모바일 메뉴 -->
       <button
         type="button"
         class="mobile-menu-btn"
@@ -52,7 +53,7 @@
 
       <!-- 알림 및 프로필 -->
       <div class="mobile-header-actions">
-        <!-- 모바일 알림 버튼 -->
+        <!-- 모바일 알림 -->
         <button type="button" class="mobile-bell"
                 aria-label="알림 아이콘 끄기" aria-pressed="false">
           <img src="./icons/bell-on_icon.svg" width="28" height="28" alt="" />
@@ -66,7 +67,7 @@
          aria-controls="profile-dropdown"
          >
 
-          <!-- 기존 프로필 SVG  -->
+          <!-- 프로필 아이콘 -->
           <svg
             width="20"
             height="20"
@@ -100,7 +101,7 @@
             />
           </svg>
         </button>
-      <!-- 공통 프로필 드롭다운 -->
+      <!-- 프로필 드롭다운 -->
       <div id="profile-dropdown" class="profile-dropdown" hidden>
         <div class="profile-dropdown-card">
 
@@ -113,7 +114,6 @@
             <img src="./icons/up_icon.svg" width="30" height="30" alt="" />
           </button>
 
-          <!-- 프로필 정보 -->
           <div class="profile-dropdown-info">
             <div class="profile-icon">
               <img src="./icons/profile_icon.svg" width="35" height="35" alt="" />
@@ -126,7 +126,6 @@
             </button>
           </div>
 
-          <!-- 로그아웃 -->
           <button type="button" class="profile-signout">
             <img src="./icons/logout-out_icon.svg" width="20" height="20" alt="" />
             로그아웃
@@ -137,11 +136,11 @@
       </div>
     </header>
 
-    <!-- 사이드바 영역 -->
-    <!-- 헤더 로고 및 검색 -->
+    <!-- 사이드바 -->
+    <!-- 사이드바 -->
     <aside class="sidebar" id="sidebar">
       <header class="sidebar-header">
-        <!-- 로고: 220 x 120 -->
+        <!-- 사이드바 로고 -->
         <a href="./index.html" class="home-logo">
           <svg
             class="logo-icon"
@@ -188,9 +187,9 @@
       </button>
       </header>
 
-      <!-- 목록 영역 -->
+      <!-- 메뉴 목록 -->
       <nav class="sidebar-nav">
-        <!-- 목록 이동: 220 × 244px gap:5px-->
+        <!-- 메뉴 목록 -->
         <ul class="nav-list">
           <li>
             <a href="./index.html" class="nav-item active">
@@ -284,7 +283,7 @@
         </ul>
       </nav>
       <section class="category-section">
-        <!-- 카테고리 색상: 320 × 176px -->
+        <!-- 카테고리 목록 -->
         <h2 class="category-title">카테고리</h2>
         <ul class="category-list"></ul>
       </section>
@@ -318,15 +317,15 @@
         </defs>
       </svg>
     </aside>
-    <!-- 모바일 사이드바 바깥 어두운 배경 -->
+    <!-- 모바일 메뉴 배경 -->
     <div class="sidebar-overlay"></div>
 
-    <!-- 헤더 영역 -->
+    <!-- 메인 헤더 -->
     <main class="main-all">
       <div class="main-content">
         <section class="main-header">
           <div class="main-header-logo">
-            <!-- 사이트 제목: 368 × 96px -->
+            <!-- 페이지 제목 -->
             <p class="today-date"></p>
             <h2 class="main-header-title">좋은 하루예요, 보람3조님!</h2>
             <p class="main-header-subtitle">
@@ -334,7 +333,7 @@
             </p>
           </div>
 
-          <!--검색창-->
+          <!-- 검색창 -->
           <div class="search-header">
             <form class="search-box" autocomplete="off">
               <button type="submit" aria-label="검색">
@@ -353,8 +352,8 @@
                 <button type="button" class="search-clear" aria-label="검색어 지우기" hidden>
                   <img src="./icons/close_icon.svg" alt="닫기 버튼" />
                 </button>
-              </div>        
-              <!-- 검색 결과 드롭다운 -->
+              </div>
+              <!-- 검색 결과 -->
               <div class="todo-search-results" hidden>
                 <!-- 검색 결과 개수 -->
                 <div class="todo-search-results-header">
@@ -369,7 +368,7 @@
               </div>
             </form>
             <div class="serch-header-button-moum">
-              <!-- 데스크톱 알림 버튼 -->
+              <!-- PC 알림 -->
               <button type="button" class="search-header-button-bell"
                       aria-label="알림 아이콘 끄기" aria-pressed="false">
                 <img src="./icons/bell-on_icon.svg" width="30" height="30" alt="" />
@@ -382,9 +381,9 @@
           </div>
         </section>
 
-        <!-- 이미지, 오늘의 할일 ,캘린더, 오늘의 진행률 영역-->
+        <!-- 오늘의 할 일 영역 -->
         <article class="today-todo">
-          <!-- 배경 이미지: 248 × 364px -->
+          <!-- 배너 이미지 -->
 
           <figure class="todo-image">
             <img
@@ -394,7 +393,7 @@
               width="270"
               height="364"
             />
-            <!-- 모바일 이미지 -->
+            <!-- 모바일 배너 -->
             <img
               src="./images/Mobile_image.jpg"
               alt="할 일 배너"
@@ -403,7 +402,7 @@
           </figure>
 
           <article class="todo-container">
-            <!-- 할일 추가하기: 359px × 364px -->
+            <!-- 할 일 추가 -->
             <div class="today-todo-header">
               <div class="todo-title-container">
                 <div class="todo-title">
@@ -427,15 +426,15 @@
 
                 </div>
 
-                <!-- 정렬 카테고리 영역 -->
+                <!-- 정렬 및 카테고리 -->
                 <div class="todo-sort-container">
                   <button type="button" class="todo-sort-button" aria-expanded="false" aria-controls="todo-sort-list">
-                    <!-- 왼쪽 아이콘 -->
+
                     <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M9.10146 4.02372C9.01437 3.93641 8.91092 3.86714 8.79702 3.81988C8.68312 3.77262 8.56102 3.74829 8.43771 3.74829C8.31439 3.74829 8.19229 3.77262 8.07839 3.81988C7.9645 3.86714 7.86104 3.93641 7.77396 4.02372L2.14896 9.64872C1.97292 9.82475 1.87402 10.0635 1.87402 10.3125C1.87402 10.5614 1.97292 10.8002 2.14896 10.9762C2.325 11.1523 2.56375 11.2512 2.81271 11.2512C3.06166 11.2512 3.30042 11.1523 3.47646 10.9762L7.50021 6.95059V25.3125C7.50021 25.5611 7.59898 25.7996 7.7748 25.9754C7.95061 26.1512 8.18907 26.25 8.43771 26.25C8.68635 26.25 8.9248 26.1512 9.10062 25.9754C9.27644 25.7996 9.37521 25.5611 9.37521 25.3125V6.95059L13.399 10.9762C13.575 11.1523 13.8138 11.2512 14.0627 11.2512C14.3117 11.2512 14.5504 11.1523 14.7265 10.9762C14.9025 10.8002 15.0014 10.5614 15.0014 10.3125C15.0014 10.0635 14.9025 9.82475 14.7265 9.64872L9.10146 4.02372ZM20.9121 25.9875C21.0868 26.1559 21.32 26.25 21.5627 26.25C21.8054 26.25 22.0386 26.1559 22.2133 25.9875L27.8383 20.55C27.927 20.4645 27.9979 20.3625 28.0471 20.2496C28.0963 20.1367 28.1228 20.0153 28.1251 19.8922C28.1273 19.7691 28.1053 19.6468 28.0603 19.5322C28.0153 19.4176 27.9481 19.313 27.8627 19.2243C27.7773 19.1357 27.6752 19.0648 27.5623 19.0156C27.4495 18.9664 27.328 18.9399 27.2049 18.9376C27.0818 18.9353 26.9595 18.9573 26.8449 19.0024C26.7303 19.0474 26.6257 19.1145 26.5371 19.2L22.5002 23.1018V4.68934C22.5002 4.4407 22.4014 4.20224 22.2256 4.02643C22.0498 3.85061 21.8113 3.75184 21.5627 3.75184C21.3141 3.75184 21.0756 3.85061 20.8998 4.02643C20.724 4.20224 20.6252 4.4407 20.6252 4.68934V23.1018L16.5902 19.2018C16.502 19.115 16.3976 19.0465 16.2828 19.0003C16.168 18.9541 16.0453 18.931 15.9215 18.9325C15.7978 18.9339 15.6756 18.9598 15.562 19.0087C15.4483 19.0576 15.3455 19.1286 15.2593 19.2174C15.1732 19.3062 15.1056 19.4112 15.0602 19.5264C15.0149 19.6415 14.9928 19.7644 14.9952 19.8881C14.9976 20.0118 15.0244 20.1338 15.0742 20.2471C15.124 20.3604 15.1957 20.4627 15.2852 20.5481L20.9121 25.9875Z" fill="#555555"/>
                     </svg>
                     <span>정렬</span>
-                    <!-- 오른쪽 아이콘 -->
+
                     <svg width="25" height="25" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M22.5 11.25L15 18.75L7.5 11.25" stroke-width="1" stroke="#555555"/>
                     </svg>
@@ -451,9 +450,9 @@
               </div>
 
               <span class="today-total"></span>
-              
+
               <ul class="today-todo-list custom-scroll"></ul>
-              <!-- 적용 li 템플릿 -->
+
               <template id="today-todo-template">
                 <li class="todo-item">
                   <label class="todo-left todo-check-label">
@@ -495,11 +494,10 @@
             </div>
           </article>
 
-          <!-- 캘린더 영역 -->
           <section class="calendar-area" aria-label="달력 및 진행률">
-            <!-- 캘린더: 340 × 236px -->
+            <!-- 캘린더 -->
             <div class="calendar">
-              <!-- 캘린더 헤더: 325 × 30px -->
+              <!-- 캘린더 헤더 -->
               <div class="header">
                 <div class="year-month" aria-live="polite"></div>
                 <!-- 달력 이동 버튼 -->
@@ -546,9 +544,9 @@
                 </div>
               </div>
 
-              <!-- 요일 및 날짜 영역: 310 × 185px -->
+              <!-- 요일 및 날짜 -->
               <div class="calendar-body">
-                <!-- 요일 -->
+
                 <div class="days">
                   <div class="day">일</div>
                   <div class="day">월</div>
@@ -564,7 +562,7 @@
             </div>
 
             <!-- 오늘의 진행률 영역 -->
-            <!-- 오늘의 진행률: 340 × 104px -->
+            <!-- 오늘의 진행률 -->
             <div class="today-progress">
               <div class="progress-info">
                 <h2>
@@ -601,9 +599,9 @@
 
         <!-- 할일 보드 영역 -->
         <article>
-          <!-- 할일 보드 전체: 1173 × 448px -->
+          <!-- 할 일 보드 -->
           <section class="todo-board" id="todo-board">
-            <!-- 할 일 보드 제목: 1173 × 64px -->
+            <!-- 보드 제목 -->
             <div class="todo-board-top">
               <div class="todo-board-header">
                 <div class="todo-board-header-start">
@@ -716,7 +714,6 @@
                       </button>
                     </div>
                   </div>
-                  <!-- 수정, 삭제 드롭다운 끝 -->
 
                 </div>
 
@@ -728,7 +725,7 @@
             </template>
             <div class="todo-board-columns">
               <div class="todo-board-column">
-                <!-- 해야할 일: 375 × 329px -->
+                <!-- 해야 할 일 -->
                 <div class="todo-board-column-header">
                   <svg
                     width="20"
@@ -751,7 +748,7 @@
               </div>
 
               <div class="todo-board-column">
-                <!-- 진행 중: 375 × 329px -->
+                <!-- 진행 중 -->
                 <div class="todo-board-column-header">
                   <svg
                     width="20"
@@ -774,7 +771,7 @@
               </div>
 
               <div class="todo-board-column">
-                <!-- 완료한 일: 375 × 329px -->
+                <!-- 완료한 일 -->
                 <div class="todo-board-column-header">
                   <svg
                     width="20"
@@ -801,20 +798,18 @@
       </div>
     </main>
 
-    <!-- 할일 추가하기 모달-->
+    <!-- 할 일 추가 모달 -->
     <section
-
       class="add-modal"
       role="dialog"
       aria-hidden="true"
       aria-labelledby="todo-modal-title"
-
     >
       <div class="modal-add-box">
         <header class="modal-header">
           <div class="modal-title-group">
             <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고">
-        
+
             <div class="modal-title-text">
               <h3 id="todo-modal-title">할 일 추가하기</h3>
               <p class="modal-subtitle">새로운 할 일을 등록해보세요.</p>
@@ -857,7 +852,7 @@
           </button>
         </header>
 
-        <!-- 할일 추가하기 폼 -->
+        <!-- 할 일 추가 폼 -->
         <form>
           <div class="modal-content">
             <hr class="modal-top-hr" />
@@ -875,7 +870,6 @@
                 required
               />
 
-              <!-- 상세 내용 -->
               <div class="modal-content">
                 <label for="todo-description"
                   ><strong>상세 내용</strong
@@ -1040,8 +1034,8 @@
         </form>
       </div>
     </section>
-    <!-- 모달 영역 -->
-    <!-- 할일 수정하기 모달-->
+
+    <!-- 할 일 수정 모달 -->
       <section
         class="modal"
         role="dialog"
@@ -1316,7 +1310,7 @@
         </div>
       </section>
 
-      <!-- 할 일 상세 보기 모달  -->
+      <!-- 할 일 상세 보기 모달 -->
       <section
         class="todo-detail-modal"
         aria-labelledby="todo-detail-title"
@@ -1324,11 +1318,9 @@
       >
         <div class="todo-detail-box">
 
-          <!-- 모달 헤더 -->
           <header class="todo-detail-header">
             <div class="todo-detail-title-group">
 
-              <!-- 상세 보기 아이콘 -->
               <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고">
 
               <div class="todo-detail-title-text">
@@ -1372,19 +1364,16 @@
           <!-- 상세 정보 -->
           <div class="todo-detail-content">
 
-            <!-- 제목 -->
             <div class="todo-detail-field">
               <h4>제목</h4>
               <p id="detail-title"></p>
             </div>
 
-            <!-- 상세 내용 -->
             <div class="todo-detail-field">
               <h4>상세 내용</h4>
               <p id="detail-description"></p>
             </div>
 
-            <!-- 카테고리 / 우선순위 -->
             <div class="todo-detail-grid">
               <div class="todo-detail-field">
                 <h4>카테고리</h4>
@@ -1397,7 +1386,6 @@
               </div>
             </div>
 
-            <!-- 날짜 / 시간 -->
             <div class="todo-detail-grid">
               <div class="todo-detail-field">
                 <h4>날짜</h4>
@@ -1410,14 +1398,12 @@
               </div>
             </div>
 
-            <!-- 진행 상태 -->
             <div class="todo-detail-field">
               <h4>진행 상태</h4>
               <p id="detail-status"></p>
             </div>
           </div>
 
-          <!-- 하단 닫기 버튼 -->
           <footer class="todo-detail-footer">
             <button
               type="button"
@@ -1435,7 +1421,6 @@
       role="dialog"
       aria-hidden="true"
       aria-labelledby="todo-modal-title"
-
     >
       <div class="modal-box-profile">
         <header class="modal-profile-header">
@@ -1477,7 +1462,7 @@
 <path d="M10.8784 14.2498C10.6298 14.2498 10.3913 14.3485 10.2155 14.5243C10.0397 14.7002 9.94092 14.9386 9.94092 15.1873V16.1248C9.94092 16.3734 10.0397 16.6119 10.2155 16.7877C10.3913 16.9635 10.6298 17.0623 10.8784 17.0623C11.1271 17.0623 11.3655 16.9635 11.5413 16.7877C11.7171 16.6119 11.8159 16.3734 11.8159 16.1248V15.1873C11.8159 14.9386 11.7171 14.7002 11.5413 14.5243C11.3655 14.3485 11.1271 14.2498 10.8784 14.2498ZM18.3784 14.2498C18.1298 14.2498 17.8913 14.3485 17.7155 14.5243C17.5397 14.7002 17.4409 14.9386 17.4409 15.1873V16.1248C17.4409 16.3734 17.5397 16.6119 17.7155 16.7877C17.8913 16.9635 18.1298 17.0623 18.3784 17.0623C18.6271 17.0623 18.8655 16.9635 19.0413 16.7877C19.2171 16.6119 19.3159 16.3734 19.3159 16.1248V15.1873C19.3159 14.9386 19.2171 14.7002 19.0413 14.5243C18.8655 14.3485 18.6271 14.2498 18.3784 14.2498Z" fill="#402A32"/>
 <path d="M14.6281 19.9741C14.1247 20.4794 13.2622 20.8122 12.2844 20.8122C11.3169 20.8122 10.4638 20.4869 9.95752 19.991C10.07 20.6697 10.8275 24.0935 14.6281 24.0935C18.4288 24.0935 19.1853 20.6697 19.2988 19.991C18.7925 20.4869 17.9394 20.8122 16.9719 20.8122C15.9931 20.8122 15.1316 20.4794 14.6281 19.9741Z" fill="#BB1D80"/>
 </svg>
-<button type="" class="modal-profile-camera">
+<button type="button" class="modal-profile-camera" aria-label="프로필 사진 변경">
 <svg  width="17" height="17" viewBox="0 0 30 25" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M25.625 10.625C25.625 9.9075 25.0925 9.375 24.375 9.375H20.625C20.5172 9.37498 20.4112 9.34705 20.3173 9.29394C20.2234 9.24082 20.1449 9.16432 20.0894 9.07188L18.3956 6.25H11.6044L9.91125 9.07188C9.85566 9.16441 9.77704 9.24097 9.68306 9.29409C9.58909 9.34721 9.48295 9.37509 9.375 9.375H5.625C4.9075 9.375 4.375 9.9075 4.375 10.625V22.5C4.375 23.2175 4.9075 23.75 5.625 23.75H24.375C25.0925 23.75 25.625 23.2175 25.625 22.5V10.625ZM26.875 22.5C26.875 23.9075 25.7825 25 24.375 25H5.625C4.2175 25 3.125 23.9075 3.125 22.5V10.625C3.125 9.2175 4.2175 8.125 5.625 8.125H9.02125L10.7144 5.30312L10.7606 5.23625C10.8192 5.16257 10.8936 5.10306 10.9783 5.06216C11.063 5.02125 11.1559 5 11.25 5H18.75C18.8579 5.00002 18.9639 5.02795 19.0577 5.08106C19.1516 5.13418 19.2301 5.21068 19.2856 5.30312L20.9794 8.125H24.375C25.7825 8.125 26.875 9.2175 26.875 10.625V22.5Z" fill="#555555"/>
 <path d="M18.75 16.25C18.75 15.2554 18.3549 14.3016 17.6517 13.5983C16.9484 12.8951 15.9946 12.5 15 12.5C14.0054 12.5 13.0516 12.8951 12.3483 13.5983C11.6451 14.3016 11.25 15.2554 11.25 16.25C11.25 17.2446 11.6451 18.1984 12.3483 18.9017C13.0516 19.6049 14.0054 20 15 20C15.9946 20 16.9484 19.6049 17.6517 18.9017C18.3549 18.1984 18.75 17.2446 18.75 16.25ZM20 16.25C20 17.5761 19.4732 18.8479 18.5355 19.7855C17.5979 20.7232 16.3261 21.25 15 21.25C13.6739 21.25 12.4021 20.7232 11.4645 19.7855C10.5268 18.8479 10 17.5761 10 16.25C10 14.9239 10.5268 13.6521 11.4645 12.7145C12.4021 11.7768 13.6739 11.25 15 11.25C16.3261 11.25 17.5979 11.7768 18.5355 12.7145C19.4732 13.6521 20 14.9239 20 16.25Z" fill="#555555"/>
@@ -1498,21 +1483,19 @@
                 required
               />
 
-              <!-- 상세 내용 -->
               <div class="modal-email-content">
                 <label for="todo-email"
                   ><strong>이메일<span class="todo-profile-nickname-box">필수</span></strong
                   ></label
                 >
                 <input
-                  type="text"
+                  type="email"
                   id="todo-email"
                   name="todo-email"
-                  placeholder="이메일 아이디를 입력하세요."
-                ></input>
+                  placeholder="이메일 아이디를 입력하세요." required />
               </div>
             </div>
-            
+
           <div class="modal-profile-buttons">
             <button type="button" class="cancel-btn">취소</button>
             <button type="submit" class="edit-btn">저장하기</button>
