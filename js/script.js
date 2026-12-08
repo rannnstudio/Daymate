@@ -624,7 +624,38 @@ function renderBoard(todos, refresh) {
     list.scrollTop = scrollTop;
   }
 }
-
+//등록일 정렬
+let sortType = "등록일";
+function sortTodos(todos) {
+  const list = [...todos];
+  switch (sortType) {
+    case "등록일":
+      return list.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    case "카테고리":
+      return list.sort((a, b) => {
+        const aCategory = a.category || "미분류";
+        const bCategory = b.category || "미분류";
+        if (aCategory === "미분류" && bCategory !== "미분류") return 1;
+        if (aCategory !== "미분류" && bCategory === "미분류") return -1;
+        return aCategory.localeCompare(bCategory);
+      });
+    case "마감일":
+      return list.sort((a, b) => {
+        if (!a.time && b.time) return 1;
+        if (a.time && !b.time) return -1;
+        return (a.time || "").localeCompare(b.time || "");
+      });
+    case "우선순위":
+      const priority = {
+        high: 1,
+        medium: 2,
+        low: 3,
+      };
+      return list.sort((a, b) => priority[a.priority] - priority[b.priority]);
+    default:
+      return list;
+  }
+}
 // 7. 전체 화면 렌더링
 function render() {
   if (todoList && todoTemplate) {
@@ -637,7 +668,7 @@ function render() {
         ? "오늘의 할 일"
         : prettyDate(selectedDate) + " 할 일";
 
-    const dayTodos = getDateTodos(state.todos, selectedDate);
+    const dayTodos = sortTodos(getDateTodos(state.todos, selectedDate));
     todoList.replaceChildren();
 
     if (dayTodos.length === 0) {
@@ -875,4 +906,10 @@ onTodosChange(() => {
   if (!searchResults.hidden) {
     renderSearchResults();
   }
+});
+document.querySelectorAll(".todo-sort-list button").forEach((button) => {
+  button.addEventListener("click", () => {
+    sortType = button.textContent.trim();
+    render();
+  });
 });
