@@ -170,6 +170,30 @@ export function onTodosChange(refresh) {
   });
 }
 
+// 카테고리 정렬 함수
+function sortByCategory() {
+  const list = document.querySelector(".today-todo-list");
+  const items = Array.from(list.children);
+  const order = ["health", "work", "study", "persnal"];
+  items.sort((a, b) => {
+    const A = a.querySelector(".todo-category-name").textContent.trim();
+    const B = b.querySelector(".todo-category-name").textContent.trim();
+    return order.indexOf(A) - order.indexOf(B);
+  });
+  items.forEach((item) => list.appendChild(item));
+}
+//우선순위
+function sortByPriority() {
+  const list = document.querySelector(".today-todo-list");
+  const items = Array.from(list.querySelectorAll(".todo-item"));
+  const order = ["높음", "보통", "낮음"];
+  items.sort((a, b) => {
+    const A = a.querySelector(".todo-priority").textContent.trim();
+    const B = b.querySelector(".todo-priority").textContent.trim();
+    return order.indexOf(A) - order.indexOf(B);
+  });
+  items.forEach((item) => list.appendChild(item));
+}
 // 정렬 카테고리
 // 정렬 버튼 선택
 const sortbtn = document.querySelector(".todo-sort-button");
@@ -209,7 +233,14 @@ if (sortbtn && sortlist && sortcontainer) {
       if (sorttext) {
         sorttext.textContent = item.textContent;
       }
-
+      //카테고리 정렬
+      if (item.dataset.value === "sort-title") {
+        sortByCategory();
+      }
+      //우선순위정렬
+      if (item.dataset.value === "sort-priority") {
+        sortByPriority();
+      }
       // 정렬 목록 닫기
       sortlist.hidden = true;
       sortbtn.setAttribute("aria-expanded", "false");
@@ -222,50 +253,5 @@ if (sortbtn && sortlist && sortcontainer) {
       sortlist.hidden = true;
       sortbtn.setAttribute("aria-expanded", "false");
     }
-  });
-}
-
-// 할 일 수정 및 진행 상태 연동
-export function editTodo(todo, changes) {
-  return updateTodoStatus(todo, (item, now) => {
-    // 수정하기 전 상태
-    const previousStatus = item.status;
-
-    // 제목, 내용, 카테고리, 우선순위,
-    // 날짜, 시간, 진행 상태 수정
-    Object.assign(item, changes);
-
-    // 진행 상태를 수정한 경우
-    if (changes.status !== undefined) {
-      // 완료 상태로 변경
-      if (item.status === TODO_STATUS.DONE) {
-        // 이미 완료한 할 일이면 완료일 유지
-        // 새롭게 완료한 경우 현재 시간 저장
-        if (previousStatus !== TODO_STATUS.DONE) {
-          item.completedAt = now;
-        }
-      } else {
-        // 완료가 아닌 상태는 완료일 제거
-        item.completedAt = null;
-      }
-
-      // 이전 진행 상태 기록 제거
-      if (previousStatus !== item.status) {
-        delete item.previousStatus;
-      }
-    }
-  });
-}
-
-export async function deleteTodo(todo) {
-  return updateTodos(todo.storageKey, (todos) => {
-    const index = todo.id
-      ? todos.findIndex((item) => item?.id === todo.id)
-      : todo.storageIndex;
-    const item = todos[index];
-    if (!item || (!todo.id && (item.id || item.title !== todo.title))) {
-      throw new Error("삭제할 할 일을 찾지 못했습니다.");
-    }
-    todos.splice(index, 1);
   });
 }
