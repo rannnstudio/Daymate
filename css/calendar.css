@@ -1,34 +1,3 @@
-:root {
-  --main: #dae5c7;
-  --sub-main: #eff0e2;
-  --logo-text: #111111;
-  --main-text: #333333;
-  --background: #faf7f0;
-  --card: #ffffff;
-  --work: #fbd59d;
-  --study: #f7dbd5;
-  --personal: #b2c7ef;
-  --health: #a4cb83;
-  --delete-btn: #d34b4b;
-  --cancellation-btn: #eceaed;
-  --button: #e8e9d7;
-  --divider: #d9d9d9;
-  /* 입력상 클릭 했을 떄 색상 */
-  --input-field: #a8c49a;
-  /* 해야 할 일 색상 */
-  --things-to-do: #86a967;
-  /* 진행 중 색상 */
-  --ongoing: #67c2bb;
-  --category-pink: #f6d5d3;
-  --category-orange: #fad398;
-  --category-blue: #b4c8f0;
-  --category-green: #a4ce85;
-  --category-purple: #b8aed8;
-  --category-mint: #93cbc0;
-  --category-brown: #d1b59c;
-  --category-coral: #c88081;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -57,19 +26,6 @@ main {
 }
 
 /* 사이드바 전체 레이아웃 */
-.sidebar {
-  position: relative;
-  width: 220px;
-  min-height: 100vh;
-  flex: 0 0 220px;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  border-right: 1px solid var(--divider);
-  padding-bottom: 145px;
-}
-
-/*사이드바 헤더 정렬*/
 .sidebar-header {
   width: 100%;
   height: 120px;
@@ -80,155 +36,6 @@ main {
   padding: 0 10px;
 }
 
-.home-logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  text-decoration: none;
-}
-
-.logo-icon {
-  width: 68px;
-  height: 68px;
-  flex-shrink: 0;
-}
-
-.logo-title {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-}
-
-.header-title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--logo-text);
-  margin: 0;
-  line-height: 1.2;
-}
-
-.logo-subtitle {
-  font-size: 14px;
-  color: var(--logo-text);
-  margin: 0;
-  white-space: nowrap;
-}
-
-/*목록 이동*/
-.sidebar-nav {
-  padding: 18px 20px;
-  border-bottom: 1px solid var(--divider);
-}
-.nav-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  margin: 0;
-  justify-content: center;
-  align-items: center;
-  gap: 5px;
-}
-
-.nav-list li {
-  width: 180px;
-  height: 48px;
-}
-
-.nav-item {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-  text-decoration: none;
-  padding: 0 15px;
-  border-radius: 16px;
-  font-size: 17px;
-  font-weight: 500;
-  color: var(--main-text);
-}
-.nav-icon {
-  width: 24px;
-  height: 24px;
-  flex-shrink: 0;
-}
-.nav-item:hover {
-  background-color: var(--sub-main);
-}
-.nav-item.active {
-  background-color: var(--main);
-  font-weight: 600;
-}
-
-.nav-item.active .nav-icon {
-  color: #5c7844;
-}
-
-/*카테고리 목록*/
-.category-section {
-  padding: 24px 20px;
-}
-
-.category-section h2 {
-  display: none; /* 시안에 없는 제목 숨김 */
-}
-
-.category-list {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 0;
-  margin: 0;
-}
-.category-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 15px;
-  font-size: 16px;
-  font-weight: 400;
-  line-height: normal;
-  color: var(--main-text);
-}
-
-.category-icon {
-  width: 16px;
-  height: 16px;
-  flex-shrink: 0;
-  border-radius: 50%;
-}
-
-.category-icon.work {
-  background-color: var(--work);
-}
-.category-icon.study {
-  background-color: var(--study);
-}
-.category-icon.personal {
-  background-color: var(--personal);
-}
-.category-icon.health {
-  background-color: var(--health);
-}
-
-/*하단 장식 나뭇잎*/
-.nav-img {
-  position: absolute;
-  width: 145px;
-  height: 145px;
-  bottom: 0;
-  left: 0;
-  pointer-events: none;
-}
-
-/*검색창*/
 .search-header {
   display: flex;
   justify-content: flex-end;
@@ -250,45 +57,10 @@ main {
   gap: 10px;
   box-sizing: border-box;
 }
-.search-box button {
-  border: none;
-  padding: 0;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  cursor: pointer;
-}
-.search-box input {
-  flex: 1;
-  border: none;
-  border-radius: 20px;
-  outline: none;
-  width: 100%;
-  height: 100%;
-  box-sizing: border-box;
-}
-.search-box img {
-  flex-shrink: 0;
-  width: 24;
-  height: 24;
-}
 .search-header-button-moum {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.search-header-button-bell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: transparent;
-  border: none;
-  cursor: pointer;
-  width: 30px;
-  height: 30px;
-  padding: 0px;
 }
 .search-header-button-bell img {
   width: 30px;
@@ -358,7 +130,7 @@ main {
   color: var(--sub-text);
 }
 
-/*캘린더 카드와 그날의 할 일 목록*/
+/* 캘린더 카드와 그날의 할 일 목록 */
 .calendar-day-card {
   display: flex;
   align-items: flex-start;
@@ -573,7 +345,7 @@ main {
   outline-offset: 2px;
 }
 
-/**그날의 할 일 컨테이너**/
+/* 그날의 할 일 컨테이너 */
 .todo-container {
   display: flex;
   flex-direction: column;
@@ -817,12 +589,12 @@ main {
   }
 }
 
-/*모바일 추가 버튼*/
+/* 모바일 추가 버튼 */
 .todo-board-plus-button {
   display: none;
 }
 
-/* 모바일 반응형 미디어 쿼리*/
+/* 모바일 반응형 미디어 쿼리 */
 @media (max-width: 768px) {
   body {
     flex-direction: column;
@@ -839,9 +611,9 @@ main {
     display: none;
   }
 
-  /*모바일 상단 헤더*/
+  /* 모바일 상단 헤더 */
 
-  /*검색창 숨김*/
+  /* 검색창 숨김 */
   .search-header {
     display: none;
   }
@@ -1002,7 +774,7 @@ main {
   }
 }
 
-/* == 할 일 상세 보기 모달 == */
+/* 할 일 상세 보기 모달 */
 /* 할 일 목록 클릭 가능 표시 */
 .calendar-page .today-todo-list > li[data-todo-id] {
   cursor: pointer;
@@ -1234,9 +1006,7 @@ main {
   cursor: pointer;
 }
 
-/* =========================================
-   캘린더 수정·삭제 모달 공통
-========================================= */
+/* 캘린더 수정·삭제 모달 공통 */
 
 /* 모달 전체 배경 */
 #calendar-edit-modal,
@@ -1282,9 +1052,7 @@ main {
   font-family: "Noto Sans KR", sans-serif;
 }
 
-/* =========================================
-   할 일 수정 모달
-========================================= */
+/* 할 일 수정 모달 */
 
 /* 수정 모달 크기 */
 #calendar-edit-modal .modal-box {
@@ -1293,7 +1061,7 @@ main {
   padding: 18px 28px;
 }
 
-/* == 상단 헤더 == */
+/* 상단 헤더 */
 
 #calendar-edit-modal .modal-header {
   display: flex;
@@ -1370,7 +1138,7 @@ main {
   height: 32px;
 }
 
-/* == 수정 입력 폼 == */
+/* 수정 입력 폼 */
 
 /* 폼 전체 */
 #calendar-edit-modal form {
@@ -1449,7 +1217,7 @@ main {
   white-space: nowrap;
 }
 
-/* == 입력창 공통 == */
+/* 입력창 공통 */
 
 #calendar-edit-modal input,
 #calendar-edit-modal textarea,
@@ -1495,9 +1263,9 @@ main {
   outline-offset: 1px;
 }
 
-/* == 카테고리 + 우선순위 == */
+/* 카테고리 + 우선순위 */
 
-/* == 날짜 + 시간 == */
+/* 날짜 + 시간 */
 
 #calendar-edit-modal .modal-content-moum,
 #calendar-edit-modal .modal-date-moum {
@@ -1540,7 +1308,7 @@ main {
   cursor: pointer;
 }
 
-/* == 진행 상태 == */
+/* 진행 상태 */
 
 #calendar-edit-modal .todo-status-field {
   display: flex;
@@ -1553,7 +1321,7 @@ main {
   width: 100%;
 }
 
-/* == 하단 버튼 == */
+/* 하단 버튼 */
 
 #calendar-edit-modal .modal-buttons {
   display: flex;
@@ -1601,9 +1369,7 @@ main {
   background-color: var(--main, #dae5c7);
 }
 
-/* =========================================
-   삭제 확인 모달
-========================================= */
+/* 삭제 확인 모달 */
 
 /* 삭제 모달 박스 */
 #delete-modal .modal-box {
@@ -1698,9 +1464,7 @@ main {
   color: #fff;
 }
 
-/* =========================================
-   모바일 반응형
-========================================= */
+/* 모바일 반응형 */
 
 @media (max-width: 600px) {
   /* 수정 모달 */
