@@ -17,6 +17,8 @@ import {
   loadTodos,
   moveTodo,
   onTodosChange,
+  editTodo,
+  deleteTodo,
 } from "./todos.js";
 // 오늘의 할 일 영역
 // DOM 요소 선택
@@ -79,7 +81,31 @@ function addTodoRow(todo, categories) {
   priority.textContent = PRIORITY_LABELS[todo.priority] || "";
   priority.dataset.priority = todo.priority;
   item.querySelector(".todo-time").textContent = formatTime(todo.time);
+  const moreBtn = item.querySelector(".todo-more");
+  const menu = boardTemplate.content
+    .querySelector(".board-menu")
+    .cloneNode(true);
 
+  moreBtn.parentElement.append(menu);
+  moreBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isHidden = menu.hidden;
+    closeBoardMenus();
+    if (isHidden) {
+      menu.hidden = false;
+      const rect = moreBtn.getBoundingClientRect();
+      menu.style.top = `${rect.top - menu.offsetHeight - 5}px`;
+      menu.style.left = `${rect.right - menu.offsetWidth}px`;
+    }
+  });
+  menu.querySelector(".board-edit").addEventListener("click", () => {
+    closeBoardMenus();
+    openEditTodo(todo);
+  });
+  menu.querySelector(".board-delete").addEventListener("click", () => {
+    closeBoardMenus();
+    openDeleteTodo(todo);
+  });
   todoList.append(item);
 }
 
@@ -469,6 +495,57 @@ const boardLists = {
   [TODO_STATUS.DONE]: document.querySelector(".todo-board-column .done-list"),
 };
 
+const editModal = document.querySelector(".modal");
+const deleteModal = document.querySelector(".delete-modal");
+let selectedTodo = null;
+function openEditTodo(todo) {
+  selectedTodo = todo;
+  editModal.querySelector("#edit-todo-title").value = todo.title;
+  editModal.querySelector("#edit-todo-description").value =
+    todo.description || "";
+  openBoardModal(editModal);
+}
+function openDeleteTodo(todo) {
+  selectedTodo = todo;
+
+  openBoardModal(deleteModal);
+}
+function openBoardModal(modal) {
+  modal.hidden = false;
+  modal.classList.add("active");
+  modal.setAttribute("aria-hidden", "false");
+}
+function closeBoardModal(modal) {
+  modal.hidden = true;
+  modal.classList.remove("active");
+  modal.setAttribute("aria-hidden", "true");
+}
+editModal.querySelector(".cancel-btn")?.addEventListener("click", () => {
+  closeBoardModal(editModal);
+});
+editModal.querySelector(".modal-close")?.addEventListener("click", () => {
+  closeBoardModal(editModal);
+});
+deleteModal
+  .querySelector(".modal-delete-box-button-cancel")
+  ?.addEventListener("click", () => {
+    closeBoardModal(deleteModal);
+  });
+deleteModal
+  .querySelector(".modal-delete-box-cancel button")
+  ?.addEventListener("click", () => {
+    closeBoardModal(deleteModal);
+  });
+function closeBoardMenus() {
+  document.querySelectorAll(".board-menu").forEach((menu) => {
+    menu.hidden = true;
+  });
+  document
+    .querySelectorAll(".board-menu-container .todo-more")
+    .forEach((button) => {
+      button.setAttribute("aria-expanded", "false");
+    });
+}
 // 보드 카드 하나 만들기
 function createBoardCard(todo, status, refresh) {
   const card = boardTemplate.content.querySelector("li").cloneNode(true);
@@ -481,6 +558,7 @@ function createBoardCard(todo, status, refresh) {
     typeof todo.dueDate === "string" ? todo.dueDate.replaceAll("-", ".") : "";
 
   card.querySelector(".board-todo-name").textContent = todo.title;
+
   card.querySelector(".board-todo-date").textContent = [
     date,
     formatTime(todo.time),
@@ -491,6 +569,7 @@ function createBoardCard(todo, status, refresh) {
   bindTodoCheckbox(card, todo, refresh);
 
   moveButton.hidden = status === TODO_STATUS.DONE;
+
   moveButton.textContent =
     nextStatus === TODO_STATUS.IN_PROGRESS ? "진행 중으로" : "해야 할 일로";
 
@@ -509,8 +588,40 @@ function createBoardCard(todo, status, refresh) {
     refresh();
   });
 
+  //수정삭제드롭다운
+  const moreBtn = card.querySelector(".todo-more");
+  const menu = card.querySelector(".board-menu");
+  const editBtn = card.querySelector(".board-edit");
+  const deleteBtn = card.querySelector(".board-delete");
+  moreBtn.addEventListener("click", (event) => {
+    event.stopPropagation();
+    const isHidden = menu.hidden;
+    closeBoardMenus();
+    if (isHidden) {
+      menu.hidden = false;
+      const rect = moreBtn.getBoundingClientRect();
+      menu.style.top = `${rect.top - menu.offsetHeight - 5}px`;
+      menu.style.left = `${rect.right - menu.offsetWidth}px`;
+      moreBtn.setAttribute("aria-expanded", "true");
+    }
+  });
+  editBtn.addEventListener("click", () => {
+    closeBoardMenus();
+    openEditTodo(todo);
+  });
+  deleteBtn.addEventListener("click", () => {
+    closeBoardMenus();
+    openDeleteTodo(todo);
+  });
   return card;
 }
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".board-menu-container")) {
+    closeBoardMenus();
+  }
+});
+window.addEventListener("scroll", closeBoardMenus, true);
+window.addEventListener("resize", closeBoardMenus);
 
 // 전체 할 일을 상태별 열에 표시하기
 function renderBoard(todos, refresh) {
@@ -774,5 +885,50 @@ searchInput.addEventListener("keydown", (event) => {
 onTodosChange(() => {
   if (!searchResults.hidden) {
     renderSearchResults();
+  }
+});
+const editSubmitBtn = editModal.querySelector(".edit-btn");
+const deleteSubmitBtn = deleteModal.querySelector(
+  ".modal-delete-box-button-delete",
+);
+editSubmitBtn.addEventListener("click", async () => {
+  if (!selectedTodo || editSubmitBtn.disabled) return;
+  const title = editModal.querySelector("#edit-todo-title").value.trim();
+  const description = editModal
+    .querySelector("#edit-todo-description")
+    .value.trim();
+  if (!title) {
+    alert("할 일을 입력해주세요.");
+    return;
+  }
+  editSubmitBtn.disabled = true;
+  try {
+    await editTodo(selectedTodo, {
+      title,
+      description,
+    });
+    closeBoardModal(editModal);
+    selectedTodo = null;
+    refresh();
+  } catch (error) {
+    console.error(error);
+    alert("수정하지 못했습니다.");
+  } finally {
+    editSubmitBtn.disabled = false;
+  }
+});
+deleteSubmitBtn.addEventListener("click", async () => {
+  if (!selectedTodo || deleteSubmitBtn.disabled) return;
+  deleteSubmitBtn.disabled = true;
+  try {
+    await deleteTodo(selectedTodo);
+    closeBoardModal(deleteModal);
+    selectedTodo = null;
+    refresh();
+  } catch (error) {
+    console.error(error);
+    alert("삭제하지 못했습니다.");
+  } finally {
+    deleteSubmitBtn.disabled = false;
   }
 });
