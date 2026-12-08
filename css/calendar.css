@@ -46,10 +46,11 @@ body {
 }
 main {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  max-width: 1440px;
+  width: 100%;
   padding: 0 40px;
-  margin: 0 auto;
+  margin: 0;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -229,7 +230,6 @@ main {
   display: flex;
   justify-content: flex-end;
   width: 100%;
-  max-width: 1172px;
   gap: 24px;
   margin-top: 24px;
   padding-bottom: 26px;
@@ -314,7 +314,6 @@ main {
 /* 캘린더 페이지 */
 .calendar-page {
   width: 100%;
-  max-width: 1172px;
   font-family: "Noto Sans", "Noto Sans KR", sans-serif;
   display: flex;
   flex-direction: column;
@@ -369,7 +368,7 @@ main {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  flex: 1;
+  flex: 0 0 50%;
   min-width: 0;
   min-height: 0;
   gap: clamp(16px, 2vw, 27px);
@@ -575,7 +574,7 @@ main {
 .todo-container {
   display: flex;
   flex-direction: column;
-  flex: 0 0 clamp(320px, 36%, 420px);
+  flex: 1;
   min-width: 0;
   background-color: var(--card);
   border-radius: 16px;
@@ -620,7 +619,7 @@ main {
 
 .todo-title-container h3 {
   color: var(--main-text);
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 400;
   font-family: "Noto Sans", sans-serif;
   align-items: center;
@@ -631,29 +630,71 @@ main {
 .today-todo-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  font-size: 18px;
+  color: var(--main-text);
+  font-weight: 500;
   padding: 22px 18px;
   list-style: none;
 }
 
 .day-todo {
   display: grid;
-  grid-template-columns: 20px minmax(0, 1fr) auto auto 18px;
+  grid-template-columns: 24px minmax(0, 1fr) auto;
   align-items: center;
-  gap: 8px;
+  column-gap: 12px;
+  row-gap: 8px;
+  width: 100%;
+  min-width: 0;
   color: var(--sub-text);
   font-size: 14px;
   line-height: 1.4;
-  overflow-wrap: anywhere;
 }
 
-.day-label {
-  grid-column: 1 / 3;
-  gap: inherit;
-}
-
-.day-info {
+/* 체크박스 영역 */
+.calendar-page .day-label {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   min-width: 0;
+}
+
+/* 할 일 제목과 카테고리 영역 */
+.calendar-page .day-info {
+  grid-column: 2;
+  display: block;
+  min-width: 0;
+}
+
+/* 우선순위, 시간, 더보기 */
+.calendar-page .day-info-right {
+  grid-column: 3;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.day-priority,
+.day-time,
+.day-more {
+  flex-shrink: 0;
+}
+
+.day-name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+
+  overflow: hidden;
+  white-space: normal;
+  overflow-wrap: anywhere;
+
+  font-size: 16px;
+  color: var(--main-text);
+  font-weight: 500;
+  line-height: 1.5;
 }
 
 .done .day-info {
@@ -698,16 +739,24 @@ main {
   background: var(--main);
 }
 .day-more {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
   padding: 0;
   border: none;
   background: transparent;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .day-more img {
   display: block;
-  width: 18px;
+  width: 24px;
+  height: 24px;
 }
+
 .day-description {
   grid-column: 2 / -1;
   white-space: pre-wrap;
@@ -720,14 +769,41 @@ main {
   font-size: 14px;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1020px) {
+  /* 페이지 전체 스크롤 */
+  html,
+  body {
+    height: auto;
+    min-height: 100%;
+    overflow-y: auto;
+  }
+
+  /* 메인 콘텐츠 높이 자동 확장 */
+  main.main-all {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+    padding-bottom: 40px;
+  }
+
+  /* 캘린더와 할 일 카드 세로 배치 */
   .calendar-day-card {
     flex-direction: column;
+    height: auto;
+    overflow: visible;
   }
+
+  /* 두 카드 높이 자동 조절 */
   .calendar-day-card > .calendar,
-  .todo-container {
+  .calendar-day-card > .todo-container {
     width: 100%;
+    height: auto;
     flex: none;
+  }
+
+  /* 할 일 목록이 잘리지 않도록 */
+  .calendar-page .todo-container {
+    overflow: visible;
   }
 }
 
@@ -902,7 +978,17 @@ main {
     padding: 16px 12px;
   }
   .day-todo {
-    gap: 5px;
+    gap: 10px;
+  }
+
+  .day-more {
+    width: 28px;
+    height: 28px;
+  }
+
+  .day-more img {
+    width: 18px;
+    height: 18px;
   }
 }
 
@@ -964,10 +1050,11 @@ main {
   display: flex;
   align-items: center;
   min-width: 0;
+  flex: 1;
 }
 
 /* 모달 아이콘 */
-.todo-detail-modal .todo-detail-title-group > svg {
+.todo-detail-modal .todo-detail-title-group > img {
   width: 56px;
   height: 56px;
   flex-shrink: 0;
@@ -976,6 +1063,7 @@ main {
 /* 제목과 설명 */
 .todo-detail-modal .todo-detail-title-text {
   padding: 4.5px 10px;
+  min-width: 0;
 }
 
 /* 모달 제목 */
@@ -1007,6 +1095,7 @@ main {
   border: none;
   background: transparent;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* 상세 정보 전체 */
@@ -1133,4 +1222,501 @@ main {
 /* 할 일 상세 보기 클릭 영역 */
 .calendar-page .day-info {
   cursor: pointer;
+}
+
+/* =========================================
+   캘린더 수정·삭제 모달 공통
+========================================= */
+
+/* 모달 전체 배경 */
+#calendar-edit-modal,
+#delete-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  padding: 16px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+
+/* 모달 열기 */
+#calendar-edit-modal.active:not([hidden]),
+#delete-modal.active:not([hidden]) {
+  display: flex;
+}
+
+/* 모달 닫기 */
+#calendar-edit-modal[hidden],
+#delete-modal[hidden] {
+  display: none !important;
+}
+
+/* 모달 내부 공통 박스 */
+#calendar-edit-modal .modal-box,
+#delete-modal .modal-box {
+  position: relative;
+  box-sizing: border-box;
+  width: 480px;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100dvh - 32px);
+  padding: 18px 28px;
+  overflow-y: auto;
+  border-radius: 16px;
+  background-color: var(--card, #fff);
+  color: var(--logo-text, #111);
+  font-family: "Noto Sans KR", sans-serif;
+}
+
+/* =========================================
+   할 일 수정 모달
+========================================= */
+
+/* 수정 모달 크기 */
+#calendar-edit-modal .modal-box {
+  width: 480px;
+  max-width: 100%;
+  padding: 18px 28px;
+}
+
+/* == 상단 헤더 == */
+
+#calendar-edit-modal .modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+}
+
+/* 연필 아이콘 + 제목 */
+#calendar-edit-modal .modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 연필 아이콘 */
+#calendar-edit-modal .modal-title-group > svg {
+  display: block;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+
+/* 제목과 설명 */
+#calendar-edit-modal .modal-title-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  padding: 4px 0;
+}
+
+/* 할 일 수정하기 */
+#calendar-edit-modal .modal-title-text h3 {
+  margin: 0;
+  padding: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--logo-text, #111);
+}
+
+/* 할 일을 수정해보세요 */
+#calendar-edit-modal .modal-title-text .modal-subtitle {
+  margin: 2px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--sub-text, #555);
+}
+
+/* 상단 X 버튼 */
+#calendar-edit-modal .modal-close,
+#delete-modal .modal-close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  padding: 0;
+  margin-left: auto;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* X 아이콘 */
+#calendar-edit-modal .modal-close svg {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+/* == 수정 입력 폼 == */
+
+/* 폼 전체 */
+#calendar-edit-modal form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0;
+}
+
+/* 입력 영역 */
+#calendar-edit-modal .modal-content,
+#calendar-edit-modal .modal-content-top {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0;
+}
+
+/* 상단 구분선 */
+#calendar-edit-modal .modal-top-hr {
+  width: 100%;
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid var(--divider, #d9d9d9);
+}
+
+/* 하단 구분선 */
+#calendar-edit-modal .modal-bottom-hr {
+  width: 100%;
+  margin: 23px 0;
+  border: none;
+  border-top: 1px solid var(--divider, #d9d9d9);
+}
+
+/* 모든 입력 항목 라벨 */
+#calendar-edit-modal label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 0 4px;
+}
+
+/* 입력 항목 제목 */
+#calendar-edit-modal label strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  color: var(--logo-text, #111);
+}
+
+/* 라벨 아이콘 */
+#calendar-edit-modal label strong svg {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* 필수 입력 별표 */
+#calendar-edit-modal .required {
+  color: var(--delete-btn, #d34b4b);
+}
+
+/* 글자 수 표시 */
+#calendar-edit-modal .todo-description-top-count,
+#calendar-edit-modal .todo-description-count {
+  margin-left: auto;
+  color: #919191;
+  font-size: 11px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+/* == 입력창 공통 == */
+
+#calendar-edit-modal input,
+#calendar-edit-modal textarea,
+#calendar-edit-modal select {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px;
+  border: 1px solid var(--divider, #d9d9d9);
+  border-radius: 16px;
+  background-color: var(--card, #fff);
+  color: var(--main-text, #333);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+/* 제목 입력창 */
+#calendar-edit-modal #calendar-edit-title {
+  height: 42px;
+}
+
+/* 상세 내용 영역 */
+#calendar-edit-modal .modal-content-top > .modal-content {
+  margin-top: 8px;
+}
+
+/* 상세 내용 입력창 */
+#calendar-edit-modal #calendar-edit-description {
+  height: 76px;
+  min-height: 76px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* 포커스 표시 */
+#calendar-edit-modal input:focus,
+#calendar-edit-modal textarea:focus,
+#calendar-edit-modal select:focus {
+  outline: 2px solid var(--input-field, #a8c49a);
+  outline-offset: 1px;
+}
+
+/* == 카테고리 + 우선순위 == */
+
+/* == 날짜 + 시간 == */
+
+#calendar-edit-modal .modal-content-moum,
+#calendar-edit-modal .modal-date-moum {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  width: 100%;
+  padding-top: 8px;
+}
+
+/* 2열 내부 항목 */
+#calendar-edit-modal .modal-content-moum > *,
+#calendar-edit-modal .modal-date-moum > * {
+  min-width: 0;
+}
+
+/* 선택창 공통 */
+#calendar-edit-modal #calendar-edit-category,
+#calendar-edit-modal #calendar-edit-priority,
+#calendar-edit-modal #calendar-edit-status {
+  height: 42px;
+  padding: 0 36px 0 12px;
+  appearance: none;
+  background-image: url("../icons/down_icon.svg");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
+/* 날짜 */
+#calendar-edit-modal #calendar-edit-date {
+  height: 42px;
+  cursor: pointer;
+}
+
+/* 시간 */
+#calendar-edit-modal #calendar-edit-time {
+  height: 42px;
+  cursor: pointer;
+}
+
+/* == 진행 상태 == */
+
+#calendar-edit-modal .todo-status-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  padding-top: 8px;
+}
+
+#calendar-edit-modal #calendar-edit-status {
+  width: 100%;
+}
+
+/* == 하단 버튼 == */
+
+#calendar-edit-modal .modal-buttons {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  gap: 10px;
+}
+
+/* 취소 / 수정하기 공통 */
+#calendar-edit-modal .cancel-btn,
+#calendar-edit-modal .edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 0;
+  width: auto;
+  max-width: 150px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* 취소 버튼 */
+#calendar-edit-modal .cancel-btn {
+  background-color: var(--card, #fff);
+  border: 1px solid var(--divider, #d9d9d9);
+  color: var(--main-text, #333);
+}
+
+/* 수정하기 버튼 */
+#calendar-edit-modal .edit-btn {
+  background-color: var(--button, #e8e9d7);
+  border: none;
+  color: var(--lettering-btn, #5c7844);
+}
+
+/* 수정 버튼 호버 */
+#calendar-edit-modal .edit-btn:hover {
+  background-color: var(--main, #dae5c7);
+}
+
+/* =========================================
+   삭제 확인 모달
+========================================= */
+
+/* 삭제 모달 박스 */
+#delete-modal .modal-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 490px;
+  min-height: 315px;
+  padding: 26px 20px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+/* 삭제 모달 X 버튼 */
+#delete-modal .modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  margin: 0;
+}
+
+/* 삭제 아이콘 */
+#delete-modal .delete-modal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--study, #f7dbd5);
+}
+
+/* 삭제 아이콘 SVG */
+#delete-modal .delete-modal-icon svg {
+  width: 36px;
+  height: 36px;
+}
+
+/* 삭제 제목 */
+#delete-modal h3 {
+  margin: 0;
+  padding-top: 15px;
+  padding-bottom: 7px;
+  font-size: 25px;
+  font-weight: 600;
+}
+
+/* 삭제 안내 문구 */
+#delete-modal .modal-subtitle {
+  margin: 0;
+  color: var(--sub-text, #555);
+  font-size: 15px;
+}
+
+/* 삭제 버튼 영역 */
+#delete-modal .modal-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding-top: 20px;
+}
+
+/* 삭제 취소 / 삭제 확인 버튼 */
+#delete-modal .modal-cancel,
+#delete-modal .modal-delete {
+  flex: 1 1 0;
+  width: auto;
+  max-width: 150px;
+  min-width: 0;
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 16px;
+  font-family: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+/* 취소 버튼 */
+#delete-modal .modal-cancel {
+  background-color: var(--cancellation-btn, #eceaed);
+  color: var(--main-text, #333);
+}
+
+/* 삭제 버튼 */
+#delete-modal .modal-delete {
+  background-color: var(--delete-btn, #d34b4b);
+  color: #fff;
+}
+
+/* =========================================
+   모바일 반응형
+========================================= */
+
+@media (max-width: 600px) {
+  /* 수정 모달 */
+  #calendar-edit-modal .modal-box {
+    width: 100%;
+    padding: 18px 20px;
+  }
+
+  /* 수정 모달 제목 */
+  #calendar-edit-modal .modal-title-text h3 {
+    font-size: 18px;
+  }
+
+  /* 연필 아이콘 */
+  #calendar-edit-modal .modal-title-group > svg {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* 삭제 모달 */
+  #delete-modal .modal-box {
+    width: 100%;
+    padding: 24px 20px;
+  }
+
+  #delete-modal h3 {
+    font-size: 21px;
+  }
 }

@@ -59,11 +59,20 @@ async function updateTodos(key, update) {
   function save() {
     const todos = readList(key);
     const result = update(todos);
+
+    // 로컬 스토리지에 변경된 할 일 저장
     localStorage.setItem(key, JSON.stringify(todos));
+
+    // 같은 탭에서도 할 일 변경을 감지하도록 이벤트 발생
+    window.dispatchEvent(new Event("todos-changed"));
+
     return result;
   }
 
-  if (navigator.locks) return navigator.locks.request(key, save);
+  if (navigator.locks) {
+    return navigator.locks.request(key, save);
+  }
+
   return save();
 }
 
@@ -114,10 +123,22 @@ export function setTodoCompleted(todo, checked) {
   });
 }
 
+// 할 일 진행 상태 변경
 export function moveTodo(todo, status) {
-  return updateTodoStatus(todo, (item) => {
-    if (item.status === TODO_STATUS.DONE) return;
+  return updateTodoStatus(todo, (item, now) => {
+    // 현재 상태 변경
     item.status = status;
+
+    // 완료 상태로 변경할 때
+    if (status === TODO_STATUS.DONE) {
+      item.completedAt = item.completedAt || now;
+    } else {
+      // 완료가 아닌 상태로 변경하면 완료일 초기화
+      item.completedAt = null;
+    }
+
+    // 이전 상태 기록 제거
+    delete item.previousStatus;
   });
 }
 
@@ -126,16 +147,26 @@ export function getDateTodos(todos, date) {
 }
 
 export function onTodosChange(refresh) {
+  // 같은 탭에서 할 일 변경 시 갱신
+  window.addEventListener("todos-changed", refresh);
+
+  // 다른 탭에서 할 일 변경 시 갱신
   window.addEventListener("storage", (event) => {
     if ([TODO_STORAGE_KEY, LEGACY_TODO_STORAGE_KEY, null].includes(event.key)) {
       refresh();
     }
   });
+
+  // 이전 페이지로 돌아왔을 때 갱신
   window.addEventListener("pageshow", (event) => {
     if (event.persisted) refresh();
   });
+
+  // 다른 화면에서 돌아왔을 때 갱신
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") refresh();
+    if (document.visibilityState === "visible") {
+      refresh();
+    }
   });
 }
 
@@ -193,11 +224,39 @@ if (sortbtn && sortlist && sortcontainer) {
     }
   });
 }
+
+// 할 일 수정 및 진행 상태 연동
 export function editTodo(todo, changes) {
-  return updateTodoStatus(todo, (item) => {
+  return updateTodoStatus(todo, (item, now) => {
+    // 수정하기 전 상태
+    const previousStatus = item.status;
+
+    // 제목, 내용, 카테고리, 우선순위,
+    // 날짜, 시간, 진행 상태 수정
     Object.assign(item, changes);
+
+    // 진행 상태를 수정한 경우
+    if (changes.status !== undefined) {
+      // 완료 상태로 변경
+      if (item.status === TODO_STATUS.DONE) {
+        // 이미 완료한 할 일이면 완료일 유지
+        // 새롭게 완료한 경우 현재 시간 저장
+        if (previousStatus !== TODO_STATUS.DONE) {
+          item.completedAt = now;
+        }
+      } else {
+        // 완료가 아닌 상태는 완료일 제거
+        item.completedAt = null;
+      }
+
+      // 이전 진행 상태 기록 제거
+      if (previousStatus !== item.status) {
+        delete item.previousStatus;
+      }
+    }
   });
 }
+
 export async function deleteTodo(todo) {
   return updateTodos(todo.storageKey, (todos) => {
     const index = todo.id

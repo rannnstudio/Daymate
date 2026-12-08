@@ -454,7 +454,10 @@
                 </div>
               </div>
             </div>
-            <ul class="today-todo-list" aria-labelledby="selected-day"></ul>
+            <ul
+              class="today-todo-list custom-scroll"
+              aria-labelledby="selected-day"
+            ></ul>
             <template id="day-todo-template">
               <li class="day-todo">
                 <div class="day-label todo-check-label">
@@ -462,19 +465,21 @@
                   <label class="day-checkbox-label">
                     <input type="checkbox" class="day-status todo-check" />
                   </label>
-
-                  <!-- 할 일 상세 보기 영역 -->
-                  <span class="day-info">
-                    <span class="day-name"></span>
-                    <span class="day-category"></span>
-                  </span>
+                  <p class="day-description" hidden></p>
                 </div>
-                <span class="day-priority"></span>
-                <time class="day-time"></time>
-                <button type="button" class="day-more" aria-expanded="false">
-                  <img src="./icons/more_icon.svg" alt="상세 내용" />
-                </button>
-                <p class="day-description" hidden></p>
+
+                <!-- 할 일 상세 보기 영역 -->
+                <span class="day-info">
+                  <span class="day-name"></span>
+                  <span class="day-category"></span>
+                </span>
+                <div class="day-info-right">
+                  <span class="day-priority"></span>
+                  <time class="day-time"></time>
+                  <button type="button" class="day-more" aria-expanded="false">
+                    <img src="./icons/more_icon.svg" alt="상세 내용" />
+                  </button>
+                </div>
               </li>
             </template>
           </article>
@@ -612,132 +617,314 @@
     </section>
 
     <!-- 모달 영역 -->
-    <!-- 할일 수정하기 모달-->
+
+    <!-- 할 일 수정하기 모달 -->
+
+    <!-- 캘린더 할 일 수정 모달 -->
     <section
-      id="todo-modal"
+      id="calendar-edit-modal"
       class="modal"
       role="dialog"
+      aria-modal="true"
+      aria-labelledby="calendar-edit-modal-title"
       aria-hidden="true"
-      aria-labelledby="todo-modal-title"
       hidden
     >
       <div class="modal-box">
+        <!-- 상단 제목 -->
         <header class="modal-header">
-          <div class="modal-title-gruoup">
-            <svg class="modal-logo"></svg>
-            <div>
-              <h3 id="todo-modal-title">할 일 수정하기</h3>
+          <div class="modal-title-group">
+            <!-- 연필 아이콘 -->
+            <svg
+              width="56"
+              height="56"
+              viewBox="0 0 56 56"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle cx="28" cy="28" r="25" fill="#DAE5C7" />
+              <path
+                d="M17 37L20 27L35 12L44 21L29 36L17 37Z"
+                stroke="#5C7844"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path d="M30 17L39 26" stroke="#5C7844" stroke-width="2" />
+            </svg>
+
+            <div class="modal-title-text">
+              <h3 id="calendar-edit-modal-title">할 일 수정하기</h3>
               <p class="modal-subtitle">할 일을 수정해보세요.</p>
             </div>
           </div>
-          <button id="todo-modal-close" class="modal-close" type="button">
-            <svg></svg>
+
+          <!-- 닫기 버튼 -->
+          <button
+            id="calendar-edit-close"
+            class="modal-close"
+            type="button"
+            aria-label="닫기"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 30 30"
+              fill="none"
+              aria-hidden="true"
+            >
+              <circle
+                cx="15"
+                cy="15"
+                r="10.5"
+                stroke="#C0C0C0"
+                stroke-width="0.8"
+              />
+              <path
+                d="M20 10L10 20M10 10L20 20"
+                stroke="#5C7844"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
           </button>
         </header>
 
-        <!-- 할일 추가하기 폼 -->
         <form>
           <div class="modal-content">
-            <label for="todo-title"
-              ><strong>제목</strong><span class="required">*</span></label
-            >
-            <input
-              type="text"
-              id="todo-title"
-              name="todo-title"
-              placeholder="프로젝트 수정하기."
-              required
-            />
+            <hr class="modal-top-hr" />
 
-            <!-- 상세 내용 -->
-            <div class="modal-content">
-              <label for="todo-description"><strong>상세 내용</strong></label>
-              <textarea
-                id="todo-description"
-                name="todo-description"
-                rows="3"
-                placeholder="메모를 입력해 주세요.(선택사항)"
-              ></textarea>
+            <!-- 제목 -->
+            <div class="modal-content-top">
+              <label for="calendar-edit-title">
+                <strong>제목 <span class="required">*</span></strong>
+                <span
+                  class="todo-description-top-count"
+                  id="calendar-title-count"
+                  >0/50자</span
+                >
+              </label>
+              <input
+                type="text"
+                id="calendar-edit-title"
+                name="calendar-edit-title"
+                placeholder="할 일 제목을 입력해주세요."
+                maxlength="50"
+                required
+              />
+
+              <!-- 상세 내용 -->
+              <div class="modal-content">
+                <label for="calendar-edit-description">
+                  <strong>상세 내용</strong>
+                  <span
+                    class="todo-description-count"
+                    id="calendar-description-count"
+                    >0/100자</span
+                  >
+                </label>
+                <textarea
+                  id="calendar-edit-description"
+                  name="calendar-edit-description"
+                  rows="3"
+                  maxlength="100"
+                  placeholder="상세 내용을 입력해주세요."
+                ></textarea>
+              </div>
             </div>
 
-            <!-- 카테고리 선택 -->
-            <div class="modal-content">
-              <label for="todo-category"><strong>카테고리</strong></label>
-              <select id="todo-category" name="todo-category">
-                <option value="">카테고리를 선택하세요.</option>
-                <option value="Work">Work</option>
-                <option value="Study">Study</option>
-                <option value="Personal">Personal</option>
-                <option value="Health">Health</option>
+            <!-- 카테고리 + 우선순위 -->
+            <div class="modal-content-moum">
+              <div class="modal-content">
+                <label for="calendar-edit-category">
+                  <strong>
+                    <svg
+                      width="15"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 3H13L21 11L11 21L3 13V3Z"
+                        stroke="#555"
+                        stroke-width="1.5"
+                      />
+                      <circle cx="8" cy="8" r="1.5" fill="#555" />
+                    </svg>
+                    카테고리
+                  </strong>
+                </label>
+                <select
+                  id="calendar-edit-category"
+                  name="calendar-edit-category"
+                >
+                  <option value="">카테고리 선택</option>
+                </select>
+              </div>
+
+              <div class="modal-content">
+                <label for="calendar-edit-priority">
+                  <strong>
+                    <svg
+                      width="15"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M5 21V3M5 4H20L16 9L20 14H5"
+                        stroke="#555"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    우선 순위
+                  </strong>
+                </label>
+                <select
+                  id="calendar-edit-priority"
+                  name="calendar-edit-priority"
+                >
+                  <option value="">우선순위 선택</option>
+                  <option value="high">높음</option>
+                  <option value="medium">보통</option>
+                  <option value="low">낮음</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 날짜 + 시간 -->
+            <div class="modal-date-moum">
+              <div class="modal-content">
+                <label for="calendar-edit-date">
+                  <strong>
+                    <svg
+                      width="16"
+                      height="16"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="16"
+                        rx="2"
+                        stroke="#555"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M7 3V7M17 3V7M3 10H21"
+                        stroke="#555"
+                        stroke-width="1.5"
+                      />
+                    </svg>
+                    날짜
+                  </strong>
+                </label>
+                <input
+                  type="date"
+                  id="calendar-edit-date"
+                  name="calendar-edit-date"
+                  required
+                />
+              </div>
+
+              <div class="modal-content">
+                <label for="calendar-edit-time">
+                  <strong>
+                    <svg
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      aria-hidden="true"
+                    >
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="#555"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M12 6V12L16 15"
+                        stroke="#555"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    시간
+                  </strong>
+                </label>
+                <input
+                  type="time"
+                  id="calendar-edit-time"
+                  name="calendar-edit-time"
+                />
+              </div>
+            </div>
+
+            <!-- 진행 상태 -->
+            <div class="modal-content todo-status-field">
+              <label for="calendar-edit-status">
+                <strong>진행 상태</strong>
+              </label>
+              <select id="calendar-edit-status" name="calendar-edit-status">
+                <option value="todo">해야 할 일</option>
+                <option value="inProgress">진행 중</option>
+                <option value="done">완료</option>
               </select>
             </div>
 
-            <!-- 날짜와 시간 -->
-            <div>
-              <label for="todo-due-date">마감일</label>
-              <input
-                type="date"
-                id="todo-due-date"
-                name="todo-due-date"
-                required
-              />
-            </div>
+            <hr class="modal-bottom-hr" />
           </div>
 
-          <div class="modal-actions">
-            <button
-              id="todo-modal-cancel"
-              type="button"
-              class="modal-submit-btn"
-            >
+          <!-- 하단 버튼 -->
+          <div class="modal-buttons">
+            <button id="calendar-edit-cancel" class="cancel-btn" type="button">
               취소
             </button>
-            <button
-              id="todo-modal-submit"
-              type="submit"
-              class="modal-submit-btn"
-            >
-              + 추가하기
+            <button id="calendar-edit-submit" class="edit-btn" type="submit">
+              수정하기
             </button>
-
-            <!--삭제 모달 시작-->
-
-            <section
-              id="delete-modal"
-              class="modal"
-              role="dialog"
-              aria-modal="true"
-              aria-labelledby="delete-modal-title"
-              hidden
-            >
-              <div class="modal-box">
-                <button
-                  id="delete-modal-close"
-                  class="modal-close"
-                  type="button"
-                >
-                  ✕
-                </button>
-
-                <div class="delete-modal-icon">
-                  <svg></svg>
-                </div>
-
-                <h3 id="delete-modal-title">정말 삭제하시겠습니까?</h3>
-                <p class="modal-subtitle">삭제하면 복구할 수 없습니다.</p>
-
-                <div class="modal-actions">
-                  <button id="delete-cancel" class="modal-cancel" type="button">
-                    취소
-                  </button>
-                  <button id="delete-delete" class="modal-delete" type="button">
-                    삭제하기
-                  </button>
-                </div>
-              </div>
-            </section>
           </div>
         </form>
+      </div>
+    </section>
+
+    <!--삭제 모달 시작-->
+
+    <section
+      id="delete-modal"
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="delete-modal-title"
+      hidden
+    >
+      <div class="modal-box">
+        <button id="delete-modal-close" class="modal-close" type="button">
+          ✕
+        </button>
+
+        <div class="delete-modal-icon">
+          <svg></svg>
+        </div>
+
+        <h3 id="delete-modal-title">정말 삭제하시겠습니까?</h3>
+        <p class="modal-subtitle">삭제하면 복구할 수 없습니다.</p>
+
+        <div class="modal-actions">
+          <button id="delete-cancel" class="modal-cancel" type="button">
+            취소
+          </button>
+          <button id="delete-delete" class="modal-delete" type="button">
+            삭제하기
+          </button>
+        </div>
       </div>
     </section>
 
@@ -756,30 +943,7 @@
         <header class="todo-detail-header">
           <div class="todo-detail-title-group">
             <!-- 상세 보기 아이콘 -->
-            <svg
-              width="56"
-              height="56"
-              viewBox="0 0 56 56"
-              fill="none"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="50" height="50" rx="16" fill="#DAE5C7" />
-              <rect
-                x="17"
-                y="14"
-                width="22"
-                height="28"
-                rx="3"
-                stroke="#5C7844"
-                stroke-width="2"
-              />
-              <path
-                d="M22 22H34M22 28H34M22 34H30"
-                stroke="#5C7844"
-                stroke-width="2"
-                stroke-linecap="round"
-              />
-            </svg>
+            <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고" />
 
             <!-- 모달 제목 및 설명 -->
             <div class="todo-detail-title-text">

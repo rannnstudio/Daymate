@@ -1,6 +1,10 @@
 import { createId } from "./id.js";
 import {
-  ALARM_STORAGE_KEY, DEFAULT_ALARM_TIME, TIME_PATTERN, CATEGORY_CHANGE_EVENT, CATEGORY_COLORS,
+  ALARM_STORAGE_KEY,
+  DEFAULT_ALARM_TIME,
+  TIME_PATTERN,
+  CATEGORY_CHANGE_EVENT,
+  CATEGORY_COLORS,
 } from "./constants.js";
 import { readCategories, updateCategories } from "./category.js";
 import { formatTime } from "./date.js";
@@ -156,8 +160,8 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* == 알림 토글 상태 저장 및 복원 == */
+
 document.addEventListener("DOMContentLoaded", () => {
-  // 두 개의 알림 토글 선택
   const toggles = [
     document.querySelector("#todo-alarm-toggle"),
     document.querySelector("#due-date-alarm-toggle"),
@@ -166,17 +170,26 @@ document.addEventListener("DOMContentLoaded", () => {
   toggles.forEach((toggle) => {
     if (!toggle) return;
 
-    // 저장된 토글 상태 불러오기
+    // 최초 상태 복원 중에는 애니메이션 사용 안 함
+    const switchBox = toggle.closest(".switch");
+    switchBox?.classList.add("no-transition");
+
+    // 저장된 값 복원 (최초 기본값 OFF)
     const savedState = localStorage.getItem(toggle.id);
+    toggle.checked = savedState === "true";
 
-    // 저장된 값이 있으면 적용
-    if (savedState !== null) {
-      toggle.checked = savedState === "true";
-    }
-
-    // 토글 변경 시 상태 저장
+    // 사용자가 변경한 상태 저장
     toggle.addEventListener("change", () => {
       localStorage.setItem(toggle.id, String(toggle.checked));
+    });
+  });
+
+  // 초기 상태가 화면에 반영된 후 애니메이션 활성화
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll(".switch").forEach((switchBox) => {
+        switchBox.classList.remove("no-transition");
+      });
     });
   });
 });
@@ -274,7 +287,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     buttons.forEach((button) => {
-      const color = CATEGORY_COLORS.find((name) => button.classList.contains(name));
+      const color = CATEGORY_COLORS.find((name) =>
+        button.classList.contains(name),
+      );
       button.addEventListener("click", () => selectColor(color));
     });
 

@@ -493,6 +493,14 @@ main {
 ========================= */
 
 /* 토글 전체 영역 */
+/* 초기 상태 복원 시 토글 움직임 방지 */
+.switch.no-transition .track,
+.switch.no-transition .toggle-circle,
+.switch.no-transition .track::before,
+.switch.no-transition .track::after {
+  transition: none !important;
+}
+
 .switch {
   display: flex;
   align-items: center;
