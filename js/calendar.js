@@ -403,3 +403,87 @@ refresh();
 
 // todo-action.js에서 수정·삭제 모달 연결
 initTodoActions("calendar");
+
+{
+  const profileModal = document.querySelector(".profile-modal");
+  const profileBtns = document.querySelectorAll(
+    ".search-header-button-profile",
+  );
+  // 모바일 프로필 버튼과 드롭다운
+  const mobileProfileBtn = document.querySelector(".mobile-profile");
+  const mobileProfileDropdown = document.querySelector(
+    "#mobile-profile-dropdown",
+  );
+  const mobileProfileEditBtn = document.querySelector(".mobile-profile-edit");
+
+  if (profileModal) {
+    const profileCloseBtn = profileModal.querySelector(".modal-close");
+    const profileCancelBtn = profileModal.querySelector(".cancel-btn");
+    // 프로필 글자 수 표시 요소 선택
+    const profileInput = profileModal.querySelector("#todo-profile");
+    const profileCount = profileModal.querySelector(".todo-profile-top-count");
+
+    // 닉네임 글자 수 계산
+    profileInput.addEventListener("input", (event) => {
+      profileCount.textContent = event.currentTarget.value.length + " / 20";
+    });
+
+    let lastProfileBtn = null;
+    profileBtns.forEach((button) => {
+      button.addEventListener("click", () => {
+        lastProfileBtn = button;
+
+        profileModal.classList.add("active");
+        profileModal.setAttribute("aria-hidden", "false");
+
+        profileCloseBtn.focus();
+      });
+    });
+    function closeMobileDropdown() {
+      mobileProfileDropdown.hidden = true;
+      mobileProfileBtn.setAttribute("aria-expanded", "false");
+    }
+
+    // 모바일 프로필 드롭다운 열기/닫기
+    mobileProfileBtn?.addEventListener("click", () => {
+      if (!mobileProfileDropdown) return;
+      const isOpen = mobileProfileDropdown.hidden;
+
+      mobileProfileDropdown.hidden = !isOpen;
+      mobileProfileBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    // 모바일 프로필 수정 버튼 클릭
+    mobileProfileEditBtn?.addEventListener("click", () => {
+      // 드롭다운 닫기
+      closeMobileDropdown();
+
+      // 기존 프로필 수정 모달 열기
+      lastProfileBtn = mobileProfileBtn;
+      profileModal.classList.add("active");
+      profileModal.setAttribute("aria-hidden", "false");
+
+      // 닫기 버튼으로 포커스 이동
+      profileCloseBtn.focus();
+    });
+    function closeProfileModal() {
+      profileModal.classList.remove("active");
+      profileModal.setAttribute("aria-hidden", "true");
+      lastProfileBtn?.focus();
+    }
+    profileCloseBtn.addEventListener("click", closeProfileModal);
+    profileCancelBtn.addEventListener("click", closeProfileModal);
+    profileModal.addEventListener("click", (event) => {
+      if (event.target === profileModal) {
+        closeProfileModal();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && profileModal.classList.contains("active")) {
+        closeProfileModal();
+      }
+    });
+    profileModal.querySelector("form")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+    });
+  }
+}

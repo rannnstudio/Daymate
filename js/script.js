@@ -755,8 +755,14 @@ if (todayDate) {
 {
   const profileModal = document.querySelector(".profile-modal");
   const profileBtns = document.querySelectorAll(
-    ".mobile-profile, .search-header-button-profile",
+    ".search-header-button-profile",
   );
+  // 모바일 프로필 버튼과 드롭다운
+  const mobileProfileBtn = document.querySelector(".mobile-profile");
+  const mobileProfileDropdown = document.querySelector(
+    "#mobile-profile-dropdown",
+  );
+  const mobileProfileEditBtn = document.querySelector(".mobile-profile-edit");
 
   if (profileModal) {
     const profileCloseBtn = profileModal.querySelector(".modal-close");
@@ -780,6 +786,32 @@ if (todayDate) {
 
         profileCloseBtn.focus();
       });
+    });
+    function closeMobileDropdown() {
+      mobileProfileDropdown.hidden = true;
+      mobileProfileBtn.setAttribute("aria-expanded", "false");
+    }
+
+    // 모바일 프로필 드롭다운 열기/닫기
+    mobileProfileBtn?.addEventListener("click", () => {
+      if (!mobileProfileDropdown) return;
+      const isOpen = mobileProfileDropdown.hidden;
+
+      mobileProfileDropdown.hidden = !isOpen;
+      mobileProfileBtn.setAttribute("aria-expanded", String(isOpen));
+    });
+    // 모바일 프로필 수정 버튼 클릭
+    mobileProfileEditBtn?.addEventListener("click", () => {
+      // 드롭다운 닫기
+      closeMobileDropdown();
+
+      // 기존 프로필 수정 모달 열기
+      lastProfileBtn = mobileProfileBtn;
+      profileModal.classList.add("active");
+      profileModal.setAttribute("aria-hidden", "false");
+
+      // 닫기 버튼으로 포커스 이동
+      profileCloseBtn.focus();
     });
     function closeProfileModal() {
       profileModal.classList.remove("active");
@@ -812,6 +844,7 @@ const searchList = document.querySelector(".todo-search-list");
 
 // 검색 결과 닫기
 function closeSearchResults() {
+  if (!searchResults || !searchInput) return;
   searchResults.hidden = true;
   searchInput.setAttribute("aria-expanded", "false");
 }

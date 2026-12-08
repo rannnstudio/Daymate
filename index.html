@@ -57,7 +57,14 @@
           <img src="./icons/bell-on_icon.svg" width="28" height="28" alt="" />
         </button>
 
-        <button type="button" class="mobile-profile" aria-label="프로필">
+        <button
+         type="button" 
+         class="mobile-profile" 
+         aria-label="프로필"
+         aria-expanded="false"
+         aria-controls="mobile-profile-dropdown"
+         >
+
           <!-- 기존 프로필 SVG  -->
           <svg
             width="20"
@@ -92,8 +99,9 @@
             />
           </svg>
         </button>
+        
         <!-- 프로필 드롭 모달창 모바일 영역 -->
-        <div class="rofile-container" hidden>
+        <div id="mobile-profile-dropdown" class="rofile-container" hidden>
           <div class="rofile-main-container">
             <svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path d="M22.5 18.75L15 11.25L7.5 18.75" stroke-width="0.666667" stroke="#555555"/>
@@ -110,7 +118,9 @@
                 </svg>
               </div>
               <h3>보람 3조님</h3>
-              <button type="button"><span>프로필 수정</span></button>
+              <button type="button" class="mobile-profile-edit">
+                <span>프로필 수정</span>
+              </button>
             </div>
             <button type="button" class="rofile-signout">
               <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
