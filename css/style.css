@@ -2336,6 +2336,50 @@ label[for="todo-profile"] strong {
   background-size: 16px 16px;
   padding-right: 36px;
 }
+/* 수정, 삭제 드롭다운 컨테이너 */
+.board-menu-container {
+  position: relative;
+}
+
+/* 수정, 삭제 드롭다운 */
+.board-menu {
+  position: fixed;
+  z-index: 999;
+  width: 90px;
+  background-color: var(--card);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px #00000026;
+  overflow: hidden;
+}
+
+.board-menu[hidden] {
+  display: none;
+}
+.board-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  padding: 8px;
+  border: none;
+  background-color: transparent;
+  color: var(--sub-text);
+  cursor: pointer;
+  font-size: 14px;
+}
+.board-menu svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+.board-menu .board-edit:hover {
+  background-color: var(--sub-main);
+}
+.board-menu .board-delete:hover {
+  background-color: #fce8e9;
+  color: var(--delete-btn);
+}
 
 /* ======================================
         할 일 목록
