@@ -224,6 +224,24 @@ if (
   const addForm = modal.querySelector("form");
   const priorityInput = addForm.querySelector("#todo-category-sub");
   const dateInput = addForm.querySelector("#todo-date");
+  // 글자 수 표시 요소 선택
+  const titleCount = modal.querySelector(".todo-description-top-count");
+  const descriptionInput = modal.querySelector("#todo-description");
+  const descriptionCount = modal.querySelector(".todo-description-count");
+
+  // 제목 글자 수 계산
+  todoInput.addEventListener("input", (event) => {
+    titleCount.textContent = event.currentTarget.value.length + "/50자";
+  });
+  // 상세 내용 글자 수 계산
+  descriptionInput.addEventListener("input", (event) => {
+    descriptionCount.textContent = event.currentTarget.value.length + "/100자";
+  });
+  //입력창이 초기화되면 글자 수도 초기화
+  addForm.addEventListener("reset", () => {
+    titleCount.textContent = "0/50자";
+    descriptionCount.textContent = "0/100자";
+  });
 
   // 추가 폼 기본값 설정
   addbtn.addEventListener("click", () => {
