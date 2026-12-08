@@ -752,57 +752,7 @@ if (todayDate) {
     weekday: "long",
   });
 }
-{
-  const profileModal = document.querySelector(".profile-modal");
-  const profileBtns = document.querySelectorAll(
-    ".mobile-profile, .search-header-button-profile",
-  );
 
-  if (profileModal) {
-    const profileCloseBtn = profileModal.querySelector(".modal-close");
-    const profileCancelBtn = profileModal.querySelector(".cancel-btn");
-    // 프로필 글자 수 표시 요소 선택
-    const profileInput = profileModal.querySelector("#todo-profile");
-    const profileCount = profileModal.querySelector(".todo-profile-top-count");
-
-    // 닉네임 글자 수 계산
-    profileInput.addEventListener("input", (event) => {
-      profileCount.textContent = event.currentTarget.value.length + " / 20";
-    });
-
-    let lastProfileBtn = null;
-    profileBtns.forEach((button) => {
-      button.addEventListener("click", () => {
-        lastProfileBtn = button;
-
-        profileModal.classList.add("active");
-        profileModal.setAttribute("aria-hidden", "false");
-
-        profileCloseBtn.focus();
-      });
-    });
-    function closeProfileModal() {
-      profileModal.classList.remove("active");
-      profileModal.setAttribute("aria-hidden", "true");
-      lastProfileBtn?.focus();
-    }
-    profileCloseBtn.addEventListener("click", closeProfileModal);
-    profileCancelBtn.addEventListener("click", closeProfileModal);
-    profileModal.addEventListener("click", (event) => {
-      if (event.target === profileModal) {
-        closeProfileModal();
-      }
-    });
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && profileModal.classList.contains("active")) {
-        closeProfileModal();
-      }
-    });
-    profileModal.querySelector("form")?.addEventListener("submit", (event) => {
-      event.preventDefault();
-    });
-  }
-}
 // 메인 검색 결과 드롭다운
 const searchForm = document.querySelector(".search-box");
 const searchInput = document.querySelector("#todo-search");
@@ -812,6 +762,7 @@ const searchList = document.querySelector(".todo-search-list");
 
 // 검색 결과 닫기
 function closeSearchResults() {
+  if (!searchResults || !searchInput) return;
   searchResults.hidden = true;
   searchInput.setAttribute("aria-expanded", "false");
 }
