@@ -85,8 +85,8 @@ function openActionMenu(button, menu) {
   // 버튼 위치에 맞춰 드롭다운 배치
   const rect = button.getBoundingClientRect();
 
-  menu.style.top = `${rect.top - menu.offsetHeight - 5}px`;
-  menu.style.left = `${rect.right - menu.offsetWidth}px`;
+  menu.style.top = `${rect.top + rect.height / 2 - menu.offsetHeight / 2}px`;
+  menu.style.left = `${rect.left - menu.offsetWidth - 2}px`;
 
   button.setAttribute("aria-expanded", "true");
 
@@ -371,44 +371,21 @@ function initCalendarActions() {
   /* == 캘린더 수정·삭제 드롭다운 생성 == */
 
   calendarActionMenu = document.createElement("div");
-  calendarActionMenu.className = "calendar-action-menu";
+  calendarActionMenu.className = "calendar-action-menu board-menu";
   calendarActionMenu.hidden = true;
 
+  /* == 캘린더 수정·삭제 드롭다운 == */
   calendarActionMenu.innerHTML = `
-    <button type="button" class="calendar-action-edit">수정</button>
-    <button type="button" class="calendar-action-delete">삭제</button>
-  `;
+  <button type="button" class="calendar-action-edit board-edit">
+    <img src="./icons/pencil_icon.svg" alt="" />
+    수정
+  </button>
 
-  // 드롭다운 디자인
-  Object.assign(calendarActionMenu.style, {
-    display: "none",
-    position: "fixed",
-    flexDirection: "column",
-    width: "120px",
-    padding: "6px",
-    backgroundColor: "#fff",
-    border: "1px solid #e5e5e5",
-    borderRadius: "10px",
-    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.12)",
-    zIndex: "10000",
-  });
-
-  // 메뉴 버튼 디자인
-  calendarActionMenu.querySelectorAll("button").forEach((button) => {
-    Object.assign(button.style, {
-      width: "100%",
-      padding: "10px",
-      border: "none",
-      borderRadius: "6px",
-      backgroundColor: "transparent",
-      textAlign: "left",
-      cursor: "pointer",
-      fontSize: "14px",
-    });
-  });
-
-  calendarActionMenu.querySelector(".calendar-action-delete").style.color =
-    "#d34b4b";
+  <button type="button" class="calendar-action-delete board-delete">
+    <img src="./icons/trash-red_icon.svg" alt="" />
+    삭제
+  </button>
+`;
 
   document.body.append(calendarActionMenu);
 

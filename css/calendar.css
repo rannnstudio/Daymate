@@ -49,8 +49,11 @@ main {
   flex: 1;
   flex-direction: column;
   width: 100%;
+  max-width: 1440px;
+  min-width: 0;
   padding: 0 40px;
-  margin: 0;
+  margin: 0 auto;
+  box-sizing: border-box;
 }
 
 /* 사이드바 전체 레이아웃 */
@@ -650,6 +653,13 @@ main {
   line-height: 1.4;
 }
 
+/* 할 일 항목 사이 간격 */
+.today-todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
 /* 체크박스 영역 */
 .calendar-page .day-label {
   grid-column: 1;
@@ -783,7 +793,7 @@ main {
     height: auto;
     min-height: 0;
     overflow: visible;
-    padding-bottom: 40px;
+    padding-bottom: 16px;
   }
 
   /* 캘린더와 할 일 카드 세로 배치 */
@@ -1718,5 +1728,66 @@ main {
 
   #delete-modal h3 {
     font-size: 21px;
+  }
+}
+
+/* 360px 이하 캘린더 할 일 카드 */
+@media (max-width: 360px) {
+  /* 할 일 항목 높이 및 여백 */
+  .calendar-page .today-todo-list > li {
+    height: auto;
+    min-height: 48px;
+    padding: 6px 8px;
+    box-sizing: border-box;
+  }
+
+  /* 할 일 제목 최대 2줄 */
+  .calendar-page .day-name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    overflow: hidden;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    min-width: 0;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+
+  /* 카테고리 */
+  .calendar-page .day-category {
+    font-size: 11px;
+  }
+
+  /* 우선순위 */
+  .calendar-page .day-priority {
+    font-size: 10px;
+    padding: 2px 5px;
+    white-space: nowrap;
+  }
+
+  /* 시간 */
+  .calendar-page .day-time {
+    font-size: 11px;
+  }
+
+  /* 체크박스 */
+  .calendar-page .todo-check {
+    --check-size: 18px;
+  }
+
+  /* 점 세 개 버튼 */
+  .calendar-page .day-more {
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .calendar-page .day-more img,
+  .calendar-page .day-more svg {
+    width: 18px;
+    height: 18px;
   }
 }
