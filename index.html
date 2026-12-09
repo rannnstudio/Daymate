@@ -11,7 +11,6 @@
     <script type="module" src="./js/mobile-menu.js"></script>
     <script type="module" src="./js/notification-bell.js"></script>
     <script type="module" src="./js/profile.js"></script>
-
   </head>
   <body class="home-page">
     <!-- 모바일 헤더 -->
@@ -54,19 +53,22 @@
       <!-- 알림 및 프로필 -->
       <div class="mobile-header-actions">
         <!-- 모바일 알림 -->
-        <button type="button" class="mobile-bell"
-                aria-label="알림 아이콘 끄기" aria-pressed="false">
+        <button
+          type="button"
+          class="mobile-bell"
+          aria-label="알림 아이콘 끄기"
+          aria-pressed="false"
+        >
           <img src="./icons/bell-on_icon.svg" width="28" height="28" alt="" />
         </button>
 
         <button
-         type="button"
-         class="mobile-profile"
-         aria-label="프로필"
-         aria-expanded="false"
-         aria-controls="profile-dropdown"
-         >
-
+          type="button"
+          class="mobile-profile"
+          aria-label="프로필"
+          aria-expanded="false"
+          aria-controls="profile-dropdown"
+        >
           <!-- 프로필 아이콘 -->
           <svg
             width="20"
@@ -101,38 +103,46 @@
             />
           </svg>
         </button>
-      <!-- 프로필 드롭다운 -->
-      <div id="profile-dropdown" class="profile-dropdown" hidden>
-        <div class="profile-dropdown-card">
+        <!-- 프로필 드롭다운 -->
+        <div id="profile-dropdown" class="profile-dropdown" hidden>
+          <div class="profile-dropdown-card">
+            <!-- 드롭다운 닫기 -->
+            <button
+              type="button"
+              class="profile-dropdown-close"
+              aria-label="프로필 메뉴 닫기"
+            >
+              <img src="./icons/up_icon.svg" width="30" height="30" alt="" />
+            </button>
 
-          <!-- 드롭다운 닫기 -->
-          <button
-            type="button"
-            class="profile-dropdown-close"
-            aria-label="프로필 메뉴 닫기"
-          >
-            <img src="./icons/up_icon.svg" width="30" height="30" alt="" />
-          </button>
+            <div class="profile-dropdown-info">
+              <div class="profile-icon">
+                <img
+                  src="./icons/profile_icon.svg"
+                  width="35"
+                  height="35"
+                  alt=""
+                />
+              </div>
 
-          <div class="profile-dropdown-info">
-            <div class="profile-icon">
-              <img src="./icons/profile_icon.svg" width="35" height="35" alt="" />
+              <h3>보람 3조님</h3>
+
+              <button type="button" class="profile-dropdown-edit">
+                프로필 수정
+              </button>
             </div>
 
-            <h3>보람 3조님</h3>
-
-            <button type="button" class="profile-dropdown-edit">
-              프로필 수정
+            <button type="button" class="profile-signout">
+              <img
+                src="./icons/logout-out_icon.svg"
+                width="20"
+                height="20"
+                alt=""
+              />
+              로그아웃
             </button>
           </div>
-
-          <button type="button" class="profile-signout">
-            <img src="./icons/logout-out_icon.svg" width="20" height="20" alt="" />
-            로그아웃
-          </button>
-
         </div>
-      </div>
       </div>
     </header>
 
@@ -178,13 +188,9 @@
             <p class="logo-subtitle">나만의 할 일 플래너</p>
           </div>
         </a>
-        <button
-          type="button"
-          class="sidebar-close-btn"
-          aria-label="메뉴 닫기"
-        >
-        <img src="./icons/close_icon.svg" alt="닫기버튼">
-      </button>
+        <button type="button" class="sidebar-close-btn" aria-label="메뉴 닫기">
+          <img src="./icons/close_icon.svg" alt="닫기버튼" />
+        </button>
       </header>
 
       <!-- 메뉴 목록 -->
@@ -210,7 +216,11 @@
           </li>
           <li class="mobile-board-menu">
             <a href="./index.html#todo-board" class="nav-item">
-              <img src="./icons/panel_icon.svg" alt="할일보드 아이콘" class="nav-icon">
+              <img
+                src="./icons/panel_icon.svg"
+                alt="할일보드 아이콘"
+                class="nav-icon"
+              />
               할 일 보드
             </a>
           </li>
@@ -349,7 +359,12 @@
                   aria-label="할 일 검색"
                   autocomplete="off"
                 />
-                <button type="button" class="search-clear" aria-label="검색어 지우기" hidden>
+                <button
+                  type="button"
+                  class="search-clear"
+                  aria-label="검색어 지우기"
+                  hidden
+                >
                   <img src="./icons/close_icon.svg" alt="닫기 버튼" />
                 </button>
               </div>
@@ -369,14 +384,28 @@
             </form>
             <div class="serch-header-button-moum">
               <!-- PC 알림 -->
-              <button type="button" class="search-header-button-bell"
-                      aria-label="알림 아이콘 끄기" aria-pressed="false">
-                <img src="./icons/bell-on_icon.svg" width="30" height="30" alt="" />
+              <button
+                type="button"
+                class="search-header-button-bell"
+                aria-label="알림 아이콘 끄기"
+                aria-pressed="false"
+              >
+                <img
+                  src="./icons/bell-on_icon.svg"
+                  width="30"
+                  height="30"
+                  alt=""
+                />
               </button>
-              <button class="search-header-button-profile" type="button" aria-label="프로필" aria-expanded="false" aria-controls="profile-dropdown">
-                <img src="./icons/profile_icon.svg" />
+              <button
+                class="search-header-button-profile"
+                type="button"
+                aria-label="프로필"
+                aria-expanded="false"
+                aria-controls="profile-dropdown"
+              >
+                <img src="./icons/profile_icon.svg" alt="프로필 사진" />
               </button>
-
             </div>
           </div>
         </section>
@@ -422,29 +451,69 @@
                       fill="#555555"
                     />
                   </svg>
-                  <h3 class="today-todo-heading" aria-live="polite">오늘의 할 일</h3>
-
+                  <h3 class="today-todo-heading" aria-live="polite">
+                    오늘의 할 일
+                  </h3>
                 </div>
 
                 <!-- 정렬 및 카테고리 -->
                 <div class="todo-sort-container">
-                  <button type="button" class="todo-sort-button" aria-expanded="false" aria-controls="todo-sort-list">
-
-                    <svg width="20" height="20" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M9.10146 4.02372C9.01437 3.93641 8.91092 3.86714 8.79702 3.81988C8.68312 3.77262 8.56102 3.74829 8.43771 3.74829C8.31439 3.74829 8.19229 3.77262 8.07839 3.81988C7.9645 3.86714 7.86104 3.93641 7.77396 4.02372L2.14896 9.64872C1.97292 9.82475 1.87402 10.0635 1.87402 10.3125C1.87402 10.5614 1.97292 10.8002 2.14896 10.9762C2.325 11.1523 2.56375 11.2512 2.81271 11.2512C3.06166 11.2512 3.30042 11.1523 3.47646 10.9762L7.50021 6.95059V25.3125C7.50021 25.5611 7.59898 25.7996 7.7748 25.9754C7.95061 26.1512 8.18907 26.25 8.43771 26.25C8.68635 26.25 8.9248 26.1512 9.10062 25.9754C9.27644 25.7996 9.37521 25.5611 9.37521 25.3125V6.95059L13.399 10.9762C13.575 11.1523 13.8138 11.2512 14.0627 11.2512C14.3117 11.2512 14.5504 11.1523 14.7265 10.9762C14.9025 10.8002 15.0014 10.5614 15.0014 10.3125C15.0014 10.0635 14.9025 9.82475 14.7265 9.64872L9.10146 4.02372ZM20.9121 25.9875C21.0868 26.1559 21.32 26.25 21.5627 26.25C21.8054 26.25 22.0386 26.1559 22.2133 25.9875L27.8383 20.55C27.927 20.4645 27.9979 20.3625 28.0471 20.2496C28.0963 20.1367 28.1228 20.0153 28.1251 19.8922C28.1273 19.7691 28.1053 19.6468 28.0603 19.5322C28.0153 19.4176 27.9481 19.313 27.8627 19.2243C27.7773 19.1357 27.6752 19.0648 27.5623 19.0156C27.4495 18.9664 27.328 18.9399 27.2049 18.9376C27.0818 18.9353 26.9595 18.9573 26.8449 19.0024C26.7303 19.0474 26.6257 19.1145 26.5371 19.2L22.5002 23.1018V4.68934C22.5002 4.4407 22.4014 4.20224 22.2256 4.02643C22.0498 3.85061 21.8113 3.75184 21.5627 3.75184C21.3141 3.75184 21.0756 3.85061 20.8998 4.02643C20.724 4.20224 20.6252 4.4407 20.6252 4.68934V23.1018L16.5902 19.2018C16.502 19.115 16.3976 19.0465 16.2828 19.0003C16.168 18.9541 16.0453 18.931 15.9215 18.9325C15.7978 18.9339 15.6756 18.9598 15.562 19.0087C15.4483 19.0576 15.3455 19.1286 15.2593 19.2174C15.1732 19.3062 15.1056 19.4112 15.0602 19.5264C15.0149 19.6415 14.9928 19.7644 14.9952 19.8881C14.9976 20.0118 15.0244 20.1338 15.0742 20.2471C15.124 20.3604 15.1957 20.4627 15.2852 20.5481L20.9121 25.9875Z" fill="#555555"/>
+                  <button
+                    type="button"
+                    class="todo-sort-button"
+                    aria-expanded="false"
+                    aria-controls="todo-sort-list"
+                  >
+                    <svg
+                      width="20"
+                      height="20"
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M9.10146 4.02372C9.01437 3.93641 8.91092 3.86714 8.79702 3.81988C8.68312 3.77262 8.56102 3.74829 8.43771 3.74829C8.31439 3.74829 8.19229 3.77262 8.07839 3.81988C7.9645 3.86714 7.86104 3.93641 7.77396 4.02372L2.14896 9.64872C1.97292 9.82475 1.87402 10.0635 1.87402 10.3125C1.87402 10.5614 1.97292 10.8002 2.14896 10.9762C2.325 11.1523 2.56375 11.2512 2.81271 11.2512C3.06166 11.2512 3.30042 11.1523 3.47646 10.9762L7.50021 6.95059V25.3125C7.50021 25.5611 7.59898 25.7996 7.7748 25.9754C7.95061 26.1512 8.18907 26.25 8.43771 26.25C8.68635 26.25 8.9248 26.1512 9.10062 25.9754C9.27644 25.7996 9.37521 25.5611 9.37521 25.3125V6.95059L13.399 10.9762C13.575 11.1523 13.8138 11.2512 14.0627 11.2512C14.3117 11.2512 14.5504 11.1523 14.7265 10.9762C14.9025 10.8002 15.0014 10.5614 15.0014 10.3125C15.0014 10.0635 14.9025 9.82475 14.7265 9.64872L9.10146 4.02372ZM20.9121 25.9875C21.0868 26.1559 21.32 26.25 21.5627 26.25C21.8054 26.25 22.0386 26.1559 22.2133 25.9875L27.8383 20.55C27.927 20.4645 27.9979 20.3625 28.0471 20.2496C28.0963 20.1367 28.1228 20.0153 28.1251 19.8922C28.1273 19.7691 28.1053 19.6468 28.0603 19.5322C28.0153 19.4176 27.9481 19.313 27.8627 19.2243C27.7773 19.1357 27.6752 19.0648 27.5623 19.0156C27.4495 18.9664 27.328 18.9399 27.2049 18.9376C27.0818 18.9353 26.9595 18.9573 26.8449 19.0024C26.7303 19.0474 26.6257 19.1145 26.5371 19.2L22.5002 23.1018V4.68934C22.5002 4.4407 22.4014 4.20224 22.2256 4.02643C22.0498 3.85061 21.8113 3.75184 21.5627 3.75184C21.3141 3.75184 21.0756 3.85061 20.8998 4.02643C20.724 4.20224 20.6252 4.4407 20.6252 4.68934V23.1018L16.5902 19.2018C16.502 19.115 16.3976 19.0465 16.2828 19.0003C16.168 18.9541 16.0453 18.931 15.9215 18.9325C15.7978 18.9339 15.6756 18.9598 15.562 19.0087C15.4483 19.0576 15.3455 19.1286 15.2593 19.2174C15.1732 19.3062 15.1056 19.4112 15.0602 19.5264C15.0149 19.6415 14.9928 19.7644 14.9952 19.8881C14.9976 20.0118 15.0244 20.1338 15.0742 20.2471C15.124 20.3604 15.1957 20.4627 15.2852 20.5481L20.9121 25.9875Z"
+                        fill="#555555"
+                      />
                     </svg>
                     <span>정렬</span>
 
-                    <svg width="25" height="25" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <path d="M22.5 11.25L15 18.75L7.5 11.25" stroke-width="1" stroke="#555555"/>
+                    <svg
+                      width="25"
+                      height="25"
+                      viewBox="0 0 30 30"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M22.5 11.25L15 18.75L7.5 11.25"
+                        stroke-width="1"
+                        stroke="#555555"
+                      />
                     </svg>
                   </button>
                   <!-- 정렬 목록 -->
                   <ul class="todo-sort-list" id="todo-sort-list" hidden>
-                    <li><button type="button" data-value="sort-date-added">등록일</button></li>
-                    <li><button type="button" data-value="sort-title">카테고리</button></li>
-                    <li><button type="button" data-value="sort-completion-date">마감일</button></li>
-                    <li><button type="button" data-value="sort-priority">우선순위</button></li>
+                    <li>
+                      <button type="button" data-value="sort-date-added">
+                        등록일
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-value="sort-title">
+                        카테고리
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-value="sort-completion-date">
+                        마감일
+                      </button>
+                    </li>
+                    <li>
+                      <button type="button" data-value="sort-priority">
+                        우선순위
+                      </button>
+                    </li>
                   </ul>
                 </div>
               </div>
@@ -458,13 +527,17 @@
                   <label class="todo-left todo-check-label">
                     <input type="checkbox" class="todo-circle todo-check" />
                   </label>
-                    <span class="todo-info">
-                      <span class="todo-name"></span>
-                      <span class="todo-category">
-                        <span class="todo-category-dot" aria-hidden="true" hidden></span>
-                        <span class="todo-category-name"></span>
-                      </span>
+                  <span class="todo-info">
+                    <span class="todo-name"></span>
+                    <span class="todo-category">
+                      <span
+                        class="todo-category-dot"
+                        aria-hidden="true"
+                        hidden
+                      ></span>
+                      <span class="todo-category-name"></span>
                     </span>
+                  </span>
 
                   <div class="todo-right">
                     <span class="todo-priority"></span>
@@ -472,7 +545,11 @@
                     <div class="todo-time-menu">
                       <span class="todo-time"></span>
 
-                      <button type="button" class="todo-more" aria-label="할 일 옵션">
+                      <button
+                        type="button"
+                        class="todo-more"
+                        aria-label="할 일 옵션"
+                      >
                         <svg
                           width="30"
                           height="30"
@@ -546,7 +623,6 @@
 
               <!-- 요일 및 날짜 -->
               <div class="calendar-body">
-
                 <div class="days">
                   <div class="day">일</div>
                   <div class="day">월</div>
@@ -704,17 +780,16 @@
 
                     <div class="board-menu" hidden>
                       <button type="button" class="board-edit">
-                        <img src="./icons/pencil_icon.svg">
+                        <img src="./icons/pencil_icon.svg" />
                         수정
                       </button>
 
                       <button type="button" class="board-delete">
-                        <img src="./icons/trash-red_icon.svg">
+                        <img src="./icons/trash-red_icon.svg" />
                         삭제
                       </button>
                     </div>
                   </div>
-
                 </div>
 
                 <div class="board-todo-footer">
@@ -739,7 +814,10 @@
                   <h3>해야 할 일</h3>
                 </div>
 
-                <ul class="todo-list custom-scroll" aria-label="해야 할 일 목록"></ul>
+                <ul
+                  class="todo-list custom-scroll"
+                  aria-label="해야 할 일 목록"
+                ></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -762,7 +840,10 @@
                   <h3>진행 중</h3>
                 </div>
 
-                <ul class="progress-list custom-scroll" aria-label="진행 중 목록"></ul>
+                <ul
+                  class="progress-list custom-scroll"
+                  aria-label="진행 중 목록"
+                ></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -785,7 +866,10 @@
                   <h3>완료함</h3>
                 </div>
 
-                <ul class="done-list custom-scroll" aria-label="완료함 목록"></ul>
+                <ul
+                  class="done-list custom-scroll"
+                  aria-label="완료함 목록"
+                ></ul>
 
                 <button class="todo-board-column-plus-button">
                   <img src="./icons/plus_icon.svg" alt="카드 추가 버튼" />카드
@@ -808,7 +892,7 @@
       <div class="modal-add-box">
         <header class="modal-header">
           <div class="modal-title-group">
-            <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고">
+            <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고" />
 
             <div class="modal-title-text">
               <h3 id="todo-modal-title">할 일 추가하기</h3>
@@ -905,7 +989,11 @@
                   ></label
                 >
                 <div class="todo-category-field">
-                  <span class="todo-category-dot" aria-hidden="true" hidden></span>
+                  <span
+                    class="todo-category-dot"
+                    aria-hidden="true"
+                    hidden
+                  ></span>
 
                   <select id="todo-category" name="todo-category">
                     <option value="">카테고리 선택</option>
@@ -962,7 +1050,7 @@
                     날짜</strong
                   ></label
                 >
-               <input type="date" id="todo-date" name="todo-date" />
+                <input type="date" id="todo-date" name="todo-date" />
               </div>
               <div class="modal-time">
                 <label for="todo-time"
@@ -1036,314 +1124,256 @@
     </section>
 
     <!-- 할 일 수정 모달 -->
-      <section
-        class="modal"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
-        aria-labelledby="edit-todo-modal-title"
-      >
-        <div class="modal-box">
-          <header class="modal-header">
-            <div class="modal-title-group">
-              <svg width="50" height="50" viewBox="0 0 56 56" fill="none">
-                <rect x="3" y="3" width="50" height="50" rx="50" fill="#DAE5C7"/>
-                <path
-                  d="M17 37L20 27L35 12L44 21L29 36L17 37Z"
-                  stroke="#5C7844"
-                  stroke-width="2"
-                  stroke-linejoin="round"
-                />
-                <path d="M30 17L39 26" stroke="#5C7844" stroke-width="2"/>
-              </svg>
+    <section
+      class="modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="edit-todo-modal-title"
+    >
+      <div class="modal-box">
+        <header class="modal-header">
+          <div class="modal-title-group">
+            <svg width="50" height="50" viewBox="0 0 56 56" fill="none">
+              <rect x="3" y="3" width="50" height="50" rx="50" fill="#DAE5C7" />
+              <path
+                d="M17 37L20 27L35 12L44 21L29 36L17 37Z"
+                stroke="#5C7844"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <path d="M30 17L39 26" stroke="#5C7844" stroke-width="2" />
+            </svg>
 
-              <div class="modal-title-text">
-                <h3 id="edit-todo-modal-title">할 일 수정하기</h3>
-                <p class="modal-subtitle">할 일을 수정해보세요.</p>
+            <div class="modal-title-text">
+              <h3 id="edit-todo-modal-title">할 일 수정하기</h3>
+              <p class="modal-subtitle">할 일을 수정해보세요.</p>
+            </div>
+          </div>
+
+          <button
+            id="edit-todo-modal-close"
+            class="modal-close"
+            type="button"
+            aria-label="닫기"
+          >
+            <svg width="32" height="32" viewBox="0 0 30 30" fill="none">
+              <circle
+                cx="15"
+                cy="15"
+                r="10.5"
+                stroke="#C0C0C0"
+                stroke-width="0.8"
+              />
+              <path
+                d="M20 10L10 20M10 10L20 20"
+                stroke="#5C7844"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
+        <form>
+          <div class="modal-content">
+            <hr class="modal-top-hr" />
+
+            <div class="modal-content-top">
+              <label for="edit-todo-title">
+                <strong>제목<span class="required">*</span></strong>
+                <span class="todo-description-top-count">0/50자</span>
+              </label>
+
+              <input
+                type="text"
+                id="edit-todo-title"
+                name="edit-todo-title"
+                placeholder="프로젝트 수정하기"
+                maxlength="50"
+                required
+              />
+
+              <div class="modal-content">
+                <label for="edit-todo-description">
+                  <strong>상세 내용</strong>
+                  <span class="todo-description-count">0/100자</span>
+                </label>
+
+                <textarea
+                  id="edit-todo-description"
+                  name="edit-todo-description"
+                  rows="3"
+                  maxlength="100"
+                  placeholder="상세 내용을 입력해주세요."
+                ></textarea>
               </div>
             </div>
-
-            <button
-              id="edit-todo-modal-close"
-              class="modal-close"
-              type="button"
-              aria-label="닫기"
-            >
-              <svg width="32" height="32" viewBox="0 0 30 30" fill="none">
-                <circle
-                  cx="15"
-                  cy="15"
-                  r="10.5"
-                  stroke="#C0C0C0"
-                  stroke-width="0.8"
-                />
-                <path
-                  d="M20 10L10 20M10 10L20 20"
-                  stroke="#5C7844"
-                  stroke-width="1.2"
-                  stroke-linecap="round"
-                />
-              </svg>
-            </button>
-          </header>
-          <form>
-            <div class="modal-content">
-              <hr class="modal-top-hr" />
-
-              <div class="modal-content-top">
-                <label for="edit-todo-title">
-                  <strong>제목<span class="required">*</span></strong>
-                  <span class="todo-description-top-count">0/50자</span>
+            <div class="modal-content-moum">
+              <div class="modal-content">
+                <label for="edit-todo-category">
+                  <strong>
+                    <svg width="15" height="16" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M3 3H13L21 11L11 21L3 13V3Z"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="8" cy="8" r="1.5" fill="#555555" />
+                    </svg>
+                    카테고리
+                  </strong>
                 </label>
 
-                <input
-                  type="text"
-                  id="edit-todo-title"
-                  name="edit-todo-title"
-                  placeholder="프로젝트 수정하기"
-                  maxlength="50"
-                  required
-                />
-
-                <div class="modal-content">
-                  <label for="edit-todo-description">
-                    <strong>상세 내용</strong>
-                    <span class="todo-description-count">0/100자</span>
-                  </label>
-
-                  <textarea
-                    id="edit-todo-description"
-                    name="edit-todo-description"
-                    rows="3"
-                    maxlength="100"
-                    placeholder="상세 내용을 입력해주세요."
-                  ></textarea>
-                </div>
-              </div>
-              <div class="modal-content-moum">
-                <div class="modal-content">
-                  <label for="edit-todo-category">
-                    <strong>
-                      <svg width="15" height="16" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M3 3H13L21 11L11 21L3 13V3Z"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                          stroke-linejoin="round"
-                        />
-                        <circle cx="8" cy="8" r="1.5" fill="#555555"/>
-                      </svg>
-                      카테고리
-                    </strong>
-                  </label>
-
-                  <select
-                    id="todo-category"
-                    name="todo-category"
-                  >
-                    <option value="">카테고리 선택</option>
-                    <option value="Work">Work</option>
-                    <option value="Study">Study</option>
-                    <option value="Personal">Personal</option>
-                    <option value="Health">Health</option>
-                  </select>
-                </div>
-
-                <div class="modal-content-sub">
-                  <label for="edit-todo-category-sub">
-                    <strong>
-                      <svg width="15" height="16" viewBox="0 0 24 24" fill="none">
-                        <path
-                          d="M5 21V3M5 4H20L16 9L20 14H5"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                          stroke-linejoin="round"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                      우선 순위
-                    </strong>
-                  </label>
-
-                  <select
-                    id="todo-category-sub"
-                    name="todo-category-sub"
-                  >
-                    <option value="">우선순위 선택</option>
-                    <option value="high">높음</option>
-                    <option value="medium">보통</option>
-                    <option value="low">낮음</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="modal-date-moum">
-                <div class="todol-date">
-                  <label for="todo-date">
-                    <strong>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-                        <rect
-                          x="3" y="5" width="18" height="16" rx="2"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                        />
-                        <path
-                          d="M7 3V7M17 3V7M3 10H21"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                      날짜
-                    </strong>
-                  </label>
-
-                  <input type="date" id="todo-date" name="todo-date" />
-                </div>
-
-                <div class="todo-time">
-                  <label for="todo-time">
-                    <strong>
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
-                        <circle
-                          cx="12" cy="12" r="9"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                        />
-                        <path
-                          d="M12 6V12L16 15"
-                          stroke="#555555"
-                          stroke-width="1.5"
-                          stroke-linecap="round"
-                        />
-                      </svg>
-                      시간
-                    </strong>
-                  </label>
-
-                  <input type="time" id="todo-time" name="todo-time" />
-
-                </div>
-              </div>
-              <!-- 진행 상태 선택 -->
-              <div class="modal-content todo-status-field">
-                <label for="edit-todo-status">
-                  <strong>진행 상태</strong>
-                </label>
-
-                <select id="edit-todo-status" name="edit-todo-status">
-                  <option value="todo">해야 할 일</option>
-                  <option value="inProgress">진행 중</option>
-                  <option value="done">완료</option>
+                <select id="todo-category" name="todo-category">
+                  <option value="">카테고리 선택</option>
+                  <option value="Work">Work</option>
+                  <option value="Study">Study</option>
+                  <option value="Personal">Personal</option>
+                  <option value="Health">Health</option>
                 </select>
               </div>
 
-              <hr class="modal-bottom-hr" />
+              <div class="modal-content-sub">
+                <label for="edit-todo-category-sub">
+                  <strong>
+                    <svg width="15" height="16" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M5 21V3M5 4H20L16 9L20 14H5"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                        stroke-linejoin="round"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    우선 순위
+                  </strong>
+                </label>
 
-            </div>
-            <div class="modal-buttons">
-              <button type="button" class="cancel-btn">취소</button>
-              <button type="button" class="edit-btn">수정하기</button>
-            </div>
-          </form>
-        </div>
-      </section>
-      <section
-        class="delete-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-hidden="true"
-        aria-label="할 일 삭제 확인"
-      >
-        <div class="modal-delete-box">
-          <div class="modal-delete-box-moum">
-            <div class="modal-delete-box-delete">
-              <svg width="35" height="35" viewBox="0 0 30 30" fill="none">
-                <path
-                  d="M5 6H25 M11 6V3H19V6
-                    M7 6L8 26H22L23 6
-                    M12 10V22 M18 10V22"
-                  stroke="#DB5B54"
-                  stroke-width="1.3"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                />
-              </svg>
-            </div>
-
-            <h3>정말 삭제하시겠습니까?</h3>
-
-            <p class="modal-delete-box-moum-p2">
-              삭제하면 복구할 수 없습니다.
-            </p>
-
-            <div class="modal-delete-box-button">
-              <button type="button" class="modal-delete-box-button-cancel">
-                취소
-              </button>
-
-              <button type="button" class="modal-delete-box-button-delete">
-                삭제하기
-              </button>
-            </div>
-
-            <div class="modal-delete-box-cancel">
-              <button type="button" aria-label="닫기">
-                <svg width="35" height="35" viewBox="0 0 30 30" fill="none">
-                  <circle
-                    cx="15"
-                    cy="15"
-                    r="10.5"
-                    stroke="#C0C0C0"
-                    stroke-width="0.8"
-                  />
-                  <path
-                    d="M10 10L20 20M20 10L10 20"
-                    stroke="#5C7844"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 할 일 상세 보기 모달 -->
-      <section
-        class="todo-detail-modal"
-        aria-labelledby="todo-detail-title"
-        aria-describedby="todo-detail-subtitle"
-      >
-        <div class="todo-detail-box">
-
-          <header class="todo-detail-header">
-            <div class="todo-detail-title-group">
-
-              <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고">
-
-              <div class="todo-detail-title-text">
-                <h3 id="todo-detail-title">할 일 상세 보기</h3>
-                <p id="todo-detail-subtitle">
-                  등록된 할 일의 정보를 확인해 보세요.
-                </p>
+                <select id="todo-category-sub" name="todo-category-sub">
+                  <option value="">우선순위 선택</option>
+                  <option value="high">높음</option>
+                  <option value="medium">보통</option>
+                  <option value="low">낮음</option>
+                </select>
               </div>
             </div>
 
-            <!-- X 닫기 버튼 -->
-            <button
-              type="button"
-              class="todo-detail-close"
-              aria-label="상세 보기 닫기"
-            >
-              <svg
-                width="32"
-                height="32"
-                viewBox="0 0 30 30"
-                fill="none"
-                aria-hidden="true"
-              >
+            <div class="modal-date-moum">
+              <div class="todol-date">
+                <label for="todo-date">
+                  <strong>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+                      <rect
+                        x="3"
+                        y="5"
+                        width="18"
+                        height="16"
+                        rx="2"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M7 3V7M17 3V7M3 10H21"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    날짜
+                  </strong>
+                </label>
+
+                <input type="date" id="todo-date" name="todo-date" />
+              </div>
+
+              <div class="todo-time">
+                <label for="todo-time">
+                  <strong>
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <circle
+                        cx="12"
+                        cy="12"
+                        r="9"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                      />
+                      <path
+                        d="M12 6V12L16 15"
+                        stroke="#555555"
+                        stroke-width="1.5"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    시간
+                  </strong>
+                </label>
+
+                <input type="time" id="todo-time" name="todo-time" />
+              </div>
+            </div>
+            <!-- 진행 상태 선택 -->
+            <div class="modal-content todo-status-field">
+              <label for="edit-todo-status">
+                <strong>진행 상태</strong>
+              </label>
+
+              <select id="edit-todo-status" name="edit-todo-status">
+                <option value="todo">해야 할 일</option>
+                <option value="inProgress">진행 중</option>
+                <option value="done">완료</option>
+              </select>
+            </div>
+
+            <hr class="modal-bottom-hr" />
+          </div>
+          <div class="modal-buttons">
+            <button type="button" class="cancel-btn">취소</button>
+            <button type="button" class="edit-btn">수정하기</button>
+          </div>
+        </form>
+      </div>
+    </section>
+    <section
+      class="delete-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-label="할 일 삭제 확인"
+    >
+      <div class="modal-delete-box">
+        <div class="modal-delete-box-moum">
+          <div class="modal-delete-box-delete">
+            <svg width="35" height="35" viewBox="0 0 30 30" fill="none">
+              <path
+                d="M5 6H25 M11 6V3H19V6
+                    M7 6L8 26H22L23 6
+                    M12 10V22 M18 10V22"
+                stroke="#DB5B54"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+          <h3>정말 삭제하시겠습니까?</h3>
+
+          <p class="modal-delete-box-moum-p2">삭제하면 복구할 수 없습니다.</p>
+
+          <div class="modal-delete-box-button">
+            <button type="button" class="modal-delete-box-button-cancel">
+              취소
+            </button>
+
+            <button type="button" class="modal-delete-box-button-delete">
+              삭제하기
+            </button>
+          </div>
+
+          <div class="modal-delete-box-cancel">
+            <button type="button" aria-label="닫기">
+              <svg width="35" height="35" viewBox="0 0 30 30" fill="none">
                 <circle
                   cx="15"
                   cy="15"
@@ -1352,69 +1382,114 @@
                   stroke-width="0.8"
                 />
                 <path
-                  d="M20 10L10 20M10 10L20 20"
+                  d="M10 10L20 20M20 10L10 20"
                   stroke="#5C7844"
                   stroke-width="1.2"
                   stroke-linecap="round"
                 />
               </svg>
             </button>
-          </header>
+          </div>
+        </div>
+      </div>
+    </section>
 
-          <!-- 상세 정보 -->
-          <div class="todo-detail-content">
+    <!-- 할 일 상세 보기 모달 -->
+    <section
+      class="todo-detail-modal"
+      aria-labelledby="todo-detail-title"
+      aria-describedby="todo-detail-subtitle"
+    >
+      <div class="todo-detail-box">
+        <header class="todo-detail-header">
+          <div class="todo-detail-title-group">
+            <img src="./images/DAYMMATE 로고.svg" alt="DAYMATE 로고" />
 
-            <div class="todo-detail-field">
-              <h4>제목</h4>
-              <p id="detail-title"></p>
-            </div>
-
-            <div class="todo-detail-field">
-              <h4>상세 내용</h4>
-              <p id="detail-description"></p>
-            </div>
-
-            <div class="todo-detail-grid">
-              <div class="todo-detail-field">
-                <h4>카테고리</h4>
-                <p id="detail-category"></p>
-              </div>
-
-              <div class="todo-detail-field">
-                <h4>우선순위</h4>
-                <p id="detail-priority"></p>
-              </div>
-            </div>
-
-            <div class="todo-detail-grid">
-              <div class="todo-detail-field">
-                <h4>날짜</h4>
-                <p id="detail-date"></p>
-              </div>
-
-              <div class="todo-detail-field">
-                <h4>시간</h4>
-                <p id="detail-time"></p>
-              </div>
-            </div>
-
-            <div class="todo-detail-field">
-              <h4>진행 상태</h4>
-              <p id="detail-status"></p>
+            <div class="todo-detail-title-text">
+              <h3 id="todo-detail-title">할 일 상세 보기</h3>
+              <p id="todo-detail-subtitle">
+                등록된 할 일의 정보를 확인해 보세요.
+              </p>
             </div>
           </div>
 
-          <footer class="todo-detail-footer">
-            <button
-              type="button"
-              class="todo-detail-confirm"
+          <!-- X 닫기 버튼 -->
+          <button
+            type="button"
+            class="todo-detail-close"
+            aria-label="상세 보기 닫기"
+          >
+            <svg
+              width="32"
+              height="32"
+              viewBox="0 0 30 30"
+              fill="none"
+              aria-hidden="true"
             >
-              닫기
-            </button>
-          </footer>
+              <circle
+                cx="15"
+                cy="15"
+                r="10.5"
+                stroke="#C0C0C0"
+                stroke-width="0.8"
+              />
+              <path
+                d="M20 10L10 20M10 10L20 20"
+                stroke="#5C7844"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </header>
 
+        <!-- 상세 정보 -->
+        <div class="todo-detail-content">
+          <div class="todo-detail-field">
+            <h4>제목</h4>
+            <p id="detail-title"></p>
+          </div>
+
+          <div class="todo-detail-field">
+            <h4>상세 내용</h4>
+            <p id="detail-description"></p>
+          </div>
+
+          <div class="todo-detail-grid">
+            <div class="todo-detail-field">
+              <h4>카테고리</h4>
+              <p id="detail-category"></p>
+            </div>
+
+            <div class="todo-detail-field">
+              <h4>우선순위</h4>
+              <p id="detail-priority"></p>
+            </div>
+          </div>
+
+          <div class="todo-detail-grid">
+            <div class="todo-detail-field">
+              <h4>날짜</h4>
+              <p id="detail-date"></p>
+            </div>
+
+            <div class="todo-detail-field">
+              <h4>시간</h4>
+              <p id="detail-time"></p>
+            </div>
+          </div>
+
+          <div class="todo-detail-field">
+            <h4>진행 상태</h4>
+            <p id="detail-status"></p>
+          </div>
         </div>
-      </section>
+
+        <footer class="todo-detail-footer">
+          <button type="button" class="todo-detail-confirm">닫기</button>
+        </footer>
+      </div>
+    </section>
 
     <section
       class="profile-modal"
@@ -1424,29 +1499,29 @@
     >
       <div class="modal-box-profile">
         <header class="modal-profile-header">
-              <h3 id="todo-modal-profile-title">프로필 수정</h3>
-              <button
-                id="profile-modal-close"
-                class="modal-close"
-                type="button"
-                aria-label="닫기"
-              >
-                <svg width="32" height="32" viewBox="0 0 30 30" fill="none">
-                  <circle
-                    cx="15"
-                    cy="15"
-                    r="10.5"
-                    stroke="#C0C0C0"
-                    stroke-width="0.8"
-                  />
-                  <path
-                    d="M10 10L20 20M20 10L10 20"
-                    stroke="#555555"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                  />
-                </svg>
-              </button>
+          <h3 id="todo-modal-profile-title">프로필 수정</h3>
+          <button
+            id="profile-modal-close"
+            class="modal-close"
+            type="button"
+            aria-label="닫기"
+          >
+            <svg width="32" height="32" viewBox="0 0 30 30" fill="none">
+              <circle
+                cx="15"
+                cy="15"
+                r="10.5"
+                stroke="#C0C0C0"
+                stroke-width="0.8"
+              />
+              <path
+                d="M10 10L20 20M20 10L10 20"
+                stroke="#555555"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
         </header>
 
         <form>
@@ -1454,24 +1529,68 @@
             <div class="modal-profile-content-top">
               <div class="modal-profile-img">
                 <div class="madal-profile-profile">
-                <svg width="40" height="40" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M3.37842 22.6328C3.37842 24.7253 5.03123 26.4372 7.05154 26.4372H22.2053C24.2256 26.4372 25.8784 24.6307 25.8784 22.5372V4.34035C25.8784 3.1216 24.3878 2.5591 23.5487 3.40285L19.2925 7.68722H10.0937L5.72217 3.40285C4.87842 2.5591 3.37842 3.1216 3.37842 4.34035V22.6328Z" fill="#FFB02E"/>
-<path d="M8.06592 8.55632L5.44092 10.9938C4.97217 11.4626 4.12842 11.0876 4.12842 10.4313V5.55632C4.12842 4.99382 4.97217 4.61882 5.44092 5.08757L8.06592 7.52507C8.34717 7.80632 8.34717 8.27507 8.06592 8.55632ZM21.2378 8.55632L23.8628 10.9938C24.3315 11.4626 25.1753 11.0876 25.1753 10.4313V5.55632C25.1753 4.99382 24.3315 4.61882 23.8628 5.08757L21.2378 7.52507C20.9565 7.80632 20.9565 8.27507 21.2378 8.55632Z" fill="#FF822D"/>
-<path d="M15.6059 17.0623H13.6503C13.5575 17.0623 13.4669 17.0898 13.3898 17.1414C13.3127 17.1929 13.2526 17.2662 13.2172 17.3519C13.1818 17.4377 13.1726 17.532 13.1907 17.6229C13.2089 17.7139 13.2537 17.7974 13.3194 17.8629L14.2972 18.8398C14.3851 18.9276 14.5043 18.977 14.6286 18.977C14.7529 18.977 14.8721 18.9276 14.96 18.8398L15.9378 17.8629C16.0035 17.7973 16.0483 17.7137 16.0665 17.6227C16.0846 17.5316 16.0753 17.4373 16.0398 17.3515C16.0042 17.2658 15.944 17.1925 15.8668 17.141C15.7895 17.0895 15.6987 17.0621 15.6059 17.0623Z" fill="#F70A8D"/>
-<path d="M2.182 17.1119C2.12691 17.0837 2.06679 17.0668 2.00511 17.062C1.94344 17.0572 1.88142 17.0646 1.82264 17.0839C1.76386 17.1032 1.70948 17.1339 1.66263 17.1743C1.61578 17.2147 1.57739 17.264 1.54968 17.3193C1.52196 17.3746 1.50547 17.4348 1.50114 17.4966C1.49682 17.5583 1.50476 17.6202 1.5245 17.6789C1.54424 17.7375 1.57538 17.7916 1.61614 17.8382C1.65691 17.8847 1.70648 17.9227 1.762 17.95L5.512 19.825C5.56709 19.8531 5.6272 19.8701 5.68888 19.8749C5.75056 19.8797 5.81257 19.8722 5.87135 19.8529C5.93013 19.8337 5.98452 19.8029 6.03137 19.7625C6.07821 19.7221 6.1166 19.6729 6.14432 19.6176C6.17203 19.5623 6.18853 19.502 6.19285 19.4403C6.19717 19.3786 6.18923 19.3166 6.1695 19.258C6.14976 19.1994 6.11861 19.1452 6.07785 19.0987C6.03709 19.0522 5.98752 19.0141 5.932 18.9869L2.182 17.1119ZM2.182 23.575C2.12691 23.6031 2.06679 23.6201 2.00511 23.6249C1.94344 23.6297 1.88142 23.6222 1.82264 23.6029C1.76386 23.5837 1.70948 23.5529 1.66263 23.5125C1.61578 23.4721 1.57739 23.4229 1.54968 23.3676C1.52196 23.3123 1.50547 23.252 1.50114 23.1903C1.49682 23.1286 1.50476 23.0666 1.5245 23.008C1.54424 22.9494 1.57538 22.8952 1.61614 22.8487C1.65691 22.8022 1.70648 22.7641 1.762 22.7369L5.512 20.8619C5.56709 20.8337 5.6272 20.8168 5.68888 20.812C5.75056 20.8072 5.81257 20.8146 5.87135 20.8339C5.93013 20.8532 5.98452 20.8839 6.03137 20.9243C6.07821 20.9647 6.1166 21.014 6.14432 21.0693C6.17203 21.1246 6.18853 21.1848 6.19285 21.2466C6.19717 21.3083 6.18923 21.3702 6.1695 21.4289C6.14976 21.4875 6.11861 21.5416 6.07785 21.5882C6.03709 21.6347 5.98752 21.6727 5.932 21.7L2.182 23.575ZM27.7036 17.3209C27.6479 17.21 27.5505 17.1257 27.4327 17.0866C27.315 17.0474 27.1865 17.0565 27.0754 17.1119L23.3254 18.9869C23.2684 19.0132 23.2173 19.0507 23.1751 19.0972C23.1329 19.1436 23.1004 19.1981 23.0797 19.2573C23.0589 19.3166 23.0502 19.3794 23.0542 19.442C23.0582 19.5047 23.0747 19.5659 23.1027 19.622C23.1308 19.6782 23.1699 19.7281 23.2176 19.7689C23.2654 19.8096 23.3208 19.8404 23.3807 19.8593C23.4405 19.8783 23.5036 19.885 23.5661 19.8791C23.6286 19.8732 23.6892 19.8548 23.7445 19.825L27.4945 17.95C27.6054 17.8943 27.6897 17.7969 27.7289 17.6791C27.7681 17.5614 27.759 17.4329 27.7036 17.3219M27.0754 23.575C27.1307 23.6048 27.1914 23.6232 27.2539 23.6291C27.3164 23.635 27.3794 23.6283 27.4393 23.6093C27.4991 23.5904 27.5546 23.5596 27.6023 23.5189C27.65 23.4781 27.6891 23.4282 27.7172 23.372C27.7453 23.3159 27.7618 23.2547 27.7657 23.192C27.7697 23.1294 27.761 23.0666 27.7403 23.0073C27.7195 22.9481 27.687 22.8936 27.6448 22.8472C27.6026 22.8007 27.5515 22.7632 27.4945 22.7369L23.7445 20.8619C23.6894 20.8337 23.6293 20.8168 23.5676 20.812C23.5059 20.8072 23.4439 20.8146 23.3851 20.8339C23.3264 20.8532 23.272 20.8839 23.2251 20.9243C23.1783 20.9647 23.1399 21.014 23.1122 21.0693C23.0845 21.1246 23.068 21.1848 23.0636 21.2466C23.0593 21.3083 23.0673 21.3702 23.087 21.4289C23.1067 21.4875 23.1379 21.5416 23.1786 21.5882C23.2194 21.6347 23.269 21.6727 23.3245 21.7L27.0754 23.575Z" fill="#FF6723"/>
-<path d="M10.8784 14.2498C10.6298 14.2498 10.3913 14.3485 10.2155 14.5243C10.0397 14.7002 9.94092 14.9386 9.94092 15.1873V16.1248C9.94092 16.3734 10.0397 16.6119 10.2155 16.7877C10.3913 16.9635 10.6298 17.0623 10.8784 17.0623C11.1271 17.0623 11.3655 16.9635 11.5413 16.7877C11.7171 16.6119 11.8159 16.3734 11.8159 16.1248V15.1873C11.8159 14.9386 11.7171 14.7002 11.5413 14.5243C11.3655 14.3485 11.1271 14.2498 10.8784 14.2498ZM18.3784 14.2498C18.1298 14.2498 17.8913 14.3485 17.7155 14.5243C17.5397 14.7002 17.4409 14.9386 17.4409 15.1873V16.1248C17.4409 16.3734 17.5397 16.6119 17.7155 16.7877C17.8913 16.9635 18.1298 17.0623 18.3784 17.0623C18.6271 17.0623 18.8655 16.9635 19.0413 16.7877C19.2171 16.6119 19.3159 16.3734 19.3159 16.1248V15.1873C19.3159 14.9386 19.2171 14.7002 19.0413 14.5243C18.8655 14.3485 18.6271 14.2498 18.3784 14.2498Z" fill="#402A32"/>
-<path d="M14.6281 19.9741C14.1247 20.4794 13.2622 20.8122 12.2844 20.8122C11.3169 20.8122 10.4638 20.4869 9.95752 19.991C10.07 20.6697 10.8275 24.0935 14.6281 24.0935C18.4288 24.0935 19.1853 20.6697 19.2988 19.991C18.7925 20.4869 17.9394 20.8122 16.9719 20.8122C15.9931 20.8122 15.1316 20.4794 14.6281 19.9741Z" fill="#BB1D80"/>
-</svg>
-<button type="button" class="modal-profile-camera" aria-label="프로필 사진 변경">
-<svg  width="17" height="17" viewBox="0 0 30 25" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M25.625 10.625C25.625 9.9075 25.0925 9.375 24.375 9.375H20.625C20.5172 9.37498 20.4112 9.34705 20.3173 9.29394C20.2234 9.24082 20.1449 9.16432 20.0894 9.07188L18.3956 6.25H11.6044L9.91125 9.07188C9.85566 9.16441 9.77704 9.24097 9.68306 9.29409C9.58909 9.34721 9.48295 9.37509 9.375 9.375H5.625C4.9075 9.375 4.375 9.9075 4.375 10.625V22.5C4.375 23.2175 4.9075 23.75 5.625 23.75H24.375C25.0925 23.75 25.625 23.2175 25.625 22.5V10.625ZM26.875 22.5C26.875 23.9075 25.7825 25 24.375 25H5.625C4.2175 25 3.125 23.9075 3.125 22.5V10.625C3.125 9.2175 4.2175 8.125 5.625 8.125H9.02125L10.7144 5.30312L10.7606 5.23625C10.8192 5.16257 10.8936 5.10306 10.9783 5.06216C11.063 5.02125 11.1559 5 11.25 5H18.75C18.8579 5.00002 18.9639 5.02795 19.0577 5.08106C19.1516 5.13418 19.2301 5.21068 19.2856 5.30312L20.9794 8.125H24.375C25.7825 8.125 26.875 9.2175 26.875 10.625V22.5Z" fill="#555555"/>
-<path d="M18.75 16.25C18.75 15.2554 18.3549 14.3016 17.6517 13.5983C16.9484 12.8951 15.9946 12.5 15 12.5C14.0054 12.5 13.0516 12.8951 12.3483 13.5983C11.6451 14.3016 11.25 15.2554 11.25 16.25C11.25 17.2446 11.6451 18.1984 12.3483 18.9017C13.0516 19.6049 14.0054 20 15 20C15.9946 20 16.9484 19.6049 17.6517 18.9017C18.3549 18.1984 18.75 17.2446 18.75 16.25ZM20 16.25C20 17.5761 19.4732 18.8479 18.5355 19.7855C17.5979 20.7232 16.3261 21.25 15 21.25C13.6739 21.25 12.4021 20.7232 11.4645 19.7855C10.5268 18.8479 10 17.5761 10 16.25C10 14.9239 10.5268 13.6521 11.4645 12.7145C12.4021 11.7768 13.6739 11.25 15 11.25C16.3261 11.25 17.5979 11.7768 18.5355 12.7145C19.4732 13.6521 20 14.9239 20 16.25Z" fill="#555555"/>
-</svg></button>
-
-                  </div>
+                  <svg
+                    width="40"
+                    height="40"
+                    viewBox="0 0 30 30"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      d="M3.37842 22.6328C3.37842 24.7253 5.03123 26.4372 7.05154 26.4372H22.2053C24.2256 26.4372 25.8784 24.6307 25.8784 22.5372V4.34035C25.8784 3.1216 24.3878 2.5591 23.5487 3.40285L19.2925 7.68722H10.0937L5.72217 3.40285C4.87842 2.5591 3.37842 3.1216 3.37842 4.34035V22.6328Z"
+                      fill="#FFB02E"
+                    />
+                    <path
+                      d="M8.06592 8.55632L5.44092 10.9938C4.97217 11.4626 4.12842 11.0876 4.12842 10.4313V5.55632C4.12842 4.99382 4.97217 4.61882 5.44092 5.08757L8.06592 7.52507C8.34717 7.80632 8.34717 8.27507 8.06592 8.55632ZM21.2378 8.55632L23.8628 10.9938C24.3315 11.4626 25.1753 11.0876 25.1753 10.4313V5.55632C25.1753 4.99382 24.3315 4.61882 23.8628 5.08757L21.2378 7.52507C20.9565 7.80632 20.9565 8.27507 21.2378 8.55632Z"
+                      fill="#FF822D"
+                    />
+                    <path
+                      d="M15.6059 17.0623H13.6503C13.5575 17.0623 13.4669 17.0898 13.3898 17.1414C13.3127 17.1929 13.2526 17.2662 13.2172 17.3519C13.1818 17.4377 13.1726 17.532 13.1907 17.6229C13.2089 17.7139 13.2537 17.7974 13.3194 17.8629L14.2972 18.8398C14.3851 18.9276 14.5043 18.977 14.6286 18.977C14.7529 18.977 14.8721 18.9276 14.96 18.8398L15.9378 17.8629C16.0035 17.7973 16.0483 17.7137 16.0665 17.6227C16.0846 17.5316 16.0753 17.4373 16.0398 17.3515C16.0042 17.2658 15.944 17.1925 15.8668 17.141C15.7895 17.0895 15.6987 17.0621 15.6059 17.0623Z"
+                      fill="#F70A8D"
+                    />
+                    <path
+                      d="M2.182 17.1119C2.12691 17.0837 2.06679 17.0668 2.00511 17.062C1.94344 17.0572 1.88142 17.0646 1.82264 17.0839C1.76386 17.1032 1.70948 17.1339 1.66263 17.1743C1.61578 17.2147 1.57739 17.264 1.54968 17.3193C1.52196 17.3746 1.50547 17.4348 1.50114 17.4966C1.49682 17.5583 1.50476 17.6202 1.5245 17.6789C1.54424 17.7375 1.57538 17.7916 1.61614 17.8382C1.65691 17.8847 1.70648 17.9227 1.762 17.95L5.512 19.825C5.56709 19.8531 5.6272 19.8701 5.68888 19.8749C5.75056 19.8797 5.81257 19.8722 5.87135 19.8529C5.93013 19.8337 5.98452 19.8029 6.03137 19.7625C6.07821 19.7221 6.1166 19.6729 6.14432 19.6176C6.17203 19.5623 6.18853 19.502 6.19285 19.4403C6.19717 19.3786 6.18923 19.3166 6.1695 19.258C6.14976 19.1994 6.11861 19.1452 6.07785 19.0987C6.03709 19.0522 5.98752 19.0141 5.932 18.9869L2.182 17.1119ZM2.182 23.575C2.12691 23.6031 2.06679 23.6201 2.00511 23.6249C1.94344 23.6297 1.88142 23.6222 1.82264 23.6029C1.76386 23.5837 1.70948 23.5529 1.66263 23.5125C1.61578 23.4721 1.57739 23.4229 1.54968 23.3676C1.52196 23.3123 1.50547 23.252 1.50114 23.1903C1.49682 23.1286 1.50476 23.0666 1.5245 23.008C1.54424 22.9494 1.57538 22.8952 1.61614 22.8487C1.65691 22.8022 1.70648 22.7641 1.762 22.7369L5.512 20.8619C5.56709 20.8337 5.6272 20.8168 5.68888 20.812C5.75056 20.8072 5.81257 20.8146 5.87135 20.8339C5.93013 20.8532 5.98452 20.8839 6.03137 20.9243C6.07821 20.9647 6.1166 21.014 6.14432 21.0693C6.17203 21.1246 6.18853 21.1848 6.19285 21.2466C6.19717 21.3083 6.18923 21.3702 6.1695 21.4289C6.14976 21.4875 6.11861 21.5416 6.07785 21.5882C6.03709 21.6347 5.98752 21.6727 5.932 21.7L2.182 23.575ZM27.7036 17.3209C27.6479 17.21 27.5505 17.1257 27.4327 17.0866C27.315 17.0474 27.1865 17.0565 27.0754 17.1119L23.3254 18.9869C23.2684 19.0132 23.2173 19.0507 23.1751 19.0972C23.1329 19.1436 23.1004 19.1981 23.0797 19.2573C23.0589 19.3166 23.0502 19.3794 23.0542 19.442C23.0582 19.5047 23.0747 19.5659 23.1027 19.622C23.1308 19.6782 23.1699 19.7281 23.2176 19.7689C23.2654 19.8096 23.3208 19.8404 23.3807 19.8593C23.4405 19.8783 23.5036 19.885 23.5661 19.8791C23.6286 19.8732 23.6892 19.8548 23.7445 19.825L27.4945 17.95C27.6054 17.8943 27.6897 17.7969 27.7289 17.6791C27.7681 17.5614 27.759 17.4329 27.7036 17.3219M27.0754 23.575C27.1307 23.6048 27.1914 23.6232 27.2539 23.6291C27.3164 23.635 27.3794 23.6283 27.4393 23.6093C27.4991 23.5904 27.5546 23.5596 27.6023 23.5189C27.65 23.4781 27.6891 23.4282 27.7172 23.372C27.7453 23.3159 27.7618 23.2547 27.7657 23.192C27.7697 23.1294 27.761 23.0666 27.7403 23.0073C27.7195 22.9481 27.687 22.8936 27.6448 22.8472C27.6026 22.8007 27.5515 22.7632 27.4945 22.7369L23.7445 20.8619C23.6894 20.8337 23.6293 20.8168 23.5676 20.812C23.5059 20.8072 23.4439 20.8146 23.3851 20.8339C23.3264 20.8532 23.272 20.8839 23.2251 20.9243C23.1783 20.9647 23.1399 21.014 23.1122 21.0693C23.0845 21.1246 23.068 21.1848 23.0636 21.2466C23.0593 21.3083 23.0673 21.3702 23.087 21.4289C23.1067 21.4875 23.1379 21.5416 23.1786 21.5882C23.2194 21.6347 23.269 21.6727 23.3245 21.7L27.0754 23.575Z"
+                      fill="#FF6723"
+                    />
+                    <path
+                      d="M10.8784 14.2498C10.6298 14.2498 10.3913 14.3485 10.2155 14.5243C10.0397 14.7002 9.94092 14.9386 9.94092 15.1873V16.1248C9.94092 16.3734 10.0397 16.6119 10.2155 16.7877C10.3913 16.9635 10.6298 17.0623 10.8784 17.0623C11.1271 17.0623 11.3655 16.9635 11.5413 16.7877C11.7171 16.6119 11.8159 16.3734 11.8159 16.1248V15.1873C11.8159 14.9386 11.7171 14.7002 11.5413 14.5243C11.3655 14.3485 11.1271 14.2498 10.8784 14.2498ZM18.3784 14.2498C18.1298 14.2498 17.8913 14.3485 17.7155 14.5243C17.5397 14.7002 17.4409 14.9386 17.4409 15.1873V16.1248C17.4409 16.3734 17.5397 16.6119 17.7155 16.7877C17.8913 16.9635 18.1298 17.0623 18.3784 17.0623C18.6271 17.0623 18.8655 16.9635 19.0413 16.7877C19.2171 16.6119 19.3159 16.3734 19.3159 16.1248V15.1873C19.3159 14.9386 19.2171 14.7002 19.0413 14.5243C18.8655 14.3485 18.6271 14.2498 18.3784 14.2498Z"
+                      fill="#402A32"
+                    />
+                    <path
+                      d="M14.6281 19.9741C14.1247 20.4794 13.2622 20.8122 12.2844 20.8122C11.3169 20.8122 10.4638 20.4869 9.95752 19.991C10.07 20.6697 10.8275 24.0935 14.6281 24.0935C18.4288 24.0935 19.1853 20.6697 19.2988 19.991C18.7925 20.4869 17.9394 20.8122 16.9719 20.8122C15.9931 20.8122 15.1316 20.4794 14.6281 19.9741Z"
+                      fill="#BB1D80"
+                    />
+                  </svg>
+                  <button
+                    type="button"
+                    class="modal-profile-camera"
+                    aria-label="프로필 사진 변경"
+                  >
+                    <svg
+                      width="17"
+                      height="17"
+                      viewBox="0 0 30 25"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M25.625 10.625C25.625 9.9075 25.0925 9.375 24.375 9.375H20.625C20.5172 9.37498 20.4112 9.34705 20.3173 9.29394C20.2234 9.24082 20.1449 9.16432 20.0894 9.07188L18.3956 6.25H11.6044L9.91125 9.07188C9.85566 9.16441 9.77704 9.24097 9.68306 9.29409C9.58909 9.34721 9.48295 9.37509 9.375 9.375H5.625C4.9075 9.375 4.375 9.9075 4.375 10.625V22.5C4.375 23.2175 4.9075 23.75 5.625 23.75H24.375C25.0925 23.75 25.625 23.2175 25.625 22.5V10.625ZM26.875 22.5C26.875 23.9075 25.7825 25 24.375 25H5.625C4.2175 25 3.125 23.9075 3.125 22.5V10.625C3.125 9.2175 4.2175 8.125 5.625 8.125H9.02125L10.7144 5.30312L10.7606 5.23625C10.8192 5.16257 10.8936 5.10306 10.9783 5.06216C11.063 5.02125 11.1559 5 11.25 5H18.75C18.8579 5.00002 18.9639 5.02795 19.0577 5.08106C19.1516 5.13418 19.2301 5.21068 19.2856 5.30312L20.9794 8.125H24.375C25.7825 8.125 26.875 9.2175 26.875 10.625V22.5Z"
+                        fill="#555555"
+                      />
+                      <path
+                        d="M18.75 16.25C18.75 15.2554 18.3549 14.3016 17.6517 13.5983C16.9484 12.8951 15.9946 12.5 15 12.5C14.0054 12.5 13.0516 12.8951 12.3483 13.5983C11.6451 14.3016 11.25 15.2554 11.25 16.25C11.25 17.2446 11.6451 18.1984 12.3483 18.9017C13.0516 19.6049 14.0054 20 15 20C15.9946 20 16.9484 19.6049 17.6517 18.9017C18.3549 18.1984 18.75 17.2446 18.75 16.25ZM20 16.25C20 17.5761 19.4732 18.8479 18.5355 19.7855C17.5979 20.7232 16.3261 21.25 15 21.25C13.6739 21.25 12.4021 20.7232 11.4645 19.7855C10.5268 18.8479 10 17.5761 10 16.25C10 14.9239 10.5268 13.6521 11.4645 12.7145C12.4021 11.7768 13.6739 11.25 15 11.25C16.3261 11.25 17.5979 11.7768 18.5355 12.7145C19.4732 13.6521 20 14.9239 20 16.25Z"
+                        fill="#555555"
+                      />
+                    </svg>
+                  </button>
+                </div>
               </div>
               <label for="todo-profile"
-                ><strong>닉네임<span class="todo-profile-nickname-box">필수</span></strong>
+                ><strong
+                  >닉네임<span class="todo-profile-nickname-box"
+                    >필수</span
+                  ></strong
+                >
                 <span class="todo-profile-top-count">0 / 20</span></label
               >
               <input
@@ -1485,20 +1604,26 @@
 
               <div class="modal-email-content">
                 <label for="todo-email"
-                  ><strong>이메일<span class="todo-profile-nickname-box">필수</span></strong
+                  ><strong
+                    >이메일<span class="todo-profile-nickname-box"
+                      >필수</span
+                    ></strong
                   ></label
                 >
                 <input
                   type="email"
                   id="todo-email"
                   name="todo-email"
-                  placeholder="이메일 아이디를 입력하세요." required />
+                  placeholder="이메일 아이디를 입력하세요."
+                  required
+                />
               </div>
             </div>
 
-          <div class="modal-profile-buttons">
-            <button type="button" class="cancel-btn">취소</button>
-            <button type="submit" class="edit-btn">저장하기</button>
+            <div class="modal-profile-buttons">
+              <button type="button" class="cancel-btn">취소</button>
+              <button type="submit" class="edit-btn">저장하기</button>
+            </div>
           </div>
         </form>
       </div>

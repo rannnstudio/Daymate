@@ -137,9 +137,10 @@ main {
 }
 
 /* 버튼 제목 줄바꿈 방지 */
-.service-main h3 {
+.service-main > span {
   margin: 0;
   font-size: 20px;
+  font-weight: 700;
   white-space: nowrap;
 }
 
