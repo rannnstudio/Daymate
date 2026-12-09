@@ -151,7 +151,6 @@ main {
   background-color: var(--card);
   border-radius: 16px;
   box-shadow: 0 2px 6px #e5eedd;
-  container-type: inline-size;
 }
 
 /* 헤더 */
@@ -468,7 +467,7 @@ main {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-
+  line-clamp: 2;
   overflow: hidden;
   white-space: normal;
   overflow-wrap: anywhere;
